@@ -1,0 +1,51 @@
+\chapter{局部线性变换}
+\section{同一点的因子可以合在一起}
+两条线 $AC$ 和 $BC$ 各自携带一个比特。点 $A$ 看到 $i$，点 $B$ 看到 $j$，点 $C$ 同时看到 $(i,j)$。按 $A,B,C$ 的次序重新排列因子，得到
+\begin{equation}\label{eq:fork}
+  W=D_{AC}(2)\otimes D_{BC}(2)
+    =\sum_{i,j=0}^1 e_i\otimes e_j\otimes(e_i\otimes e_j).
+\end{equation}
+三个局部空间的维数依次为 $2,2,4$。如果要求 $C$ 分别处理两个输入，它就无法直接比较二者。我们允许 $C$ 对整个四维空间做一次线性变换。
+
+\begin{defn}[张量限制]\label{def:restriction}
+给定同一组点上的张量 $X\in\bigotimes_{P\in S}V_P$ 与 $T\in\bigotimes_{P\in S}U_P$。若存在一族线性映射 $M_P:V_P\to U_P$ 使得
+\[
+    T=\left(\bigotimes_{P\in S}M_P\right)X,
+\]
+就称 $T$ 是 $X$ 的一个\key{限制}（restriction），记作 $T\preceq X$。
+\end{defn}
+
+要得到 $D_{ABC}(2)$，在 $A,B$ 取恒等映射。在 $C$ 按 $00,01,10,11$ 的次序排列输入基，取
+\[
+   M_C=\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
+   \qquad M_C(e_i\otimes e_j)=
+   \begin{cases}e_i,&i=j,\\0,&i\ne j.\end{cases}
+\]
+代回式~\eqref{eq:fork}，四项中仅有 $00$ 和 $11$ 两项留下，正好得到三点共享的比特。因此 $D_{ABC}(2)\preceq W$。在单位等边三角形上，两条线共花费 $2$，从而给出实现成本的一个上界。
+
+\clearpage
+\section{为什么不能把线随手拆开}
+假设只给 $A,B$ 一条线，让 $C$ 从一个固定向量 $v$ 开始。无论怎样选择局部映射，输出始终具有以下形式
+\[
+  \left(\sum_i M_A e_i\otimes M_B e_i\right)\otimes M_Cv .
+\]
+把 $C$ 单独放到矩阵的行侧，所有列都是 $M_Cv$ 的倍数。另一方面，$D_{ABC}(2)$ 的列中既有 $e_0$ 也有 $e_1$，这就排除了用一条线实现目标的可能性。即使这条线能携带一百万个比特，结论也一样。
+
+\lead{一次任务与多次任务}在三角形的三个顶点上，每条非平凡的线至少花费 $1$。刚才的论证说明精确实现一个共享比特的最小成本为 $2$。处理 $n$ 个比特时，我们可以把 $n$ 份输入在各点合并后再变换。于是存在比逐份处理更大的选择空间。
+
+\begin{prop}\label{pr:subadd}
+设 $c_n$ 为在单位等边三角形的顶点间，从一个线的张量积精确得到 $D_{ABC}(2^n)$ 所需成本的下确界。则
+\[
+ c_{m+n}\le c_m+c_n,\qquad c_n\le 2n .
+\]
+\end{prop}
+\begin{proof}
+任取处理 $m$ 和 $n$ 个比特的两套方案。在每个顶点将其局部映射作张量积，输出的两个指标合并为一个 $2^{m+n}$ 值指标。成本相加，再分别取下确界即得第一式。反复使用第一式及 $c_1=2$ 得第二式。
+\end{proof}
+
+\problems
+\begin{tasks}
+\item 把式~\eqref{eq:fork} 中的 $M_C$ 换成 $e_i\otimes e_j\mapsto e_{i+j\bmod 2}$。列出输出的非零项，判断它与 $D_{ABC}(2)$ 是否相等。
+\item 在 $D_{ABC}(d)$ 的 $C$ 点施加什么映射，可以得到 $D_{AB}(d)$？当 $d>1$ 时，说明反向限制为何不成立。
+\item 证明限制关系有传递性。若每个局部映射都可逆，两个张量的限制关系如何？
+\end{tasks}

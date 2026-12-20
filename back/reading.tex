@@ -1,0 +1,26 @@
+\chapter{与原论文对读}\label{reading}
+\markboth{与原论文对读}{}
+\lead{底本}OpenAI，\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\textit{Arithmetic tensor geometry}}，OpenAI Math Release 预印本。仓库标记为 2026 年 12 月 11 日版，PDF 扉页日期为 12 月 9 日。以下页码按该版论文印刷页码标注。本讲义采用独立的章节和命题编号。
+
+\medskip
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+讲义 & 原文位置 & 对读重点\\
+\midrule
+第一章 & \S\,1.1，第 1--2 页 & 共享指标与线的加权长度\\
+第二章 & \S\,3.1，第 7 页 & 限制、直和与按点分组\\
+第三章 & \S\,2，第 6 页 & 跨割公式与单位矩阵块\\
+第四章 & \S\,2，第 6--7 页 & 投影积分与直和反例\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{投影公式的两种写法}原文取二维标准高斯向量 $g$，本篇用单位方向。写 $g=R u_\theta$，其中方向均匀且与长度独立，$R$ 的密度为 $r e^{-r^2/2}$（$r>0$），从而 $\mathbb E R=\sqrt{\pi/2}$。对宽度取平均时，原文的归一化给出
+\[
+ \frac{\sqrt{2\pi}}{2}\,\mathbb E[R\,b_I(\theta)]
+   =\frac{\pi}{2}\bar b(I)=\Delta(I).
+\]
+所以两种方法给线段和多边形相同的权重。
+
+\lead{本篇证明到哪里}定理~\ref{thm:cost} 处理一个共享指标之积经精确限制得到另一个的情形。原文第 1 节的推论 1.2 还允许次指数多个限制之和，以及范数误差和整除误差。第 4 章末尾的例子解释了为什么精确情形的证明不能直接推广。原文定理 2.1 对双误差下单个割的秩作估计，适合在读完第三章后选读。

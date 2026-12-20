@@ -1,0 +1,32 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+  \fill[ink] (0,0) rectangle (176,246);
+  \begin{scope}[shift={(89,91)},rotate=13]
+    \foreach \x in {-100,-90,...,100} \draw[white,opacity=.09] (\x,-70)--(\x,64);
+    \foreach \y in {-70,-60,...,60} \draw[white,opacity=.09] (-104,\y)--(104,\y);
+    \coordinate (A) at (-49,-24);
+    \coordinate (B) at (49,-24);
+    \coordinate (C) at (-9,42);
+    \fill[teal!60!black,opacity=.5] (A)--(B)--(C)--cycle;
+    \draw[white,line width=1pt] (A)--(B)--(C)--cycle;
+    \foreach \x/\y in {-49/-24,-9/42,49/-24}{
+      \draw[white,opacity=.8,densely dashed] (\x,\y)--(\x,-44);
+      \fill[white] (\x,\y) circle (1.45);
+      \fill[orange!75!white] (\x,-44) circle (1.1);}
+    \draw[orange!75!white,line width=1.6pt] (-49,-44)--(49,-44);
+    \draw[orange!75!white,line width=.85pt] (16,-51)--(16,48);
+    \node[white,above left] at (A) {$A$};
+    \node[white,above right] at (B) {$B$};
+    \node[white,above] at (C) {$C$};
+  \end{scope}
+  \fill[ink] (0,167) rectangle (176,246);
+  \fill[ink] (0,0) rectangle (176,21);
+  \node[anchor=west,white,font=\heiti\fontsize{33}{42}\selectfont] at (18,211) {算术张量几何};
+  \node[anchor=west,teal!35!white,font=\Large] at (18,193) {Arithmetic Tensor Geometry};
+  \node[anchor=west,white,font=\heiti\Large] at (18,177) {第一篇\quad 张量的几何};
+  \node[anchor=west,white,font=\small] at (18,11) {中文讲义\quad / \quad 试读稿};
+  \node[anchor=east,teal!30!white,font=\small] at (158,11) {2026\enspace ·\enspace 12};
+\end{tikzpicture}
+\null
+\end{titlepage}

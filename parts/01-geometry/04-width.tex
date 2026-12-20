@@ -1,0 +1,127 @@
+\chapter{从投影到半周长}\label{ch:width}
+\section{让一条直线扫过点集}
+三角形只有三种非平凡的割。对一般点集，如何给各种割分配权重？我们先固定一个方向 $u_\theta=(\cos\theta,\sin\theta)$，把每个点投影到这条有向轴上。选取阈值 $t$，将满足 $\langle P,u_\theta\rangle\le t$ 的点放在左侧，其余放在右侧，记所得的割为 $\cut_{\theta,t}$。
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+\draw[axis] (-.7,-.1)--(10.8,-.1)node[right]{$u_\theta$};
+\fill[sea!12] (0,-.25)rectangle(9.6,.05);
+\draw[wire] (0,-.1)--(9.6,-.1);
+\draw[sea,thick,fill=mist] (0,1.2)--(2.9,3.15)--(9.6,2.25)--(6.7,.65)--cycle;
+\foreach \x/\y/\p in {0/1.2/A,2.9/3.15/B,9.6/2.25/C,6.7/.65/D}{
+ \draw[slate,densely dotted] (\x,\y)--(\x,-.1);
+ \node[pt,label=above:$\p$] at (\x,\y){};
+ \fill[sea] (\x,-.1)circle(1.6pt);}
+\draw[cutline] (4.6,-.36)--(4.6,3.65);
+\node[below,rust] at (4.6,-.32){$t$};
+\node[below] at (0,-.28){$m_\theta$};
+\node[below] at (9.6,-.28){$M_\theta$};
+\end{tikzpicture}
+\figtext{当阈值落在投影区间内，直线会把四个点分到两侧。}
+\end{center}
+
+对共享指标 $D_I(d)$，记 $m_\theta,M_\theta$ 为 $I$ 在该轴上投影的最小值和最大值。只有当 $m_\theta\le t<M_\theta$ 时，割秩才贡献一个因子 $d$。若一侧为空，约定非零张量的割秩为 $1$。于是
+\[
+  \int_{\R}\log r_{\cut_{\theta,t}}(D_I(d))\,dt
+    =\underbrace{(M_\theta-m_\theta)}_{b_I(\theta)}\log d .
+\]
+这个积分只是把阶梯函数下的矩形面积加起来。宽度 $b_I(\theta)$ 只取决于凸包，因为任意凸组合的投影都位于原来的极值之间。
+
+\clearpage
+\section{平均宽度的归一化}
+反转方向不改变宽度，只需考虑 $0\le\theta<\pi$。若对这些方向取通常的平均，得到\key{平均宽度}
+\[
+ \bar b(I)=\frac{1}{\pi}\int_0^\pi b_I(\theta)\,d\theta .
+\]
+对长度为 $\ell$、方向角为 $\alpha$ 的线段，宽度为 $\ell|\cos(\theta-\alpha)|$，在半圈上的积分为 $2\ell$。为了使单位线段的成本等于 $1$，我们应当把该积分除以 $2$。
+
+\begin{prop}[平面投影公式]\label{pr:width}
+对任意非空有限点集 $I\subset\R^2$，有
+\[
+  \Delta(I)=\frac12\int_0^\pi b_I(\theta)\,d\theta
+        =\frac{\pi}{2}\bar b(I).
+\]
+\end{prop}
+\begin{proof}
+点和线段的情形已经清楚。设凸包为多边形，按边界顺序记各边向量为 $v_1,\ldots,v_k$。从投影最小的顶点出发沿边界走一圈，投影先从最小值增至最大值，再降回最小值。这里用到了凸性，任一垂直于投影轴的直线与凸包相交时，交集总是一段或一点。
+
+因此所有边的投影长度之和恰为两倍宽度。对方向积分得
+\[
+  2\int_0^\pi b_I(\theta)\,d\theta
+   =\sum_{j=1}^k\int_0^\pi|\langle v_j,u_\theta\rangle|\,d\theta
+   =2\sum_{j=1}^k\|v_j\|.
+\]
+最右边的求和给出多边形的周长。等式两边除以 $4$ 即得所求。
+\end{proof}
+
+\lead{用正方形核对常数}单位正方形在方向 $\theta$ 上的宽度为 $|\cos\theta|+|\sin\theta|$。半圈积分是 $4$，平均宽度是 $4/\pi$，半周长是 $2$。下面的割秩公式使用最后一个量。
+
+\clearpage
+\section{精确限制下的成本定理}
+把刚才的两次积分合在一起。对于固定在 $S$ 上的任意非零张量 $T$，定义
+\begin{equation}\label{eq:integral}
+  J(T)=\frac12\int_0^\pi\int_{\R}
+               \log r_{\cut_{\theta,t}}(T)\,dt\,d\theta .
+\end{equation}
+点集有限，固定方向后至多有 $|S|-1$ 个非平凡的阈值区间。投影顺序只在有限个方向上发生变化，因而积分有意义。
+
+\begin{thm}\label{thm:cost}
+若 $Y$ 是共享指标之积，则 $J(Y)=w(Y)$。若 $X$ 也是共享指标之积且 $Y\preceq X$，则 $w(Y)\le w(X)$。
+\end{thm}
+\begin{proof}
+用命题~\ref{pr:cross} 展开被积函数，分别计算每个指标的贡献。先对阈值积分，再用命题~\ref{pr:width}，得到
+\[
+ J(Y)=\sum_\nu\left(\frac12\int_0^\pi b_{I_\nu}(\theta)\,d\theta\right)
+           \log d_\nu
+      =\sum_\nu \Delta(I_\nu)\log d_\nu .
+\]
+若 $Y\preceq X$，命题~\ref{pr:monotone} 在每个割上都成立。取对数并积分，即得 $J(Y)\le J(X)$。
+\end{proof}
+
+\lead{一个等号例子}设 $A,B,C$ 依次在一条直线上。把 $D_{AB}(d)$ 和 $D_{BC}(d)$ 相乘，让 $B$ 只保留相同的下标，就能实现 $D_{ABC}(d)$。输入与输出的成本分别是
+\[
+ (|AB|+|BC|)\log d,\qquad |AC|\log d .
+\]
+两者相等。因此，在共线情形，最简单的两线构造已经最优。把 $B$ 移出直线后，这个构造仍然有效，但上下界之间会留出空隙。
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+\draw[wire] (0,0)--(2.4,0)--(5,0);
+\draw[slate,dashed] (8,0)--(13,0);
+\draw[wire] (8,0)--(10.4,1.8)--(13,0);
+\foreach \x in {0,8}{
+  \node[pt,label=below:$A$] at (\x,0){};
+  \node[pt,label=below:$C$] at (\x+5,0){};}
+\node[pt,label=above:$B$] at (2.4,0){};
+\node[pt,label=above:$B$] at (10.4,1.8){};
+\end{tikzpicture}
+\figtext{左图两线恰好覆盖线段。右图的构造比下界多花了半个绕行增量乘以 $\log d$。}
+\end{center}
+
+\clearpage
+\section{哪一步在求和时失效}
+原论文允许把许多不同的限制相加。若要从总和的成本推出某一项的成本很大，我们希望 $J$ 在两项相加时至多比其中较大者多出一个只依赖点集的常数。下面的例子表明做不到。
+
+取直线上三个点 $A=0,B=1,C=2$，令 $U=D_{AB}(d)$，$V=D_{BC}(d)$。在每个点都用两个互不相交的坐标块分别放置 $U,V$，相加得到\key{直和} $U\oplus V$。每个非平凡割的矩阵都是块对角矩阵，因而秩相加。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+割 & $r(U)$ & $r(V)$ & $r(U\oplus V)$\\
+\midrule
+$A\mid BC$ & $d$ & $1$ & $d+1$\\
+$AB\mid C$ & $1$ & $d$ & $d+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+直线扫描只能产生表中两种非平凡割及其反向。两个区间的长度都为 $1$，投影后同时乘以 $|\cos\theta|$。故
+\[
+ J(U)=J(V)=\log d,\qquad J(U\oplus V)=2\log(d+1).
+\]
+两者的差随 $d$ 无界增长。原因就在表中，第一行由 $U$ 提供大秩，第二行由 $V$ 提供大秩。逐行选出较大者再积分，结果可以远超任一项单独的积分。
+
+第二篇将研究满足 $\varphi(U\oplus V)=\varphi(U)+\varphi(V)$ 的谱点。取对数后，直和的值至多比两个对数中的较大者多 $1$。如何同时保留几何信息，将成为新的问题。
+
+\problems
+\begin{tasks}
+\item 在单位正方形的四个顶点共享一个 $d$ 值指标。用定理~\ref{thm:cost} 给出线的成本下界，再沿三条边构造一个上界。
+\item 在上表中取 $d=8$，计算 $J(U\oplus V)-\max\{J(U),J(V)\}$。证明对任意 $d>1$，这个差严格大于 $2$。
+\end{tasks}

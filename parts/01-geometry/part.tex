@@ -1,0 +1,34 @@
+\bookpart{张量的几何}
+在边长为 $1$ 的等边三角形上，三个顶点各拿到一个下标。我们希望它们永远相同，且都能取 $0$ 和 $1$。手头的材料却只有连接两个顶点的线，每条线的两端共享一个下标。各顶点可以在本地做线性变换。要实现目标，线的总成本至少是多少？
+
+两条边就能完成任务。选一个顶点，让它比较两条线带来的下标，只保留二者相等的项。这个构造的成本是 $2$。但假如一次处理 $n$ 个比特，允许三条边一起工作，每个比特还得花 $2$ 吗？
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\foreach \x/\t in {0/两条独立的线,8/一个共享指标}{
+  \begin{scope}[shift={(\x,0)}]
+  \coordinate(A) at (0,0);\coordinate(B) at (4,0);\coordinate(C) at (2,3.464);
+  \ifnum\x=0
+    \draw[slate,dashed] (A)--(B);
+    \draw[wire] (A)--node[left]{$i$}(C)--node[right]{$j$}(B);
+    \node[above] at (C) {$i=j$};
+  \else
+    \filldraw[fill=mist,draw=sea,thick] (A)--(C)--(B)--cycle;
+    \node at (2,1.2) {\large $k$};
+  \fi
+  \foreach \p in {A,B,C} \node[pt] at (\p){};
+  \node[below=4pt] at (2,0){\small\t};
+  \end{scope}}
+\draw[axis,thick] (4.6,1.45)--node[above]{\small 限制}(7.4,1.45);
+\end{tikzpicture}
+\end{center}
+本篇将证明，若用若干条线的张量积精确实现 $n$ 个共享比特，成本至少是 $3n/2$。初看之下，系数 $3/2$ 来自三次矩阵秩的计算。把三角形换成任意平面点集以后，我们会发现，这一系数的几何意义正是凸包周长的一半。
+
+\medskip
+\lead{先想一个极端情形}把两条线中的一条加粗，让它能携带任意多个比特，再把另一条线撤掉。总容量可以任意大，孤立的顶点却接触不到任何一个下标。第一个有用的下界，就来自对这个顶点的单独考察。
+
+\medskip
+\lead{阅读约定}默认熟悉线性代数与一元积分。所有空间均为有限维复向量空间，$\log$ 表示 $\log_2$。张量积按顶点重新分组。每章末尾有练习，书后给出参考解答。原文出处与本篇的证明范围见第~\pageref{reading}~页。
+\input{parts/01-geometry/01-shared}
+\input{parts/01-geometry/02-restriction}
+\input{parts/01-geometry/03-cuts}
+\input{parts/01-geometry/04-width}

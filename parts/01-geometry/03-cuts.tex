@@ -1,0 +1,94 @@
+\chapter{把张量切成矩阵}\label{ch:cuts}
+\section{从一张矩阵看见障碍}
+把点集 $S$ 分成两个非空集合 $L$ 和 $R$，记这个\key{割}为 $\cut=L\mid R$。把左侧的所有下标合成行标，右侧的所有下标合成列标，得到展平矩阵 $T^{[\cut]}$。定义\key{割秩}
+\[
+   r_{\cut}(T)=\rank T^{[\cut]} .
+\]
+行内或列内的下标次序只会改变排列，交换左右两侧则把矩阵转置。两者都不改变割秩。
+
+例如对 $C\mid AB$，按 $00,01,10,11$ 排列列标，比较上一章的目标和输入，有
+\[
+   D_{ABC}(2)^{[C\mid AB]}
+        =\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
+   \qquad W^{[C\mid AB]}=I_4 .
+\]
+前者秩为 $2$，后者秩为 $4$。点 $C$ 比较两个下标的操作淘汰了两个方向。对任意局部变换，割秩都沿着同一方向变化。
+
+\begin{prop}[割秩的单调性]\label{pr:monotone}
+若 $T\preceq X$，则对每个割 $\cut$ 都有 $r_\cut(T)\le r_\cut(X)$。
+\end{prop}
+\begin{proof}
+把 $L$ 侧的局部映射作张量积得到 $M_L$，同样得到 $M_R$。在选定的基下，
+\[
+ T^{[\cut]}=M_L X^{[\cut]} M_R^{\mathsf T}.
+\]
+左乘和右乘均不能增加矩阵秩。这里使用普通转置，因为我们变换的是张量的系数，过程里没有复共轭。
+\end{proof}
+
+只要找到一个割使不等式失效，就能否定一次限制。要系统地利用所有割，先要有一种不用写出大矩阵就能计算秩的方法。
+
+\clearpage
+\section{跨过割的指标才贡献秩}
+沿一条割看 $D_I(d)$。如果 $I$ 全部落在左边，右边只剩一个固定向量，割秩为 $1$。如果 $I$ 同时接触两侧，左边能读出 $j$，右边也能读出 $j$。两边下标相同时系数为 $1$，删去全零行列便得到 $I_d$。
+
+\begin{center}
+\begin{tikzpicture}
+\draw[cutline] (0,-.4)--(0,2.85);
+\node[above,slate] at (-2.3,2.5){$L$};\node[above,slate] at (2.3,2.5){$R$};
+\draw[wire] (-3.5,0)--node[left]{$a$}(-3.5,2.2)--node[pos=.34,above]{$b$}(3.5,2.2);
+\draw[wire] (-3.5,0)--node[pos=.34,below]{$c$}(3.5,0);
+\foreach \x/\y/\lab/\pos in {-3.5/2.2/A/above left,-3.5/0/B/below left,3.5/2.2/C/above right,3.5/0/D/below right}
+  \node[pt,label=\pos:$\lab$] at (\x,\y){};
+\end{tikzpicture}
+\figtext{指标 $a$ 留在左侧。若 $b,c$ 分别有 $3,5$ 种取值，则割秩为 $15$。}
+\end{center}
+
+\begin{prop}[跨割公式]\label{pr:cross}
+对式~\eqref{eq:weight} 的共享指标之积，记 $I_\nu\pitchfork\cut$ 表示 $I_\nu$ 在割的两侧都有点。则
+\[
+ r_\cut(Y)=\prod_{\nu:\, I_\nu\pitchfork\cut}d_\nu,
+ \qquad
+ \log r_\cut(Y)=\sum_{\nu:\, I_\nu\pitchfork\cut}\log d_\nu .
+\]
+\end{prop}
+\begin{proof}
+先分别展平每个因子再作 Kronecker 积，与先按点相乘再展平，只相差行列置换。每个展平矩阵都可以通过可逆行列变换化为一个单位块和若干零行、零列。作 Kronecker 积时单位块的阶数相乘。代入单个指标的割秩即可。
+\end{proof}
+
+\lead{把图中的矩阵写出来}设 $a$ 有两种取值。左边的行标是 $((a_A,b),(a_B,c))$，右边的列标是 $(b',c')$。删掉 $a_A\ne a_B$ 的全零行，按 $a_A$ 分块，再按 $(b,c)$ 排序，矩阵化为
+\[
+  \begin{pmatrix}I_{15}\\I_{15}\end{pmatrix}.
+\]
+两个块对应 $a_A=a_B=0$ 和 $a_A=a_B=1$。内部指标多出一个选择，只让同一组行重复出现，秩仍然是 $15$。
+
+\clearpage
+\section{等边三角形的成本下界}
+回到单位等边三角形。设输入是若干条线的张量积，在 $AB,BC,CA$ 三条边上分别放了 $x,y,z$ 比特。每个量都是该边各条线的 $\log d$ 之和。目标 $D_{ABC}(2^n)$ 沿任一非平凡割的秩都是 $2^n$。
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\foreach \dx/\ang/\eq in {0/0/{x+z\ge n},5/120/{x+y\ge n},10/-120/{y+z\ge n}}{
+  \begin{scope}[shift={(\dx,0)}]
+  \draw[wire] (0,0)--node[below]{$x$}(3,0)--node[right]{$y$}(1.5,2.598)--node[left]{$z$}cycle;
+  \draw[cutline,rotate around={\ang:(1.5,.866)}] (1.25,-.58)--(.12,1.38);
+  \node[pt,label=left:$A$] at (0,0){};
+  \node[pt,label=right:$B$] at (3,0){};
+  \node[pt,label=above:$C$] at (1.5,2.598){};
+  \node at (1.5,-1.12){$\eq$};
+  \end{scope}}
+\end{tikzpicture}
+\figtext{每次隔离一个顶点，对穿过虚线的容量求和。}
+\end{center}
+
+由命题~\ref{pr:monotone} 和命题~\ref{pr:cross}，精确实现目标必须满足图中的三个不等式。三式相加，每条边被数了两次，于是
+\[
+   2(x+y+z)\ge 3n,\qquad
+   \boxed{\frac32 n\le c_n\le 2n}.
+\]
+取 $x=y=z=n/2$ 可以使三个约束同时取等号。当 $n$ 为偶数时，这些容量甚至能用整数条二值线实现。但这样的输入能否经局部变换得到目标，仍然需要另外证明。割秩只给出了必要条件。
+
+\problems
+\begin{tasks}
+\item 考虑三条线 $D_{AB}(2),D_{BC}(3),D_{CA}(5)$ 的张量积。计算隔离 $A,B,C$ 三个点的割秩。仅用这些秩能否排除得到 $D_{ABC}(7)$？
+\item 把三边长度记作 $a=|AB|,b=|BC|,c=|CA|$。对图中三条不等式分别乘什么非负系数，能够推出
+\(ax+by+cz\ge n(a+b+c)/2\)？
+\end{tasks}

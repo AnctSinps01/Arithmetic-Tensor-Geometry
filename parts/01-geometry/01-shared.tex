@@ -1,0 +1,69 @@
+\chapter{一个指标，几个位置}
+\section{从两个求和式开始}
+把两个向量分别放在 $A,B$，再把第三个向量放在 $C$。观察
+\[
+  x_0y_0+x_1y_1,\qquad x_0y_0z_0+x_1y_1z_1 .
+\]
+左边只有一个自由选择，一旦选定 $x$ 的下标，$y$ 的下标就随之确定。右边多了一个因子，可供选择的下标仍然只有两个。若把系数写成数组，左边是单位矩阵，右边是一个 $2\times2\times2$ 的数组，只有 $000$ 和 $111$ 两个位置取值为 $1$。
+
+这里有两个不同的问题。一个下标能取多少个值？哪些位置必须使用它？将前者记作 $d$，将后者记作点集 $I$。
+
+\begin{defn}[共享指标]\label{def:shared}
+取有限点集 $S\subset\R^2$，$\varnothing\ne I\subseteq S$。在每个 $P\in I$ 放一份带标准基的 $\C^d$，令
+\[
+  D_I(d)=\sum_{j=0}^{d-1}\ \bigotimes_{P\in I} e_j^{(P)} .
+\]
+其余点各放一维因子 $1$，书写时省略。当 $I$ 恰有两个点时，称 $D_I(d)$ 为一条\key{线}（wire）。
+\end{defn}
+
+例如，用 $ABC$ 简记集合 $\{A,B,C\}$，有
+\[
+ D_{ABC}(2)=e_0\otimes e_0\otimes e_0+
+             e_1\otimes e_1\otimes e_1 .
+\]
+把 $x,y,z$ 看成三个位置上的线性形式，分别作用在这个张量上，便得到开头右侧的求和式。以下在系数张量和多线性式之间自由切换。
+
+\lead{位置有什么用？}把 $C$ 移到线段 $AB$ 的中点，上式的八个系数纹丝不动。不过，连接各点所需的长度发生了变化。我们希望给这种变化一个可以计算的量。
+
+\clearpage
+\section{用凸包给指标计价}
+记 $\Delta(I)$ 为 $I$ 的凸包周长的一半。若凸包退化成线段，沿线段走一个来回，半周长就是线段长度。若它只有一个点，则令 $\Delta(I)=0$。
+\begin{center}
+\begin{tikzpicture}[scale=.91]
+\foreach \x in {0,5,10}{
+ \begin{scope}[shift={(\x,0)}]
+ \ifnum\x=5
+   \filldraw[fill=mist,draw=sea,thick] (0,0)--(2.8,0)--(1.4,2.425)--cycle;
+   \node[pt,label=above:$C$] at (1.4,2.425){};
+   \node at (1.4,-1.05){$\Delta=3/2$};
+ \else
+   \draw[wire] (0,0)--(2.8,0);
+   \ifnum\x=10 \node[pt,label=above:$C$] at (1.4,0){};\fi
+   \node at (1.4,-1.05){$\Delta=1$};
+ \fi
+ \node[pt,label=below:$A$] at (0,0){};
+ \node[pt,label=below:$B$] at (2.8,0){};
+ \end{scope}}
+\end{tikzpicture}
+\figtext{固定 $|AB|=1$。第三个点是否改变半周长，取决于它的位置。}
+\end{center}
+
+独立选择两次下标，选择数相乘。希望记录的比特数相加，自然要取对数。对一组独立共享的指标，定义
+\begin{equation}\label{eq:weight}
+  Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu),\qquad
+  w(Y)=\sum_{\nu=1}^m \Delta(I_\nu)\log d_\nu .
+\end{equation}
+一条线的成本就是长度乘以所携带的比特数。例如长为 $3$ 的线共享一个八值指标，成本为 $3\log 8=9$。
+
+\lead{多给一个点看，会增加多少？}若原来只有 $A,B$ 共享一个比特，把 $C$ 加进来，增加的成本为
+\[
+  \Delta(ABC)-\Delta(AB)=
+    \frac{|AC|+|CB|-|AB|}{2}.
+\]
+这恰好是经 $C$ 绕行时多走路程的一半。三角不等式表明增量非负。第~\ref{ch:width}~章将从割秩推导出这个半周长公式。
+
+\problems
+\begin{tasks}
+\item $A=(0,0),B=(4,0),C=(0,3)$。把 $D_{AB}(8)$ 的指标也交给 $C$，成本增加多少？再交给 $P=(1,1)$ 呢？
+\item 说明同一组点上 $n$ 个独立的二值共享指标可合并成一个 $2^n$ 值指标。比较两种写法的成本。
+\end{tasks}
