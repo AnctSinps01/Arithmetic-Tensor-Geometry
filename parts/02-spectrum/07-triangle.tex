@@ -1,0 +1,138 @@
+\chapter{三角形张量的渐近次秩}\label{ch:triangle}
+\section{三条等容量线的精确限制}
+设 $q\ge 2$ 为整数。在单位等边三角形的三条边 $CA,AB,BC$ 上分别配置一个 $q$ 值指标 $i,j,k$。记 $e_{ij}=e_i\otimes e_j$，则按顶点 $A,B,C$ 分组所得的张量为
+\[
+  \triwire=D_{CA}(q)\otimes D_{AB}(q)\otimes D_{BC}(q)
+    =\sum_{0\le i,j,k<q}e_{ij}\otimes e_{jk}\otimes e_{ki}.
+\]
+每个局部空间均为 $\C^{q^2}$。由跨割公式，三个非平凡割的割秩均为 $q^2$，故 $Q(\triwire)\le q^2$。另一方面，在每个顶点只保留下标相等的基向量 $e_{ii}$，即可得到 $D_{ABC}(q)$。
+
+\begin{prop}[有限维情形下的严格不等式]\label{pr:strict-triangle}
+当 $q\ge2$ 时，$D_{ABC}(q^2)\npreceq\triwire$。
+\end{prop}
+\begin{proof}
+若存在这样的限制，则各点的局部映射都是 $q^2$ 阶方阵。沿隔离任一顶点的割展平，输出的秩为 $q^2$，因而该顶点的局部映射满秩。三个局部映射遂均可逆。
+
+现以线性形式 $f$ 收缩 $A$ 处因子，即在 $A$ 处施加 $f$ 并将所得二阶张量视为矩阵。对于 $D_{ABC}(q^2)$，选取任一坐标泛函均可得到秩为 $1$ 的矩阵。若三个局部映射可逆，则把该泛函与 $A$ 处的映射复合，在 $\triwire$ 上也应得到秩为 $1$ 的矩阵，因为其余两点的可逆映射保持矩阵秩。
+
+然而，令 $f_{ij}=f(e_{ij})$，在 $\triwire$ 上收缩得到
+\[
+ \sum_{k=0}^{q-1}\sum_{i,j=0}^{q-1} f_{ij}\,e_{jk}\otimes e_{ki}.
+\]
+按 $k$ 同时重排行列，所得矩阵由 $q$ 个相同的对角块 $(f_{ij})^{\mathsf T}$ 组成。若 $f\ne0$，其秩至少为 $q$，矛盾。
+\end{proof}
+
+特别地，第三章中取 $n=2$ 时，若总成本为 $3$，则三条割秩不等式必须同时取等，故 $x=y=z=1$。每条边上的线合并后只能得到 $W_2$，由命题~\ref{pr:strict-triangle} 知 $c_2>3$。以下考察当 $q$ 增大时，$Q(\triwire)$ 的对数与 $2\log q$ 之比能否趋于 $1$。
+
+\section{无三项等差数列的集合与对角限制}
+从 $\triwire$ 中选取若干项，要求每个局部基向量至多出现一次。仅满足这一条件仍有困难。各点只能独立地筛选本点的下标对，三个不同选中项的下标对可能重新组合成一个未选中的非零项。下面用整数集合控制这种组合。
+
+设 $N$ 为正整数，$E\subseteq\{1,\ldots,N\}$ 非空，且满足
+\begin{equation}\label{eq:ap-free}
+    a,b,c\in E,\quad a+b=2c\quad\Longrightarrow\quad a=b=c.
+\end{equation}
+即 $E$ 不含由三个不同整数组成的等差数列。取 $q=3N$，考虑由参数 $(s,a)$ 给出的三元组
+\[
+  (i,j,k)=(s,s+a,s+2a),\qquad 0\le s<N,\quad a\in E .
+\]
+因 $s+2a\le3N-1$，所有下标均在允许的范围内。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[axis] (-.7,0)--(10,0);
+ \foreach \x/\v in {0/i=s,4.4/j=s+a,8.8/k=s+2a}
+   \node[pt,label=below:$\v$] at (\x,0){};
+ \draw[wire] (0,.23)--node[above]{$j-i=a$}(4.4,.23);
+ \draw[wire] (4.4,.23)--node[above]{$k-j=a$}(8.8,.23);
+ \draw[rust,thick] (0,.65)--(0,1.25)--node[above]{$k-i=2a$}(8.8,1.25)--(8.8,.65);
+\end{tikzpicture}
+\figtext{三个顶点分别使用下标对 $(i,j)$、$(j,k)$ 和 $(k,i)$。每一对都唯一确定参数 $(s,a)$。}
+\end{center}
+
+\begin{prop}[对角张量的坐标提取]\label{pr:extract}
+若 $E$ 满足式~\eqref{eq:ap-free}，则
+\[
+  D_{ABC}(N|E|)\preceq W_{3N}.
+\]
+\end{prop}
+\begin{proof}
+在三个输出空间中均以 $(s,a)$ 为基下标。限定参数范围如上，分别规定
+\[
+ \begin{aligned}
+ A:\quad e_{s,s+a}&\longmapsto e_{(s,a)},\\
+ B:\quad e_{s+a,s+2a}&\longmapsto e_{(s,a)},\\
+ C:\quad e_{s+2a,s}&\longmapsto e_{(s,a)}.
+ \end{aligned}
+\]
+未列出的基向量均映为零。各行的输入下标对都能唯一确定 $s,a$，故这些规定分别定义了三个线性映射。
+
+若某一项 $e_{ij}\otimes e_{jk}\otimes e_{ki}$ 在上述映射下非零，则存在 $a,b,c\in E$ 使得
+\[
+ j-i=a,\qquad k-j=b,\qquad k-i=2c .
+\]
+前两式相加给出 $a+b=2c$，故 $a=b=c$。于是三个顶点对应的起点分别为 $i,j-b,i$，恰好相同。保留下来的每一项都是对角项。反过来，每个允许的 $(s,a)$ 恰给出一项，故输出为所求对角张量。
+\end{proof}
+
+\begin{exmp}[局部筛选产生的额外项]
+取 $N=4$。若 $E=\{1,2,3\}$，则 $(i,j,k)=(2,3,6)$ 在三点分别对应参数 $(2,1)$、$(0,3)$、$(2,2)$。三个局部映射都保留该项，所得下标却互不相同。改取 $E=\{1,2,4\}$，条件~\eqref{eq:ap-free} 成立，命题~\ref{pr:extract} 给出 $D_{ABC}(12)\preceq W_{12}$。
+\end{exmp}
+
+\section{整数格点的球面构造}
+为使提取的对角张量阶数在对数尺度上接近 $q^2$，需要使 $\log |E|$ 接近 $\log N$。以下给出 Behrend 构造的一种取参方式。
+
+\begin{prop}\label{pr:behrend}
+设 $h\ge2$ 为整数，$N=(2h)^h$。则存在满足式~\eqref{eq:ap-free} 的集合 $E\subseteq\{1,\ldots,N\}$，且
+\[
+   |E|\ge\frac{h^h}{h(h-1)^2+1}.
+\]
+\end{prop}
+\begin{proof}
+在整数格点集 $\{0,\ldots,h-1\}^h$ 中，平方范数只能取 $0$ 至 $h(h-1)^2$ 间的整数。因此存在一个平方范数相同的子集 $F$，其元素个数至少为上述下界。令
+\[
+   p(v)=1+\sum_{r=0}^{h-1} v_r(2h)^r,\qquad E=p(F).
+\]
+由进位制表示的唯一性，$p$ 是单射，且 $1\le p(v)\le N$。若 $p(u)+p(v)=2p(w)$，消去两边的常数 $2$ 后，各位数字之和至多为 $2h-2$，不会发生进位。因此 $u+v=2w$。又因三个向量等长，
+\[
+ \|u-v\|^2=2\|u\|^2+2\|v\|^2-4\|w\|^2=0 .
+\]
+故 $u=v=w$，从而 $E$ 满足式~\eqref{eq:ap-free}。
+\end{proof}
+
+\section{渐近次秩与最小成本}
+沿命题~\ref{pr:behrend} 给出的序列令 $h\to\infty$。由 $\log N=h\log h+h$ 及 $h\log h-O(\log h)\le\log |E|\le\log N$，可得
+\[
+   \frac{\log (N|E|)}{\log(3N)}\longrightarrow 2 .
+\]
+
+\begin{thm}\label{thm:triangle-rate}
+三角形张量 $W_2$ 的渐近次秩为 $4$。单位等边三角形上精确实现 $n$ 个三点共享比特的最小成本满足
+\[
+    \lim_{n\to\infty}\frac{c_n}{n}=\frac32 .
+\]
+\end{thm}
+\begin{proof}
+令 $k=\lceil\log(3N)\rceil$，$n_h=\lfloor\log(N|E|)\rfloor$。将每条边上的 $k$ 个二值指标合并并截取前 $3N$ 个坐标，再用命题~\ref{pr:extract}，得到
+\[
+ D_{ABC}(2^{n_h})\preceq D_{ABC}(N|E|)
+   \preceq W_{3N}\preceq W_2^{\otimes k}.
+\]
+因 $n_h/k\to2$，且 $Q(W_2^{\otimes k})\le4^k$，由渐近次秩极限的存在性可知 $\widetilde Q(W_2)=4$。
+
+上述构造的总成本为 $3k$，故 $c_{n_h}/n_h\le3k/n_h\to3/2$。由命题~\ref{pr:subadd} 的次可加性，$c_n/n$ 的极限存在，因而该子序列给出极限的上界 $3/2$。结合第三章的下界 $c_n\ge3n/2$ 即得结论。
+\end{proof}
+
+由命题~\ref{pr:asym-subrank}，所有谱点在 $W_2$ 上取值的下确界为 $4$，且每个非平凡割的割秩都达到该值。因此对所有谱点均有 $\varphi(D_{ABC}(4))=4\le\varphi(W_2)$。将定理~\ref{thm:comparison} 与命题~\ref{pr:strict-triangle} 对照，即得
+\[
+ D_{ABC}(4)\asres W_2,\qquad D_{ABC}(4)\npreceq W_2 .
+\]
+对构造给出的子序列 $k$，还可显式写出直和重数。令 $r_h=2k-n_h=o(k)$，由例~\ref{ex:copies}，取 $2^{r_h}$ 份直和即补足所缺的 $r_h$ 个共享比特，故
+\[
+ D_{ABC}(4)^{\otimes k}
+     \preceq\bigl(W_2^{\otimes k}\bigr)^{\oplus 2^{r_h}} .
+\]
+
+\problems
+\begin{tasks}
+\item 证明 $Q(W_3)\ge 3$，并说明为何 $Q(W_3)\le 8$。在 $A$ 点用非零线性形式收缩 $W_3$ 后，所得矩阵的秩有哪些可能值？
+\item 在命题~\ref{pr:extract} 中取 $N=3$、$E=\{1,3\}$。写出保留的全部三元组，并计算输出的三个割秩。
+\end{tasks}

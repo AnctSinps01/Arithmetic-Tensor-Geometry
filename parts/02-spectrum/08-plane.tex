@@ -1,0 +1,129 @@
+\chapter{谱泛函与欧氏距离}\label{ch:plane}
+\section{对角张量的谱值与诱导距离}
+在固定点集 $S$ 上，谱点的公理尚未使用平面几何。为了将一个谱点与点间距离联系起来，先考察它在各个子集的对角张量上的取值。
+
+设 $|S|\ge2$，$\varphi\in\specS$，$a>0$。由命题~\ref{pr:rank-bounds}，非零张量的谱值至少为 $1$。定义尺度为 $a$ 的\key{谱泛函}
+\[
+ H(T)=a\log\varphi(T)\quad(T\ne0),\qquad H(0)=-\infty .
+\]
+由谱点的可乘性，$H$ 对非零张量的张量积可加。对非空子集 $I\subseteq S$，记
+\[
+ \delta_H(I)=H(D_I(2)),\qquad d_H(P,Q)=\delta_H(\{P,Q\}).
+\]
+特别地，$\delta_H(S)=a$。当 $I$ 为单点集时，$D_I(2)$ 是非零简单张量，故 $\delta_H(I)=0$。
+
+\begin{prop}[对角张量的维数依赖关系]\label{pr:diagonal}
+对任意正整数 $q$ 和非空子集 $I\subseteq S$，有
+\[
+  H(D_I(q))=\delta_H(I)\log q .
+\]
+\end{prop}
+\begin{proof}
+对任意 $m\ge1$，令 $k=\lfloor m\log q\rfloor$，则 $2^k\le q^m<2^{k+1}$。在 $I$ 上各点同时截取初始坐标，得到
+\[
+ D_I(2^k)\preceq D_I(q^m)\preceq D_I(2^{k+1}).
+\]
+将独立指标合并，并应用单调性与可加性，得
+\[
+ k\delta_H(I)\le mH(D_I(q))\le(k+1)\delta_H(I).
+\]
+三项同除以 $m$，令 $m\to\infty$ 即得结论。
+\end{proof}
+
+函数 $d_H$ 非负、对称，且 $d_H(P,P)=0$。在三个不同顶点 $P,Q,R$ 中，于 $Q$ 处施加线性形式 $e_i\otimes e_j\mapsto\delta_{ij}$，即可得到
+\[
+ D_{PR}(2)\preceq D_{PQ}(2)\otimes D_{QR}(2).
+\]
+因此 $d_H(P,R)\le d_H(P,Q)+d_H(Q,R)$。不同顶点之间的距离可能为零，故 $d_H$ 是伪度量。例如取 $\varphi=r_{L\mid R}$、$a=1$，则同侧两点间距离为 $0$，异侧两点间距离为 $1$。
+
+\begin{prop}[三点对角张量的上界]\label{pr:spectral-triangle}
+对 $S$ 中三个不同顶点 $A,B,C$，有
+\[
+ 2\delta_H(ABC)\le d_H(A,B)+d_H(B,C)+d_H(C,A).
+\]
+\end{prop}
+\begin{proof}
+沿用定理~\ref{thm:triangle-rate} 中的整数 $k,n_h$，在其余点补入一维平凡因子。由 $D_{ABC}(2^{n_h})\preceq W_2^{\otimes k}$ 得
+\[
+ n_h\delta_H(ABC)\le k\bigl(d_H(A,B)+d_H(B,C)+d_H(C,A)\bigr).
+\]
+同除以 $k$ 并利用 $n_h/k\to2$ 即得结论。
+\end{proof}
+
+\section{指标位置的变动与谱值估计}
+设非零张量 $T\in\bigotimes_{i=1}^s\C^{q_i}$ 的第 $i$ 个因子配置在点 $x_i\in S$。允许多个因子配置在同一点，按点合并后在空余点补入一维平凡因子，以 $H(T;x)$ 表示所得谱值。若将第 $i$ 个因子从 $P$ 移至 $Q$，其他位置不变，记新配置为 $y$。把该因子单独写出，令
+\[
+ T=\sum_{j=0}^{q_i-1}e_j^{(P)}\otimes T_j .
+\]
+在 $P,Q$ 间附加一条 $q_i$ 值线后，$P$ 处含有两个维数为 $q_i$ 的因子。对这两个因子施加线性形式 $e_j\otimes e_k\mapsto\delta_{jk}$，其余因子保持不变，得到
+\[
+  \sum_{j,k}\delta_{jk}e_k^{(Q)}\otimes T_j
+       =\sum_j e_j^{(Q)}\otimes T_j .
+\]
+故 $H(T;y)\le H(T;x)+d_H(P,Q)\log q_i$。逆向移动给出反向估计。依次移动所有因子，便得到原论文式~(3.1)
+\begin{equation}\label{eq:transport}
+  |H(T;x)-H(T;y)|\le\sum_{i=1}^s d_H(x_i,y_i)\log q_i .
+\end{equation}
+若两个位置的诱导距离为零，任意因子在这两个位置之间移动均不改变谱值。
+
+\section{欧氏平面上的相容谱泛函族}
+为同时比较不同点集上的张量，需规定添加一维因子时谱值如何变化。对每个非空有限集 $S\subset\R^2$ 给定谱泛函 $H_S$。若 $S$ 为单点集，约定 $H_S$ 在非零张量上取值为零，并仍令 $H_S(0)=-\infty$。若对每对非空有限集 $I\subseteq S$ 和 $I$ 上的任意张量 $T$ 均有
+\[
+  H_S(T\otimes\mathbf 1_{S\setminus I})=H_I(T),
+\]
+称这族泛函\key{相容}。当 $I=S$ 时，无须添加因子。
+
+\begin{thm}[平面谱泛函，引用原论文定理 1.1 的第一部分]\label{thm:plane}
+欧氏平面上存在相容的谱泛函族，使得对每个非空有限集 $S\subset\R^2$、每个非空 $I\subseteq S$ 及每个正整数 $q$ 均有
+\[
+  H_S(D_I(q))=\Delta(I)\log q.
+\]
+当 $|S|\ge2$ 时，存在 $\varphi_S\in\specS$ 使得 $H_S=\Delta(S)\log\varphi_S$ 在非零张量上成立。
+\end{thm}
+
+这一存在性结论是本章引用的主要结果。第四章的投影积分给出了具有相同对角值的泛函 $J$，但例~\ref{ex:direct-sum-fail} 已说明 $J$ 一般不满足谱泛函的求和估计。因此，单独计算投影积分尚不足以构造定理中的谱点。
+
+取 $I=PQ$ 和 $q=2$，可知 $d_{H_S}(P,Q)=|PQ|$。因而式~\eqref{eq:transport} 中的距离此时恰为欧氏距离。另取 $|I|\ge2$，将相容性等式两边代入各自的尺度，得到
+\[
+ \varphi_S(T\otimes\mathbf1_{S\setminus I})
+     =\varphi_I(T)^{\Delta(I)/\Delta(S)} .
+\]
+可见，添加平凡因子时保持不变的是带有尺度的谱值 $H$。例如当 $S=ABC$ 为单位等边三角形时，$\varphi_{AB}(D_{AB}(2))=2$，而在 $C$ 处补入平凡因子后，$\varphi_{ABC}(D_{AB}(2))=2^{2/3}$。
+
+\section{精确分解的成本下界}
+\begin{thm}[若干张量限制之和]\label{thm:exact-sum}
+设有限集 $S\subset\R^2$ 至少含两个点，$Y$ 是 $S$ 上的共享指标之积，且存在精确分解 $Y=\sum_{j=1}^m T_j$，其中 $m\ge1$。若每个 $T_j$ 都是线张量积 $X_j$ 的限制，则
+\begin{equation}\label{eq:exact-sum}
+  \max_{1\le j\le m} w(X_j)\ge w(Y)-\Delta(S)\log m .
+\end{equation}
+各 $X_j$ 可分别使用 $S$ 以外的有限个辅助点，此时要求限制后在辅助点上只余一维平凡因子。
+\end{thm}
+\begin{proof}
+固定定理~\ref{thm:plane} 中的一族泛函。设 $S_j$ 为 $S$ 与第 $j$ 项辅助点的并集。由相容性、限制单调性及对角张量公式，
+\[
+  H_S(T_j)
+    =H_{S_j}(T_j\otimes\mathbf1_{S_j\setminus S})
+    \le H_{S_j}(X_j)=w(X_j).
+\]
+在共同的输出点集 $S$ 上对谱点 $\varphi_S$ 应用式~\eqref{eq:spectral-sum}，取对数并乘以 $\Delta(S)$，得到
+\[
+ w(Y)=H_S(Y)\le \max_j H_S(T_j)+\Delta(S)\log m .
+\]
+代入各项的估计即得结论。此处先消去辅助点，再对输出张量求和，故附加项中只出现 $\Delta(S)$。
+\end{proof}
+
+\begin{exmp}[次指数项数下的成本下界]
+设 $S=ABC$ 为单位等边三角形，$Y_n=D_{ABC}(2^n)$。若 $Y_n$ 是 $m_n$ 个线张量积的限制之和，则至少有一个输入的成本不低于
+\[
+  \frac32\,n-\frac32\log m_n .
+\]
+当 $m_n=2^{o(n)}$ 时，此下界为 $3n/2-o(n)$。若取 $m_n=2^n$，下界退化为零。此时把对角张量逐项展开，每项均为非零简单张量，确实可从成本为零的平凡张量得到。
+\end{exmp}
+
+以上论证使用了精确等式 $Y=\sum_jT_j$。若只知道该和与 $Y$ 在某种范数下相近，就不能直接将求和估计左端替换为 $H_S(Y)$。例如矩阵 $\operatorname{diag}(1,\varepsilon)$ 在 $\varepsilon\ne0$ 时的秩恒为 $2$，而极限矩阵的秩为 $1$。第三篇将先对单个割研究范数误差和整除误差的共同影响，再讨论一般谱泛函的稳定性问题。
+
+\problems
+\begin{tasks}
+\item 设 $I$ 为 $S$ 的非空子集。证明 $\max_{P,Q\in I}d_H(P,Q)\le\delta_H(I)$，并证明 $\delta_H(I)$ 不超过以 $I$ 为顶点集的任一生成树的边长之和，其中边长按 $d_H$ 计量。
+\item 取 $A=(0,0)$、$B=(1,0)$、$C=(2,0)$，并令 $U=D_{AB}(d)$、$V=D_{BC}(d)$。对定理~\ref{thm:plane} 中的 $H_S$ 计算 $H_S(U\oplus V)$，与例~\ref{ex:direct-sum-fail} 中的 $J(U\oplus V)$ 比较。
+\end{tasks}

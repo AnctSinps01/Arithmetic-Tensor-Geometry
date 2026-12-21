@@ -1,0 +1,113 @@
+\chapter{渐近限制与谱比较}\label{ch:comparison}
+\section{张量幂的直和重数}
+设 $X,Y$ 是固定点集 $S$ 上的两个非零张量，$|S|\ge 2$。若 $X\preceq Y$，对实现限制的各局部映射取 $n$ 次张量幂，即得 $X^{\otimes n}\preceq Y^{\otimes n}$。现在允许在输入端使用若干份 $Y^{\otimes n}$ 的直和。由例~\ref{ex:copies}，重数为 $m$ 的直和等价于附加一个由全部顶点共享的 $m$ 值指标，因而每份张量对应的附加比特数为 $(\log m)/n$。
+
+\begin{defn}[渐近限制]\label{def:asres}
+若存在一列正整数 $m_n$，使得
+\[
+ X^{\otimes n}\preceq (Y^{\otimes n})^{\oplus m_n}
+ \quad(n\ge 1),\qquad
+ \lim_{n\to\infty}\frac{\log m_n}{n}=0 ,
+\]
+则称 $X$ 是 $Y$ 的\key{渐近限制}，记作 $X\asres Y$。
+\end{defn}
+
+条件 $m_n=2^{o(n)}$ 限制的是直和重数的增长率。每个 $n$ 所对应的限制仍须精确成立。例如，$m_n=n^2$ 符合要求，而 $m_n=2^{n/10}$ 即使向上取整也不符合要求。
+
+若 $X\asres Y$，任取 $\varphi\in\specS$，则
+\[
+ \varphi(X)^n\le m_n\varphi(Y)^n .
+\]
+两端取 $n$ 次方根，利用 $m_n^{1/n}\to1$，即得 $\varphi(X)\le\varphi(Y)$。为了证明逆命题，需要一个同时涉及全部谱点的比较定理。
+
+\section{严格比较与非严格比较}
+\begin{thm}[严格谱比较，引用原论文命题 3.1]\label{thm:strict}
+在固定的有限点集 $S$ 上，设 $X,Y$ 非零。若每个 $\varphi\in\specS$ 都满足 $\varphi(X)<\varphi(Y)$，则存在与 $n$ 无关的正整数 $C$，使得
+\[
+   X^{\otimes n}\preceq (Y^{\otimes n})^{\oplus C}
+   \qquad(n\ge1).
+\]
+\end{thm}
+此处引用的是原命题在复数域上的严格比较部分，证明依赖 Strassen 的渐近谱理论。下面给出从严格不等式过渡到非严格不等式的推导。关键在于，允许的直和重数可以随 $n$ 次指数增长。
+
+\begin{thm}[渐近限制的谱刻画]\label{thm:comparison}
+对 $S$ 上的非零张量 $X,Y$，有
+\[
+ X\asres Y
+ \quad\Longleftrightarrow\quad
+ \varphi(X)\le\varphi(Y)\quad\text{对所有 }\varphi\in\specS .
+\]
+\end{thm}
+\begin{proof}
+必要性已在上一节证明。反过来，设所有谱点均满足所给的非严格不等式。记 $b_n$ 为满足 $X^{\otimes n}\preceq(Y^{\otimes n})^{\oplus b_n}$ 的最小正整数，并约定 $b_0=1$。由于 $\oneS\preceq Y$ 且 $X\preceq D_S(R(X))$，取 $R(X)$ 份 $Y$ 的直和即可限制出 $X$，故 $b_1$ 有限。将两次限制作张量积并应用分配律，得
+\[
+ b_{p+q}\le b_p b_q.
+\]
+于是每个 $b_n$ 都有限。
+
+固定正整数 $k$，在 $Y^{\otimes k}$ 上附加一个全点共享的二值指标。由 $\varphi(Y)\ge1$，对任意谱点均有
+\[
+ \varphi(X^{\otimes k})\le\varphi(Y)^k
+     <2\varphi(Y)^k
+     =\varphi\bigl(D_S(2)\otimes Y^{\otimes k}\bigr).
+\]
+将定理~\ref{thm:strict} 应用于这两个张量，得到仅依赖于 $k,X,Y$ 的整数 $C_k$。取 $\ell$ 次幂时，附加的 $\ell$ 个二值指标合并为一个 $2^\ell$ 值指标，因而 $b_{k\ell}\le C_k2^\ell$。
+
+对 $n=k\ell+r$，其中 $0\le r<k$，有
+\[
+ b_n\le C_k2^\ell\max_{0\le j<k}b_j,\qquad
+ \limsup_{n\to\infty}\frac{\log b_n}{n}\le\frac1k .
+\]
+先固定 $k$ 令 $n$ 趋于无穷，常数 $C_k$ 对极限的贡献为零。再令 $k$ 趋于无穷，由 $b_n\ge1$ 得 $\log b_n=o(n)$。取 $m_n=b_n$ 即得结论。
+\end{proof}
+
+\section{渐近秩与渐近次秩}
+对非零张量 $T$，定义
+\[
+ \widetilde R(T)=\lim_{n\to\infty}R(T^{\otimes n})^{1/n},
+ \qquad
+ \widetilde Q(T)=\lim_{n\to\infty}Q(T^{\otimes n})^{1/n}.
+\]
+将两个简单张量分解相乘可知 $R(X\otimes Y)\le R(X)R(Y)$。将两个对角张量的提取映射相乘，得到 $Q(X\otimes Y)\ge Q(X)Q(Y)$。因此两列对数分别为次可加和超可加数列。由次可加数列的极限定理及 $1\le Q(T^{\otimes n})\le R(T)^n$，上述极限均存在。
+
+\begin{prop}[渐近秩的上确界公式]\label{pr:asym-rank}
+对任意非零张量 $T$，有
+\[
+   \widetilde R(T)=\sup_{\varphi\in\specS}\varphi(T).
+\]
+\end{prop}
+\begin{proof}
+记右端为 $\rho$。由命题~\ref{pr:rank-bounds}，$\varphi(T)^n\le R(T^{\otimes n})$，所以 $\rho\le\widetilde R(T)$。反过来，固定 $k\ge1$，令 $a_k=\lfloor\rho^k\rfloor+1$。对每个谱点都有
+\[
+  \varphi(T^{\otimes k})\le\rho^k<a_k=\varphi(D_S(a_k)).
+\]
+由严格谱比较，存在常数 $C_k$，使 $T^{\otimes k\ell}$ 可由 $C_k$ 份 $D_S(a_k^\ell)$ 的直和限制得到。故
+\[
+ R(T^{\otimes k\ell})\le C_k a_k^\ell .
+\]
+取 $k\ell$ 次方根，先令 $\ell\to\infty$，得 $\widetilde R(T)\le a_k^{1/k}$。再由 $\rho^k<a_k\le 2\rho^k$ 令 $k\to\infty$ 即得反向不等式。
+\end{proof}
+
+对次秩，命题~\ref{pr:rank-bounds} 直接给出 $\widetilde Q(T)\le\inf_{\varphi\in\specS}\varphi(T)$。反向估计需要处理严格比较定理在输入端引入的额外直和。下面证明足以用于三角形的情形。
+
+\begin{prop}[具有非平凡对角限制的张量]\label{pr:asym-subrank}
+若 $Q(T)\ge 2$，则 $\widetilde Q(T)=\inf_{\varphi\in\specS}\varphi(T)$。
+\end{prop}
+\begin{proof}
+记右端为 $\sigma\ge2$。固定 $k\ge1$，令 $b=\lceil\sigma^k\rceil-1$，则 $1\le b<\varphi(T)^k$ 对每个谱点都成立。由定理~\ref{thm:strict}，存在 $C_k$ 使得
+\[
+ D_S(b^\ell)\preceq D_S(C_k)\otimes T^{\otimes k\ell}
+ \qquad(\ell\ge1).
+\]
+取 $h=\lceil\log C_k\rceil$。由于 $D_S(2)\preceq T$，从 $h$ 份 $T$ 中可以得到 $D_S(2^h)$，再保留前 $C_k$ 个坐标即可得到 $D_S(C_k)$。当 $h=0$ 时约定 $T^{\otimes 0}=\oneS$。于是
+\[
+ Q(T^{\otimes(k\ell+h)})\ge b^\ell.
+\]
+对固定的 $k$，额外使用的份数 $h$ 与 $\ell$ 无关。取 $(k\ell+h)$ 次方根并令 $\ell\to\infty$，得 $\widetilde Q(T)\ge b^{1/k}$。最后，由 $\sigma^k-1\le b<\sigma^k$ 令 $k\to\infty$，即得 $\widetilde Q(T)\ge\sigma$。
+\end{proof}
+
+\problems
+\begin{tasks}
+\item 证明若 $X\asres Y$ 且 $Y\asres Z$，则 $X\asres Z$。写出合成限制所需的直和重数。
+\item 设 $a,b$ 为正整数。求满足 $D_S(a)^{\otimes n}\preceq(D_S(b)^{\otimes n})^{\oplus m}$ 的最小正整数 $m$，并由此确定渐近限制成立的充要条件。
+\end{tasks}
