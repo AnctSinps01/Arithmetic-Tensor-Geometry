@@ -1,0 +1,80 @@
+\chapter{素数处的逼近与复数插值}
+\section{有理系数的一元多项式族}
+若系数属于 $\Q$，在通常绝对值下只有一个嵌入，不能再从域迹中取得另一份共轭张量。以下改在一个固定素数 $p$ 处考察 $T$。对 $\Q_p$ 上的数组 $U$ 记 $\|U\|_p=\max_{\mathbf i}|U_{\mathbf i}|_p$。因为张量积的系数为各系数两两相乘，$\|U\otimes V\|_p=\|U\|_p\|V\|_p$。求和时由非阿基米德三角不等式，只须取各项范数的最大值。
+
+沿用第二十章的 $X,S,w,J,P,g$。固定 $\theta\in\Q_p$ 及与 $J$ 无关的正常数 $C,a$。令
+\[
+ F(z)=\sum_{i=0}^{d}F_i z^i,\qquad d\le P ,
+\]
+其中各 $F_i$ 是与 $X$ 同形的有理张量。$F(\theta)$ 按 $\Q_p$ 的运算求值，$F(z)$ 在 $z\in\C$ 时按复数运算求值。这两种求值共用同一组有理系数。
+
+\begin{thm}[有理数域上的有限处转移]\label{thm:finite}
+设 $P\le H\le PCJ^a$，$Q/P$ 超多项式增长，$\log Q\le CJ^a$。不存在一列有理张量 $T$ 与上述多项式 $F$ 满足
+\[
+ \begin{aligned}
+ \operatorname{size}(T)&\le H,\qquad \|T-X\|_F\le2^{-P^{1/5}},\\
+ \operatorname{size}((F_i)_{i=0}^{d})&\le QCJ^a,\qquad
+ \|T-F(\theta)\|_p\le2^{-Q},
+ \end{aligned}
+\]
+且对每个 $|z|\le1$ 的复数 $z$，$F(z)$ 都有上界为 $w-g$ 的多项式证书，证书大小界对 $z$ 一致。
+\end{thm}
+
+此为原论文定理~16.7 所用方法在一元、整个单位圆盘上有精确证书时的结论。原定理允许在一部分复参数上只有高精度近似，因而要另外控制插值。本章可直接选取单位根，证明也无须对 $\theta$ 作超越性假设。
+
+\section{集中在一个素数处的分母}
+\begin{prop}\label{pr:lift}
+设 $b$ 为正整数，$y\in\Q_p$。存在有理数 $c=bk/p^s$，其中 $k,s$ 为非负整数，使
+\[
+ |y-c|_p\le|b|_p,\qquad 0\le c<b .
+\]
+\end{prop}
+\begin{proof}
+取 $s\ge1$ 使 $p^s y/b\in\Z_p$，再取它模 $p^s$ 的代表 $0\le k<p^s$。将 $|p^sy/b-k|_p\le p^{-s}$ 两边乘以 $|b/p^s|_p$ 即得。
+\end{proof}
+\begin{exmp}[分母与同余]
+取 $p=3$、$y=1/3$、$b=4$ 时，可取 $s=1,k=1$，得到 $c=4/3$。此时 $y-c=-1$ 在 $3$ 处为整数，而 $c$ 在其余素数处都保留了因子 $4$ 所要求的整除性。
+\end{exmp}
+
+\section{修正张量幂的整除条件}
+\begin{proof}[定理~\ref{thm:finite} 的证明]
+反设存在这样的序列。固定 $B$，令 $t=J^B$、$q=\lfloor P^{1/10}\rfloor$、$m=2^q$。设 $D,D_F$ 分别为 $T$ 和全部 $F_i$ 的最小公共分母，则 $\log D\le H$、$\log D_F\le QCJ^a$。取最小正整数 $M$ 使 $p^M\ge2^{6tH}$。令 $k$ 为最接近 $p^M/(mD^t)$ 的整数，置
+\[
+ \xi=\frac{mD^t k}{p^M}.
+\]
+因 $q\le H$，有 $|\xi-1|_\infty\le mD^t/(2p^M)\le2^{-4tH}$，且 $|\xi|_p\le p^M<p\,2^{6tH}$。记 $U=T^{\otimes t}$。如第十九章所证，由 $\|T\|_F\le1+\sqrt{D_X}$ 得
+\[
+ L=X^{\otimes t}-\xi U,\qquad \|L\|_F=J^{-\omega(1)} .
+\]
+另一方面，$\xi U/m$ 的系数以 $p^M$ 为公共分母，只须再处理素数 $p$。
+
+令 $F(z)^{\otimes t}=\sum_{i=0}^{dt} A_i z^i$，则 $D_F^t A_i$ 都是整数张量。由 $\|T\|_p\le2^H$ 以及逼近条件，$\|F(\theta)\|_p\le2^H$。逐个替换张量因子并用强三角不等式，得
+\[
+ \|\xi(U-F(\theta)^{\otimes t})\|_p
+ \le p\,2^{6tH+(t-1)H-Q}\le 2^{-q}\le |m|_p .
+\]
+这里 $Q/(tH)\to\infty$，最后一个不等式在 $p=2$ 时取等号。
+
+对每个 $i$，在命题~\ref{pr:lift} 中取 $b=mD_F^t$、$y=\xi\theta^i$，得 $c_i$。置
+\[
+ Z=\sum_{i=0}^{dt}c_iA_i,\qquad G=\xi U-Z .
+\]
+则 $\|(\xi\theta^i-c_i)A_i\|_p\le|mD_F^t|_p|D_F|_p^{-t}=|m|_p$，故 $\|G\|_p\le|m|_p$。又 $c_iA_i/m$ 只可能含 $p$ 的幂作分母，所以 $G/m$ 的各项也是如此。它们的 $p$ 进绝对值均不超过 $1$，约分后分母只能为 $1$。于是 $G_{\mathbf i}\in2^q\Z$，且 $X^{\otimes t}=Z+G+L$。
+
+\medskip
+\noindent\key{从复数取值恢复系数}\quad
+取 $n=dt+1$，$\zeta=\exp(2\pi\mathrm i/n)$，其中 $\mathrm i^2=-1$。对 $0\le i,j<n$，有限等比和 $n^{-1}\sum_{r=0}^{n-1}\zeta^{r(j-i)}$ 在 $j=i$ 时为 $1$，其余情形为零。故
+\[
+ A_i=\frac1n\sum_{r=0}^{n-1}\zeta^{-ri}F(\zeta^r)^{\otimes t},
+ \qquad Z=\sum_{r=0}^{n-1}b_rF(\zeta^r)^{\otimes t},
+\]
+其中 $b_r=n^{-1}\sum_i c_i\zeta^{-ri}$。由 $0\le c_i<mD_F^t$ 得 $|b_r|\le mD_F^t$。故 $\log^+|b_r|\le q+tQCJ^a$，其中 $C,a$ 为定理中固定的常数。项数满足 $\log n\le\log(P+1)+\log(t+1)$。每项证书上界之和至多为 $t(w-g)$，所有大小条件均符合定理~\ref{thm:obstruction}，因而矛盾。
+\end{proof}
+
+上面的修正系数在 $\Q_p$ 中选定，而 $Z$ 的谱值上界来自复数单位圆上的取值。中间的 $A_i$ 全部是有理张量，这一点使两步可以用同一个 $Z$ 衔接。证明没有把一般的 $p$ 进数直接当成复数使用。
+
+\problems
+\begin{tasks}
+\item 取 $p=2$、$b=6$、$y=3/4$，在命题~\ref{pr:lift} 中取 $s=3$，求 $k,c$ 并核对误差。
+\item 设 $F(z)=U+zV$、$t=2$。写出 $A_0,A_1,A_2$，再用三个三次单位根处的取值表示 $A_1$。
+\end{tasks}

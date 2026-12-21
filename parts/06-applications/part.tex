@@ -1,2 +1,16 @@
-% \bookpart{理论应用}
-% 在此按顺序引入章节。
+\addtocontents{toc}{\protect\newpage}
+\bookpart{理论应用}
+在欧氏平面中取单位等边三角形的三个顶点 $A,B,C$，每个顶点取 $\C^2$ 及标准基。令
+\[
+ X=D_{ABC}(2),\qquad
+ V=(u_0e_0+u_1e_1)^{(A)}\otimes D_{BC}(2).
+\]
+这里 $D_{BC}(2)$ 只写出 $B,C$ 两处的槽位。由半周长公式，$\price(X)=3/2$。无论 $u_0,u_1$ 取何复数，$\price(V)\le1$。因而 $V$ 有一个上界比目标值小 $1/2$ 的多项式表示。
+
+若同一张量的系数都在 $\Z[\sqrt2]$ 中，一个实嵌入下接近 $X$，另一个实嵌入下接近某个这样的 $V$，两次逼近能同时达到怎样的精度？第二十一章将从第五篇的取迹公式得到限制。第二十二章将第二种逼近换成素数处的逼近，解释为何还要考察复数参数上的多项式取值。
+
+第二十三章从矩阵乘积推导上述类型的证书，并说明原论文两阶段矩阵乘积判据的条件。第二十四章通过有理逼近与代数数的关系讨论这些方法在超越性问题中的适用范围。
+\input{parts/06-applications/21-archimedean}
+\input{parts/06-applications/22-finite}
+\input{parts/06-applications/23-matrices}
+\input{parts/06-applications/24-approximation}

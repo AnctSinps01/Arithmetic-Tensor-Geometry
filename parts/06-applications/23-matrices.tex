@@ -1,0 +1,106 @@
+\chapter{矩阵乘积的切片与谱值证书}
+\section{端点矩阵与指定下标的投影}
+在欧氏平面取两点 $O=(0,0),T=(1,0)$，另取互异的 $P_1,\ldots,P_r$，均不同于两个端点。依次按 $O,P_1,\ldots,P_r,T$ 排列槽位。设第 $j$ 个中间点的空间为 $\C^{d_j}$，$d_j\ge2$。两个端点各取一组由 $(h,\mathbf x)$ 编号的基，$h$ 有 $d_0\ge1$ 种取值，$\mathbf x=(x_1,\ldots,x_r)$，$0\le x_j<d_j$。目标是
+\[
+ X=D_{OT}(d_0)\otimes\bigotimes_{j=1}^r D_{\{O,P_j,T\}}(d_j).
+\]
+固定中间点的下标为 $\mathbf y$，以 $T$ 的下标为行、$O$ 的下标为列，余下的系数组成矩阵 $X_{\mathbf y}$。由共享指标的定义，
+\begin{equation}\label{eq:matrix-slice}
+ X_{\mathbf y}e_{h,\mathbf x}=\mathbf 1_{\{\mathbf x=\mathbf y\}}e_{h,\mathbf x}.
+\end{equation}
+
+现取有乘积基的有限维复空间 $U$，即给出 $U=U_1\otimes\cdots\otimes U_s$ 以及各因子的基。对每个 $j$ 指定一个维数为 $d_j$ 的因子，令 $\Pi_j(y)$ 在基向量上保留指定分量为 $y$ 的向量，其余映到零，再线性延拓。不同步骤可以使用同一个因子。设 $L_{\rm in}$ 从 $O$ 处的空间映入 $U$，$L_{\rm out}$ 从 $U$ 映到 $T$ 处的空间，各 $M_j:U\to U$。定义同形张量 $V$ 的切片为
+\begin{equation}\label{eq:slices}
+ V_{\mathbf y}=L_{\rm out}\Pi_r(y_r)M_r\cdots
+                    \Pi_1(y_1)M_1 L_{\rm in}.
+\end{equation}
+全部切片规定了每一个系数，因而唯一确定 $V$。若 $U$ 以 $(h,\mathbf x)$ 为基，各次投影分别指定 $x_j$，其余矩阵均为恒等矩阵，就得到式~\eqref{eq:matrix-slice}。
+
+\section{逐段用线实现矩阵乘积}
+记 $N=\log\dim U$。依次连接 $O,P_1,\ldots,P_r,T$，在每段使用维数为 $\dim U$ 的线。端点的限制映射分别将线的基向量映成 $L_{\rm in}$ 的对应行和 $L_{\rm out}$ 的对应列，这里把行的坐标按列排列，不取复共轭。在 $P_j$ 处规定
+\[
+  e_a\otimes e_b\longmapsto
+        \sum_{y=0}^{d_j-1}(\Pi_j(y)M_j)_{ba} e_y ,
+\]
+其中 $a,b$ 分别是前段和后段的线下标。将全部线下标求和，固定 $\mathbf y$ 后矩阵元恰按式~\eqref{eq:slices} 相乘。因此有
+\[
+ \price(V)\le N\left(|OP_1|+\sum_{j=1}^{r-1}|P_jP_{j+1}|+|P_rT|\right).
+\]
+用所有矩阵元作参数，每个坐标次数至多为 $r+2$，系数绝对值之和至多为 $2^{(r+1)N}$。当 $r,N$ 有多项式上界且给定参数满足定义~\ref{def:certificate} 的大小限制时，上式便给出证书。
+
+\begin{exmp}[一个秩一矩阵]
+取 $r=1,d_0=1,d_1=2,U=\C^2$，端点矩阵均为恒等。若 $M_1=uv^{\mathsf T}$，则 $V_y=e_y e_y^{\mathsf T}uv^{\mathsf T}$，所以
+\[
+ V=v^{(O)}\otimes\sum_{y=0}^1u_y e_y^{(P_1)}\otimes e_y^{(T)} .
+\]
+只需一条 $P_1T$ 线，在 $P_1$ 处取 $e_y\mapsto u_ye_y$，在 $O$ 处取 $1\mapsto v$ 即可。若三点构成单位等边三角形，则逐段连接给出的上界是 $2$，这一表示给出的上界是 $1$，而目标值为 $3/2$。改用 $u,v$ 作参数，便可在所有参数取值下保持较小的上界。
+\end{exmp}
+
+\section{偏离端点连线的几何代价}
+取 $P=(x,\eta(1-x))$，$0<x<1$。由两点距离公式，
+\[
+ \Delta(\{O,P,T\})=
+ \frac{1+\sqrt{x^2+\eta^2(1-x)^2}+(1-x)\sqrt{1+\eta^2}}2 .
+\]
+在 $\eta=0$ 处作 Taylor 展开，若 $x$ 限制在 $(0,1)$ 的一个固定闭子区间内，则
+\[
+ \Delta(\{O,P,T\})=1+\frac{\eta^2}{4}
+      \left(\frac{(1-x)^2}{x}+1-x\right)+O(\eta^4)
+ =1+\frac{1-x}{4x}\eta^2+O(\eta^4).
+\]
+于是同一个二值指标在 $x=1/3$ 与 $x=2/3$ 处所增加的首项分别为 $\eta^2/2$ 与 $\eta^2/8$。当输出点有两组时，哪一组能使用哪些矩阵下标会影响成本。
+
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=4cm]
+\coordinate (O) at (0,0);\coordinate (T) at (1,0);
+\coordinate (A) at (.3333,.4);\coordinate (B) at (.6667,.2);
+\draw[wire] (O)--(A)--(T);
+\draw[slate] (O)--(T);
+\draw[cutline] (O)--(B);
+\draw[slate,dotted] (A)--(.3333,0) node[below] {$1/3$};
+\draw[slate,dotted] (B)--(.6667,0) node[below] {$2/3$};
+\foreach \p in {O,T}\node[pt,label=below:$\p$] at (\p) {};
+\node[pt,label=above:$P_A$] at (A) {};
+\node[pt,label=above:$P_B$] at (B) {};
+\end{tikzpicture}
+\figtext{两组输出点的起始位置。为便于辨认，图中放大了纵向偏移。}
+\end{center}
+
+\section{两阶段矩阵乘积的判据}
+以下陈述原论文引理~17.1（第 86--87 页）的条件与结论，引用其证明。令 $s=J^\varepsilon$，$\varepsilon>0$ 固定，取 $\eta^2=s^{-50}/N$，$N\ge1$。输出点按横坐标递增的次序位于 $y=\eta(1-x)$ 上，依次分为 A、B 两组，允许某组为空。两组的横坐标分别在从 $1/3,2/3$ 开始、长为 $s^{-3}$ 的区间内。相邻点之间及到区间端点的横向间隔至少为 $s^{-9}$。设 $r\le s^5$，记 $b_A,b_B$ 为各组 $\log d_j$ 之和，且
+\[
+ N-s^{-60}\le\log d_0+b_A+b_B\le N .
+\]
+
+将 $U$ 的乘积基分成五组下标 $C,D,E,F$ 和辅助下标。记其维数的对数分别为 $n_C,n_D,n_E,n_F,n_{\rm aux}$。其中 $E,F$ 各由若干整数余数组成，每一分量的加法按指定正整数取模，分量总数为 $m$。所有输出投影均作用在辅助因子上，辅助因子中还可有一个与投影所用因子不同的下标 $k$，没有时规定它只有一个取值。
+
+设每个 $M_j=R_j+B_j$。矩阵 $R_j$ 保持 $C,D,E,F$ 四组下标不变，即不同四元组之间的矩阵块为零。在固定四元组内，$R_j$ 对辅助空间的作用受如下限制。
+\begin{enumerate}[label=(\arabic*)]
+\item 在 A 组，$k$ 保持不变。相应的矩阵块只能依赖于
+\[
+ k,\qquad E+\mu(k,C),\qquad F+\nu(k,C,D),
+\]
+其中 $\mu,\nu$ 为全组共用的固定函数，取值分别与 $E,F$ 同形。
+\item 在 B 组，矩阵块只可依赖 $C,E$，可改变 $k$。
+\end{enumerate}
+各步的矩阵块可以不同。修正矩阵 $B_j$ 不受上述分块限制，但须满足 $\rank B_j/2^N\le s^{-3000}$。这里的秩在施行 $\Pi_j$ 之前计算。要求矩阵步数与各维数的对数有多项式上界，各端点矩阵及 $M_j,R_j,B_j$ 的算子范数的 $\log^+$ 至多为 $2^{C_0J^{a_0}}$，其中 $C_0,a_0$ 为固定正常数。$C,D$ 的取值数和 $E,F$ 各分量的模数的所有素因子均须有多项式上界。
+
+\begin{thm}[原论文引理 17.1]\label{thm:phase}
+对每个固定的 $M\ge1$，存在只依赖于 $M$ 的 $c>0$。在上述条件下，若
+\[
+ \begin{gathered}
+ n_{\rm aux}\le N/s^2,\quad n_D\ge N/s,\quad n_F\le M n_D,\quad
+ (1+m)\log J=o(n_D),\\
+ b_A\ge n_E+n_F-c n_D,\qquad b_A+b_B\ge N-c n_D ,
+ \end{gathered}
+\]
+则充分大的 $J$ 下，$V$ 有上界为 $w(X)-s^{-52}$ 的多项式证书。若只有 B 组且 $E,F$ 均为空，则任意固定 $0<c<1$ 均可。
+\end{thm}
+
+使用这一判据时，全部切片必须来自同一组矩阵及同一种基的选择。若对每个 $\mathbf y$ 各自分解矩阵 $V_{\mathbf y}$，便不能保证所有切片的系数由同一个满足条件的多项式族给出。下一章将把该判据与有限处转移结合。
+
+\problems
+\begin{tasks}
+\item 在秩一矩阵的例子中，若 $v\ne0$ 且两个 $u_y$ 都非零，证明 $\price(V)=|P_1T|$。
+\item 令 $s=J$、$N=J^3$，只设 B 组，共 $N$ 个二值输出，$d_0=1$。取 $n_D=N-1,n_{\rm aux}=1$，其余均为零。验证定理~\ref{thm:phase} 的各个数值条件，并给出一组允许的横坐标。
+\end{tasks}

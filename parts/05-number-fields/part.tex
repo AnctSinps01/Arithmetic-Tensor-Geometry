@@ -1,2 +1,13 @@
-% \bookpart{数论中的张量}
-% 在此按顺序引入章节。
+\addtocontents{toc}{\protect\newpage}
+\bookpart{数论中的张量}
+令 $a=\sqrt2-1$。对正整数 $n$，矩阵
+\[
+ U_n=\begin{pmatrix}1&a^n\\0&1\end{pmatrix}
+\]
+到单位矩阵的 Frobenius 距离为 $a^n$，随 $n$ 增大而趋于零。若把每个系数中的 $\sqrt2$ 换为 $-\sqrt2$，右上角变成 $(-1/a)^n$。所得矩阵仍有秩 $2$，但只需将左下角的 $0$ 换成 $(-a)^n$，便得到行列式为零的矩阵。这次改动的范数也只有 $a^n$。
+
+因此，在一种取值下接近单位矩阵，在另一种取值下接近低秩矩阵，这两个要求可以同时满足。要限制逼近精度，必须把系数大小和分母也计入条件。第十七章先对上述两个取值作行列式估计。第十八、十九章再引入由素数确定的绝对值，说明如何同时计量一组系数的大小，以及如何用域迹得到整数张量。第二十章处理另一个问题，即在控制分母的同时保留谱值上界。
+\input{parts/05-number-fields/17-fields}
+\input{parts/05-number-fields/18-places}
+\input{parts/05-number-fields/19-trace}
+\input{parts/05-number-fields/20-certificate}

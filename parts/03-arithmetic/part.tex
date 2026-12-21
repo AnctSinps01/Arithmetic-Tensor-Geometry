@@ -1,2 +1,22 @@
-% \bookpart{算术张量几何}
-% 在此按顺序引入章节。
+\addtocontents{toc}{\protect\newpage}
+\bookpart{算术张量几何}
+在欧氏平面上取相距为 $1$ 的两点 $A,B$。按 $A,B$ 的顺序选取标准基后，目标张量 $D_{AB}(d)$ 的系数矩阵为单位矩阵 $I_d$。第八章处理的一个特例是将 $I_d$ 精确表示为若干个矩阵的和。现在允许这个和 $Z$ 与 $I_d$ 相差两项，即
+\[
+   I_d=Z+G+L,\qquad G_{ij}\in 2^q\Z,\qquad
+   \sum_{i,j}|L_{ij}|^2\le\epsilon^2 d .
+\]
+其中 $q\ge1$ 为整数，$0\le\epsilon<1$。矩阵 $G$ 的每一个元素都能被 $2^q$ 整除，绝对值却可以任意大。矩阵 $L$ 的各项平方和受控，却无须满足同一整除条件。两种误差可以同时出现在同一坐标上。
+
+例如，取 $d=2$、$q=2$，便有
+\[
+ I_2=\begin{pmatrix}1&-17/4\\0&1\end{pmatrix}
+    +\begin{pmatrix}0&4\\0&0\end{pmatrix}
+    +\begin{pmatrix}0&1/4\\0&0\end{pmatrix}.
+\]
+第一个矩阵仍有秩 $2$。若保持 $q=2$ 与 $\|L\|_F\le1/4$，允许改变分解，是否可能使它的秩降为 $1$？第九章将说明，答案与 $Z$ 的元素所允许的分母有关。第十章将借助同一个非零子式的两种估计，证明适用于一般共享指标之积的割秩下界。
+
+由第四章的直和反例可知，各个割上的估计还不足以处理多项求和。第十一章将双误差条件引入张量的比较关系，第十二章给出平面谱泛函的双误差不等式，并由此推出每份张量的渐近成本下界。第四篇再讨论这一不等式的证明。
+\input{parts/03-arithmetic/09-errors}
+\input{parts/03-arithmetic/10-minors}
+\input{parts/03-arithmetic/11-modular}
+\input{parts/03-arithmetic/12-stability}

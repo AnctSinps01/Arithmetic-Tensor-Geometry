@@ -10,9 +10,12 @@
 - `parts/`：正文六篇目录：
   - `01-geometry/`：第一篇（已完成四章 `01-shared.tex`–`04-width.tex`）。
   - 第二篇位于 parts/02-spectrum/，含第五至八章，讨论谱点、渐近比较、三角形构造与平面谱泛函。
-  - 第三至六篇为占位目录，当前各篇入口均为注释状态。
-- `back/solutions.tex`：各章习题参考解答。
-- `back/reading.tex`：与原论文的章节、页码对读表及说明。
+  - 第三篇位于 `parts/03-arithmetic/`，含第九至十二章，讨论双误差分解、割秩下界、模比较与稳定性。
+  - 第四篇位于 `parts/04-proofs/`，含第十三至十六章，讨论平面存在性、边界通量和双误差不等式的证明。
+  - 第五篇位于 `parts/05-number-fields/`，含第十七至二十章，讨论数域、绝对值、域迹和多项式证书。
+  - 第六篇位于 `parts/06-applications/`，含第二十一至二十四章，讨论逼近限制、矩阵乘积和超越性判别。
+- `back/solutions.tex`：各章习题参考解答，第三至六篇分别由 `back/solutions-03.tex` 至 `back/solutions-06.tex` 引入。
+- `back/reading.tex`：与原论文的章节、页码对读表及说明，第三至六篇的对照见 `back/reading-later.tex`。
 - `references/`：**只读底本目录**（含原论文 `paper.pdf` 与 `build/main.tex`），不要修改。
 - `output/`：已纳入 Git 跟踪的成品目录（`output/pdf/arithmetic-tensor-geometry.pdf`、`output/preview.png`）。
 - `tmp/`：编译中间文件与临时产物目录（已在 `.gitignore` 中）。

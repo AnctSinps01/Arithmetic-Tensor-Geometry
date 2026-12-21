@@ -19,7 +19,7 @@
 \begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
 \item \textbf{交换律与结合律}：在各顶点施加可逆线性映射 $(v,u)\mapsto(u,v)$ 可互换 $X\oplus Y$ 与 $Y\oplus X$，施加 $v\otimes u\mapsto u\otimes v$ 可互换 $X\otimes Y$ 与 $Y\otimes X$；结合律同理可由各点上的自然可逆重排映射实现。
 \item \textbf{分配律}：另取张量 $Z\in\bigotimes_{P\in S}W_P$，由各顶点上的自然线性同构 $V_P\otimes(U_P\oplus W_P)\cong (V_P\otimes U_P)\oplus(V_P\otimes W_P)$，立得 $X\otimes(Y\oplus Z)\sim (X\otimes Y)\oplus(X\otimes Z)$。
-\item \textbf{加法与乘法单位元}：任意两个张量空间中的零张量都可通过各点取零映射互相限制，因此所有零张量构成同一个等价类，记作 $0$。对任意 $X\in\bigotimes_{P\in S}V_P$，在各顶点通过嵌入 $v\mapsto(v,0)$ 可将 $X$ 映为 $X\oplus 0$（故 $X\oplus 0\preceq X$），通过投影 $(v,u)\mapsto v$ 可由 $X\oplus 0$ 恢复 $X$（故 $X\preceq X\oplus 0$），因此 $X\oplus 0\sim X$，$0$ 是直和的加法单位元。乘法单位元则是在每个点均取一维空间 $\C$ 与基向量 $1$ 的张量 $\oneS=D_S(1)$：利用互逆映射 $1\otimes v\mapsto v$ 与 $v\mapsto 1\otimes v$ 立得 $\oneS\otimes X\sim X$。
+\item \textbf{加法与乘法单位元}：任意两个张量空间中的零张量都可通过各点取零映射互相限制，因而所有零张量构成同一个等价类，记作 $0$。对任意 $X\in\bigotimes_{P\in S}V_P$，在各顶点通过嵌入 $v\mapsto(v,0)$ 可将 $X$ 映为 $X\oplus 0$（故 $X\oplus 0\preceq X$），通过投影 $(v,u)\mapsto v$ 可由 $X\oplus 0$ 恢复 $X$（故 $X\preceq X\oplus 0$），因此 $X\oplus 0\sim X$，$0$ 是直和的加法单位元。由零张量在任一组基下的系数均为零，还可得 $0\otimes X\sim0$。乘法单位元则是在每个点均取一维空间 $\C$ 与基向量 $1$ 的张量 $\oneS=D_S(1)$：利用互逆映射 $1\otimes v\mapsto v$ 与 $v\mapsto 1\otimes v$ 立得 $\oneS\otimes X\sim X$。
 \end{itemize}
 像非负整数 $\mathbb{Z}_{\ge 0}$ 一样，这种带有满足交换律、结合律、分配律及单位元的加法（$\oplus$）与乘法（$\otimes$），但不要求存在加法逆元（直和不能相减抵消）的代数结构，称为\key{交换半环}。为书写简明，下文仍用张量本身表示其等价类。
 
@@ -52,7 +52,7 @@
 \end{defn}
 
 \begin{exmp}[非平凡割给出的谱点]\label{ex:cut-point}
-固定 $S$ 的一个非平凡割 $\cut=L\mid R$，取 $\varphi(T)=r_\cut(T)$。由命题~\ref{pr:monotone}，$r_\cut$ 满足限制单调性（特别地，$X\sim Y$ 时必有 $r_\cut(X)=r_\cut(Y)$，故 $r_\cut$ 在等价类上良定义）。对直和 $X\oplus Y$，第四章第~4.4 节已说明删去全零行列并重排后，展平矩阵化为分块对角矩阵 $\operatorname{diag}(X^{[\cut]},Y^{[\cut]})$，故 $r_\cut(X\oplus Y)=r_\cut(X)+r_\cut(Y)$。对张量积 $X\otimes Y$，展平矩阵在行列置换意义下恰为 Kronecker 积 $X^{[\cut]}\otimes Y^{[\cut]}$，故 $r_\cut(X\otimes Y)=r_\cut(X)r_\cut(Y)$。又 $r_\cut(0)=0$，$r_\cut(\oneS)=1$，因此 $r_\cut\in\specS$。
+固定 $S$ 的一个非平凡割 $\cut=L\mid R$，取 $\varphi(T)=r_\cut(T)$。由命题~\ref{pr:monotone}，$r_\cut$ 满足限制单调性（特别地，$X\sim Y$ 时必有 $r_\cut(X)=r_\cut(Y)$，故 $r_\cut$ 在等价类上良定义）。对直和 $X\oplus Y$，第四章第~4.4 节已说明删去混合下标对应的全零行列并重排后，展平矩阵化为分块对角矩阵 $\operatorname{diag}(X^{[\cut]},Y^{[\cut]})$，故 $r_\cut(X\oplus Y)=r_\cut(X)+r_\cut(Y)$。对张量积 $X\otimes Y$，展平矩阵在行列置换意义下恰为 Kronecker 积 $X^{[\cut]}\otimes Y^{[\cut]}$，故 $r_\cut(X\otimes Y)=r_\cut(X)r_\cut(Y)$。又 $r_\cut(0)=0$，$r_\cut(\oneS)=1$，因此 $r_\cut\in\specS$。
 \end{exmp}
 
 在例~\ref{ex:copies} 中取 $X=\oneS$，得 $D_S(m)\sim\oneS^{\oplus m}$；由谱点的直和可加性与 $\varphi(\oneS)=1$，立知每个谱点在全点对角张量上的取值都被唯一确定为 $\varphi(D_S(m))=m$。然而，这一等式仅固定了全点共享指标的值，并未确定部分顶点共享指标的值：例如当 $S=ABC$ 时，$D_{AB}(m)$ 在割 $A\mid BC$ 与 $C\mid AB$ 上的割秩分别为 $m$ 与 $1$，可见不同谱点在同一条线上可以取截然不同的值。
@@ -111,7 +111,7 @@
 设 $S=AB$，在 $\C^2\otimes\C^2$ 中取 $T_1=e_0\otimes e_0$，$T_2=e_0\otimes e_1$。在直和 $T_1\oplus T_2\in(\C^2\oplus\C^2)\otimes(\C^2\oplus\C^2)$ 中，$T_1$ 与 $T_2$ 占据两个完全独立的坐标块，沿割 $A\mid B$ 的秩为 $1+1=2$；而施加折叠映射后，在点 $A$ 处原先分属不同块的两个线性无关向量 $(e_0,0)$ 与 $(0,e_0)$ 被映为同一个向量 $e_0$，使普通和合并为单个简单张量 $T_1+T_2=e_0\otimes(e_0+e_1)$，割秩降为 $1$。由此可见，式~\eqref{eq:spectral-sum} 的第一个不等号可以严格成立。
 \end{exmp}
 
-当总和 $\sum_{j=1}^m T_j$ 非零时，对式~\eqref{eq:spectral-sum} 两端取以 $2$ 为底的对数，便得
+约定 $\log 0=-\infty$。当总和 $\sum_{j=1}^m T_j$ 非零时，对式~\eqref{eq:spectral-sum} 两端取以 $2$ 为底的对数，便得
 \[
   \log\varphi\left(\sum_{j=1}^m T_j\right)
     \le\max_{1\le j\le m}\log\varphi(T_j)+\log m,

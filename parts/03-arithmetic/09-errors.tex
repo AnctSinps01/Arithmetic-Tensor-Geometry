@@ -1,0 +1,67 @@
+\chapter{二进有理数与双误差分解}
+\section{分母限制与整除条件}
+记 $\Z$ 为整数集，$\Q$ 为有理数域。称可写成 $a/2^b$（$a\in\Z$，$b$ 为非负整数）的有理数为\key{二进有理数}，全体这样的数记为 $\dyad$。例如 $5/8$ 属于 $\dyad$，而 $1/3$ 不属于 $\dyad$。固定 $b$ 时，$2^{-b}\Z$ 中相邻两数相距 $2^{-b}$，给定一个实数，将它乘以 $2^b$ 后取最近的整数再除以 $2^b$，便可在该集合中找到与原数相差至多 $2^{-b-1}$ 的数。
+
+对于整数 $a,a'$，若 $a-a'\in2^q\Z$，称 $a$ 与 $a'$ 模 $2^q$ 同余，记作 $a\equiv a'\pmod{2^q}$。在下文的分解中，只要求指定的误差项属于 $2^q\Z$。例如，$1=9/8+4-33/8$ 中的 $4$ 可以被 $2^2$ 整除，但另一个误差 $-33/8$ 很大。为同时限制两项误差，需要在指定基下度量整个系数数组的大小。
+
+\begin{defn}[两种系数范数]
+固定有限点集 $S$ 的排列顺序，并在每个 $V_P$ 中选定标准基。设 $T\in\bigotimes_{P\in S}V_P$，用 $\mathbf i=(i_P)_{P\in S}$ 表示一组基下标，$T_{\mathbf i}$ 表示对应的系数。定义
+\[
+ \|T\|_F=\left(\sum_{\mathbf i}|T_{\mathbf i}|^2\right)^{1/2},
+ \qquad \|T\|_\infty=\max_{\mathbf i}|T_{\mathbf i}|.
+\]
+前者称为 Frobenius 范数，后者称为逐项最大范数。若系数总数为 $D$，则 $\|T\|_\infty\le\|T\|_F\le\sqrt D\|T\|_\infty$。
+\end{defn}
+
+展平只重排系数，两种范数均不变。若 $U$ 的系数为 $U_{\mathbf j}$，则 $T\otimes U$ 的系数恰为所有 $T_{\mathbf i}U_{\mathbf j}$。对其绝对值平方求和，双重求和分解为两个和之积，因而 $\|T\otimes U\|_F=\|T\|_F\|U\|_F$。逐项最大范数同样满足乘法公式。
+
+\begin{defn}[双误差分解]\label{def:two}
+取非零目标张量 $Y$、整数 $b\ge0$、$q\ge1$ 和实数 $\epsilon\ge0$。若同一张量空间中的 $Z,G,L$ 满足
+\[
+ \begin{gathered}
+ Y=Z+G+L,\qquad
+ Z_{\mathbf i}\in2^{-b}\Z,\quad G_{\mathbf i}\in2^q\Z
+ \quad\text{对所有 }\mathbf i,\\
+ \|L\|_F\le\epsilon\|Y\|_F ,
+ \end{gathered}
+\]
+则称之为参数 $(b,q,\epsilon)$ 下的双误差分解。$Z$ 是近似张量，$G$ 为整除误差，$L$ 为范数误差。
+\end{defn}
+
+若目标为标准基下的共享指标之积，则 $Y$ 的系数为 $0$ 或 $1$。因此 $L=Y-Z-G$ 也逐项属于 $2^{-b}\Z$。若 $\epsilon<1$，必有 $Z\ne0$。事实上，若 $Z=0$，则每个满足 $Y_{\mathbf i}=1$ 的位置都有 $|L_{\mathbf i}|=|1-G_{\mathbf i}|\ge1$，求平方和便与 $\epsilon<1$ 矛盾。
+
+\section{分母增长导致的秩损失}
+\begin{exmp}[二阶矩阵的秩一逼近]\label{ex:two-by-two}
+仍取篇首的 $q=2$。下式中的第一个矩阵秩为 $1$，因为第二行恰为第一行的四倍：
+\[
+ I_2=\begin{pmatrix}1&1/4\\4&1\end{pmatrix}
+      +\begin{pmatrix}0&0\\-4&0\end{pmatrix}
+      +\begin{pmatrix}0&-1/4\\0&0\end{pmatrix}.
+\]
+该分解可取 $b=2$、$\epsilon=1/(4\sqrt2)$。若要求 $b=0$ 而保持同一误差上界，则 $L$ 为整数矩阵且 $\|L\|_F\le1/4$，只能等于零。此时 $Z=I_2-G$ 的两个对角元为奇数，非对角元为偶数，其行列式为奇数，故必满秩。
+\end{exmp}
+
+\begin{exmp}[任意阶单位矩阵的分解]\label{ex:large-den}
+令 $r\ge2$，$M=2^q$。对 $0\le i,j<r$ 置 $Z_{ij}=M^{i-j}$。由于 $Z_{ij}=M^iM^{-j}$，矩阵 $Z$ 是两个非零向量的外积，秩为 $1$。将 $I_r-Z$ 的严格下三角部分记为 $G$，严格上三角部分记为 $L$，则
+\[
+ G_{ij}\in M\Z,\qquad
+ \frac{\|L\|_F^2}{\|I_r\|_F^2}
+ =\frac1r\sum_{t=1}^{r-1}(r-t)M^{-2t}
+ \le \frac{1}{M^2-1}.
+\]
+这里第 $t$ 条上对角线有 $r-t$ 个相同的元素。令 $q$ 增大，相对误差趋于零，整除指数也随之增大。但右上角系数 $M^{1-r}$ 要求 $b\ge q(r-1)$。因此不能仅凭这两类误差的大小推断 $Z$ 的秩接近 $r$。
+\end{exmp}
+
+\section{共享指标之积的有效系数数目}
+设 $Y=\bigotimes_{\nu=1}^s D_{I_\nu}(d_\nu)$。每个共享指标独立选择一个取值，确定唯一一个非零系数。不同选择给出不同的基下标组，故
+\[
+ \|Y\|_F^2=\prod_{\nu=1}^s d_\nu,\qquad
+ D_Y=\prod_{\nu=1}^s d_\nu^{|I_\nu|}.
+\]
+第二式中的 $D_Y$ 计算全部系数，包括取值为零的系数，因为一个取值数为 $d_\nu$ 的指标在 $|I_\nu|$ 个顶点各有一个维数为 $d_\nu$ 的空间。对于 $Y^{\otimes n}$，两个数分别变成 $\|Y\|_F^{2n}$ 与 $D_Y^n$。这一区别在逐项误差与相对范数误差的换算中不可忽略。
+
+\problems
+\begin{tasks}
+\item 设 $Y=D_{ABC}(2)\otimes D_{AB}(3)$。求三个顶点的局部维数、$D_Y$ 及 $\|Y\|_F$。若 $\|L\|_\infty\le 1/12$，仅用系数总数可得怎样的相对范数上界？
+\item 在例~\ref{ex:large-den} 中取 $r=3$，写出 $Z,G,L$，并求使 $\|L\|_F/\sqrt3\le1/10$ 的最小正整数 $q$。
+\end{tasks}

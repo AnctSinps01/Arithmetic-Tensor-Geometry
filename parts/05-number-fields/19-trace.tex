@@ -1,0 +1,91 @@
+\chapter{同时逼近与域迹的整数性}
+\section{实区间与同余条件}
+在 $\R$ 中要求 $x$ 接近给定实数，同时在 $\Q_p$ 中要求它接近给定的 $p$ 进数。第十八章的乘积公式限制了非零差值能有多小。本章从另一方向考察，多大的区间能够保证找到一个同时满足要求的数。
+
+\begin{prop}\label{pr:cover-q}
+取有限个不同素数 $p$，对每个 $p$ 指定 $z_p\in\Z_p$ 与正整数 $m_p$。令 $D=\prod_p p^{m_p}$。对任意实数 $y$，存在整数 $a$ 满足
+\[
+ |a-y|_\infty\le D/2,\qquad |a-z_p|_p\le p^{-m_p}\quad\text{对每个指定的 }p.
+\]
+\end{prop}
+\begin{proof}
+先取 $z_p$ 模 $p^{m_p}$ 的整数代表 $a_p$。置 $D_p=D/p^{m_p}$，因 $D_p$ 与 $p$ 互素，存在整数 $u_p$ 使 $D_pu_p\equiv1\pmod{p^{m_p}}$。于是 $a_0=\sum_p a_pD_pu_p$ 满足全部同余式。每个解与 $a_0$ 的差能被每个 $p^{m_p}$ 整除，故解集恰为 $a_0+D\Z$。取最接近 $(y-a_0)/D$ 的整数 $k$，令 $a=a_0+Dk$ 即可。
+\end{proof}
+
+例如 $a\equiv1\pmod4$、$a\equiv2\pmod3$ 的解为 $5+12\Z$。若 $y=18$，取 $a=17$。同余条件越强，实轴上相邻解的距离越大。
+
+\begin{center}
+\begin{tikzpicture}[x=.31cm]
+\draw[axis] (-10,0)--(25,0);
+\draw[wire,line width=2pt] (11,.42)--(23,.42);
+\foreach \x in {-7,5,17}{\node[pt,label=below:$\x$] at (\x,0) {};}
+\draw[cutline] (18,0)--(18,1) node[above] {$y=18$};
+\foreach \x in {11,23}\draw[sea] (\x,.28)--(\x,.56) node[above] {$\x$};
+\end{tikzpicture}
+\figtext{实轴上的同余解。区间 $[11,23]$ 内的每个数与解 $17$ 的距离都不超过 $6$。}
+\end{center}
+
+若允许分母是 $p$ 的幂，则对实数 $y$ 与正整数 $M$，取最接近 $p^M y$ 的整数 $a$，就有
+\[
+ |a/p^M-y|_\infty\le p^{-M}/2,\qquad |a/p^M|_p\le p^M .
+\]
+这说明在一个有限处放宽上界，可以提高无穷处的精度。
+
+\section{有理数在各处的同时取值}
+将实数与每个素数处的一个数合起来，得到一个数组
+\[
+ z=(z_\infty,z_2,z_3,z_5,\ldots),\qquad z_\infty\in\R,\quad z_p\in\Q_p.
+\]
+若除有限多个素数外均有 $z_p\in\Z_p$，称这个数组为有理数域的一个\key{阿代尔}。一个有理数 $x$ 在每一处都有自然的像，故可对应到数组 $(x,x,x,\ldots)$。因为只有分母的素因子会使 $|x|_p>1$，这一数组确实满足条件。称这样的数组为对角嵌入的像。
+
+对角嵌入将同时逼近写成各分量上的一组条件。一般的阿代尔可以在不同处分开选值，待求的 $x$ 却必须在所有处取同一个有理数。例如若要求 $|x|_p\le1$ 对所有素数成立，则 $x$ 只能是整数。若还要求
+\[
+ |x-1|_2\le 1/4,\qquad |x-2|_3\le1/3,\qquad |x-18|_\infty\le1,
+\]
+便回到上一节的计算，唯一解为 $17$。若把最后一个半径减为 $1/2$，解集即为空。这个例子也说明为何要在没有特别指定的有限处保留整性条件。
+
+\section{两个实嵌入下的矩形}
+在 $\Q(\sqrt2)$ 中，给定整数 $q\ge0$ 与实数 $0<\delta\le1$。我们要求 $\xi\in 2^q\Z[\sqrt2]$，且 $|\xi-1|\le\delta$。第一个条件保证取迹时的整除性，第二个条件使乘以 $\xi$ 不致过多改变第一个嵌入处的值。还需知道为此付出的代价，即 $|\xi'|$ 可以多大。
+
+\begin{prop}[二次域中的乘数]\label{pr:mult}
+存在这样的 $\xi$，且 $|\xi'|\le 6\cdot 2^{2q}/\delta$。
+\end{prop}
+\begin{proof}
+记 $a=\sqrt2-1$，取最小非负整数 $n$ 使 $s=2^qa^n\le\delta/2$。由最小性 $s>a\delta/2$。先在实数范围内解 $s(u+v\sqrt2)=1$、$s'(u-v\sqrt2)=0$，得到 $u=1/(2s)$、$v=1/(2\sqrt2\,s)$。将 $u,v$ 分别取最近整数 $k,l$，令 $\xi=s(k+l\sqrt2)$。两项取整误差均不超过 $1/2$，又 $|s'|=2^{2q}/s$，故
+\[
+ |\xi-1|\le\frac{1+\sqrt2}{2}s<\delta,\qquad
+ |\xi'|\le\frac{1+\sqrt2}{2}|s'|
+ <\frac{1+\sqrt2}{a}\frac{2^{2q}}\delta .
+\]
+因 $(1+\sqrt2)/a=3+2\sqrt2<6$，得到所需上界。
+\end{proof}
+\section{取迹所得的张量分解}
+对 $\Z[\sqrt2]$ 上的张量 $T$ 与正整数 $t$，取命题~\ref{pr:mult} 的 $\xi$，逐项取迹，得到
+\[
+ G=\Tr(\xi T^{\otimes t})
+   =\xi T^{\otimes t}+\xi'(T')^{\otimes t}.
+\]
+取迹作用在每一个乘积系数上。一般不能把它移入张量幂，因为域迹只保证加法与有理数倍的线性。由 $\xi\in2^q\Z[\sqrt2]$ 知 $G$ 各项均能被 $2^q$ 整除。对同形的整数张量 $X$，移项得
+\begin{equation}\label{eq:trace-expand}
+ X^{\otimes t}=-\xi'(T')^{\otimes t}+G+
+                   (X^{\otimes t}-\xi T^{\otimes t}).
+\end{equation}
+若 $T$ 接近 $X$，最后的括号可以用逐个替换因子的方法估计。具体地，
+\[
+ X^{\otimes t}-T^{\otimes t}
+ =\sum_{i=1}^t T^{\otimes(i-1)}\otimes(X-T)\otimes X^{\otimes(t-i)} .
+\]
+这里零次幂表示各点的一维占位。将每个差拆开后，相邻两项相消，故上式成立。由范数乘法公式，若 $M=\max(\|X\|_F,\|T\|_F)$，则
+\[
+ \|X^{\otimes t}-\xi T^{\otimes t}\|_F
+ \le t M^{t-1}\|X-T\|_F+\delta M^t .
+\]
+这样便得到所需的整除项与范数误差，但首项的系数未必是二进有理数。下一章将证明，若这一项由适当的多项式给出，就能同时控制分母与谱值。
+
+\lead{一般数域的情形}原论文引理~16.3 用各处的球来表述同时逼近，其中球指形如 $|x-y_v|_v\le2^{r_v}$ 的集合。有限处的半径须为该处某个非零元素的绝对值，且除有限多个处外均取以零为中心的闭单位球。该引理给出的充分条件为 $\sum_vd_vr_v\ge C_K$，其中 $C_K$ 仅依赖数域。上面两个命题分别给出了本书将用的两种直接构造。
+
+\problems
+\begin{tasks}
+\item 求满足 $a\equiv3\pmod8$、$a\equiv4\pmod9$ 且最接近 $100$ 的整数。
+\item 令 $x=1+\sqrt2$，比较 $\Tr(x^2)$ 与 $\Tr(x)^2$。若 $T$ 只有一个系数 $x$，解释式~\eqref{eq:trace-expand} 中为何应在取幂之后取迹。
+\end{tasks}

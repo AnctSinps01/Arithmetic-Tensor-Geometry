@@ -1,8 +1,8 @@
 # 算术张量几何
 
-[打开第一、二篇合订试读稿](output/pdf/arithmetic-tensor-geometry.pdf) · [版面预览](output/preview.png) · [原论文](references/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) · [原论文源码](references/Arithmetic-tensor-geometry-December-11-2026/build/main.tex)
+[打开全六篇合订本](output/pdf/arithmetic-tensor-geometry.pdf) · [版面预览](output/preview.png) · [原论文](references/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) · [原论文源码](references/Arithmetic-tensor-geometry-December-11-2026/build/main.tex)
 
-本项目是中文自编讲义，面向已学过线性代数与微积分的读者。第一篇从共享指标的具体构造出发，证明精确限制下的几何成本下界。第二篇从割秩积分的直和反例出发，引入渐近谱，证明三角形张量的渐近次秩公式和精确分解的成本下界。原论文的严格谱比较与平面谱泛函存在性定理作为引用结果使用。书后有习题解答和原文页码对照。
+本项目是中文自编讲义，面向已学过线性代数与微积分的读者。第一篇从共享指标的具体构造出发，证明精确限制下的几何成本下界。第二篇从割秩积分的直和反例出发，引入渐近谱，证明三角形张量的渐近次秩公式和精确分解的成本下界。第三、四篇研究范数误差和整除误差如何影响几何成本。第五、六篇从实二次域和有理数的例子出发，证明两种同时逼近的限制。书后附各章习题解答与原论文页码对照。
 
 ## 编译
 
@@ -18,14 +18,18 @@
 
 | 篇目 | 目录 | 内容 |
 | --- | --- | --- |
-| 第一篇　张量的几何 | [01-geometry](parts/01-geometry/part.tex) | 已写四章。共享指标、局部线性变换、割秩、投影和平均宽度 |
-| 第二篇　张量的渐近谱 | [02-spectrum](parts/02-spectrum/part.tex) | 已写第五至八章。张量半环与谱点、渐近限制与谱比较、三角形张量的渐近次秩、谱泛函与欧氏距离 |
-| 第三篇　算术张量几何 | [03-arithmetic](parts/03-arithmetic/part.tex) | 拟讲范数误差、整除误差与模比较 |
-| 第四篇　核心证明 | [04-proofs](parts/04-proofs/part.tex) | 拟讲欧氏平坦空间、网络压缩与递归构造 |
-| 第五篇　数论中的张量 | [05-number-fields](parts/05-number-fields/part.tex) | 拟讲数域、赋值、域迹与阿代尔比较 |
-| 第六篇　理论应用 | [06-applications](parts/06-applications/part.tex) | 拟讲丢番图逼近、超越数论与相关研究 |
+| 第一篇　张量的几何 | [01-geometry](parts/01-geometry/part.tex) | 第一至四章。共享指标、局部线性变换、割秩、投影和平均宽度 |
+| 第二篇　张量的渐近谱 | [02-spectrum](parts/02-spectrum/part.tex) | 第五至八章。张量半环与谱点、渐近限制与谱比较、三角形张量的渐近次秩、谱泛函与欧氏距离 |
+| 第三篇　算术张量几何 | [03-arithmetic](parts/03-arithmetic/part.tex) | 第九至十二章。二进有理数、双误差分解、子式估计与模谱点 |
+| 第四篇　核心证明 | [04-proofs](parts/04-proofs/part.tex) | 第十三至十六章。模谱平面、网络递推、边界通量与双误差不等式 |
+| 第五篇　数论中的张量 | [05-number-fields](parts/05-number-fields/part.tex) | 第十七至二十章。实二次域、素数处的绝对值、阿代尔、域迹与多项式证书 |
+| 第六篇　理论应用 | [06-applications](parts/06-applications/part.tex) | 第二十一至二十四章。实嵌入与有限处的转移、矩阵乘积和超越性判别 |
 
-全书入口为 [main.tex](main.tex)，共用样式见 [style.tex](style.tex)。后四篇仅预留文件，暂不显示在目录中。续写时在对应的 `part.tex` 启用 `\bookpart` 并用 `\input` 引入各章。习题放在对应章节，解答集中在 [back/solutions.tex](back/solutions.tex)。
+全书入口为 [main.tex](main.tex)，共用样式见 [style.tex](style.tex)。习题放在对应章节，解答集中在 [back/solutions.tex](back/solutions.tex)。
+
+## 证明范围
+
+[书后对读表](back/reading.tex)与[第三至六篇对照](back/reading-later.tex)标有原论文的节号、印刷页码及引用范围。第四篇引用原论文的谱空间延拓、网络构造、边界通量和辅助线引理，展开平面情形的反证、截断及计数。第六篇在实二次域整系数、一元有理多项式两种环境下给出转移证明，并引用原论文引理 17.1。末章的 Liouville 不等式与超越数例子是补充材料。
 
 ## 原文版本
 

@@ -1,0 +1,83 @@
+\chapter{双误差下的割秩下界}
+\section{单位子块与核空间估计}
+设 $Y$ 为共享指标之积，固定非平凡割 $\cut$，记 $r=r_\cut(Y)$。将定义~\ref{def:two} 的四个张量沿同一割展平，本章用原字母表示所得矩阵。第三章的跨割公式说明，删去 $Y$ 的全零行列并重排后，所得矩阵由若干个 $I_r$ 组成。具体地，行侧内部指标的每组取值指定一个块行，列侧内部指标的每组取值指定一个块列。在该块内，行列均由所有跨割指标的联合取值编号，二者相同时系数为 $1$，否则为 $0$。
+
+设一共有 $m$ 个这样的单位子块，分别用下标 $a$ 标明其位置。由于各块占用的矩阵元素互不重叠，
+\[
+ \sum_{a=1}^m\|L_a\|_F^2\le\|L\|_F^2
+     \le\epsilon^2\|Y\|_F^2=\epsilon^2mr .
+\]
+因而至少有一个子块满足 $\|L_a\|_F^2\le\epsilon^2r$。将该块记为下标 $0$，令
+\[
+ B=Z_0+G_0=I_r-L_0,\qquad s=\rank B .
+\]
+对核空间 $\ker B=\{v:Bv=0\}$ 中的每个向量 $v$，均有 $L_0v=v$。取 $\ker B$ 的一组标准正交基 $v_1,\ldots,v_{r-s}$，再补成全空间的标准正交基。由正交基变换保持各行的欧氏长度，
+\[
+ \epsilon^2r\ge\|L_0\|_F^2
+  =\sum_{j=1}^r\|L_0v_j\|^2
+  \ge\sum_{j=1}^{r-s}\|v_j\|^2=r-s.
+\]
+于是 $s\ge(1-\epsilon^2)r$。若 $G=0$，这已经给出 $\rank Z\ge s$。当 $G$ 任意大时，$B$ 的高秩可能来自 $G_0$，需要单独估计 $Z$ 的贡献。
+
+\section{同一非零子式的上下界}
+设 $0\le\epsilon<1$，此时 $s>0$。在 $B$ 中选取 $s$ 行和 $s$ 列，使交出的方阵 $B'$ 的行列式 $D$ 非零。这样的选择存在，因为秩等于非零子式的最大阶数。记 $R=\rank Z$，暂设 $R\le s$。
+
+\begin{prop}[由整除性给出的下界]\label{pr:minor-lower}
+在上述条件下，$|D|\ge 2^{q(s-R)-bR}$。
+\end{prop}
+\begin{proof}
+将 $B'$ 的每一行写成来自 $Z_0$ 与 $G_0$ 的两行之和，再按行列式对每一行的线性性展开。若某项选用了 $j>R$ 行来自 $Z_0$，这些行已经线性相关，该项为零。其余各项可从 $j$ 行提出 $2^{-b}$，从另外 $s-j$ 行提出 $2^q$，余下的是整数行列式。因
+\[
+ q(s-j)-bj=q(s-R)-bR+(q+b)(R-j),
+\]
+每一项均属于 $2^{q(s-R)-bR}\Z$，其和亦然。由于 $D\ne0$，即使指数为负，取绝对值后的下界仍然成立。
+\end{proof}
+
+\begin{prop}[由范数给出的上界]\label{pr:minor-upper}
+同一个子式满足 $|D|\le(1+\epsilon\sqrt{r/s})^s$。
+\end{prop}
+\begin{proof}
+设 $B'$ 的列向量依次为 $u_1,\ldots,u_s$。按此顺序作正交化，每列减去它在前面各列所张成空间中的正交投影，行列式不变而列长不增。所得正交列矩阵的行列式绝对值等于各列长度之积，这可由其共轭转置乘自身所得的对角矩阵取行列式验证。再对列长平方用算术平均与几何平均不等式，得
+\[
+ |D|\le\prod_{i=1}^s\|u_i\|
+ \le\left(\frac{\sum_i\|u_i\|^2}{s}\right)^{s/2}
+ =\left(\frac{\|B'\|_F}{\sqrt s}\right)^s.
+\]
+从 $I_r$ 截出的对应子矩阵未必是单位矩阵，但至多含 $s$ 个 $1$。故 $\|B'\|_F\le\sqrt s+\|L_0\|_F\le\sqrt s+\epsilon\sqrt r$。
+\end{proof}
+
+\section{割秩稳定性及其渐近形式}
+\begin{thm}[双误差割秩估计，原论文定理 2.1]\label{thm:robust}
+在定义~\ref{def:two} 的条件下，若 $Y$ 为共享指标之积且 $\epsilon<1$，则对任一非平凡割 $\cut$，有
+\[
+ r_\cut(Z)\ge(1-\epsilon^2)r_\cut(Y)
+ \frac{q-\log(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.
+\]
+\end{thm}
+\begin{proof}
+右端不超过 $(1-\epsilon^2)r$，故 $R>s$ 时结论已成立。若 $R\le s$，将两个命题中的界取对数并比较，得
+\[
+ qs-(q+b)R\le s\log(1+\epsilon\sqrt{r/s}).
+\]
+因 $s\ge(1-\epsilon^2)r$，右端对数至多为 $\log(1+\epsilon/\sqrt{1-\epsilon^2})$。移项后，若定理中的分子为正，可再将外部因子 $s$ 换成其下界。若分子非正，则用 $R\ge0$ 即可。
+\end{proof}
+
+\begin{exmp}[纯整除误差]
+当 $b=0$、$L=0$ 时，定理给出 $r_\cut(Z)\ge r_\cut(Y)$，对于 $q=1$ 也成立。例如 $Y=I_r$ 且 $Z$ 为与 $I_r$ 逐项模二同余的整数矩阵时，$\det Z$ 为奇数。这个结论不依赖于 $G$ 的范数。
+\end{exmp}
+
+将定理应用于 $Y^{\otimes n}=Z_n+G_n+L_n$。若 $b_n/q_n\to0$ 且 $\epsilon_n=\|L_n\|_F/\|Y\|_F^n\to0$，则定理右端乘在 $r_\cut(Y)^n$ 前的系数 $\gamma_n$ 趋于 $1$，因为 $q_n\ge1$。对充分大的 $n$，$\gamma_n>0$，故
+\[
+  \log r_\cut(Z_n)\ge n\log r_\cut(Y)+\log\gamma_n .
+\]
+沿第四章的直线扫描割积分，非平凡割所对应的阈值区间长度为 $b_S(\theta)$。由平面投影公式，
+\[
+ J(Z_n)\ge nw(Y)+\Delta(S)\log\gamma_n .
+\]
+若 $Z_n$ 是单个线张量积的限制，由 $J$ 的限制单调性即可得到成本下界。对限制之和，仍需克服例~\ref{ex:direct-sum-fail} 中的困难。
+
+\problems
+\begin{tasks}
+\item 对 $Y=I_{100}$、$q=3$、$b=1$、$\epsilon=1/10$，用定理~\ref{thm:robust} 给出整数秩下界。若另知 $G=0$，可将下界提高到多少？
+\item 设 $Y$ 展平后由两个纵向排列的 $I_r$ 组成，且 $L$ 在上块为零、下块为 $tI_r$。求相对误差，并解释为何不要求每个单位块上的相对误差都不超过整体相对误差。
+\end{tasks}

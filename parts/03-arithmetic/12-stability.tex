@@ -1,0 +1,88 @@
+\chapter{平面谱值的稳定性与成本估计}
+\section{相容谱泛函的逐点上确界}
+设 $S\subset\R^2$ 为至少含两个点的有限集。本章回到复向量空间。对 $S$ 上的非零张量 $T$，记
+\[
+ \price(T)=\sup_{\{H_U\}}H_S(T),\qquad \price(0)=-\infty ,
+\]
+其中上确界遍及第八章定理~\ref{thm:plane} 所述的全部相容泛函族。每一族都须在整个平面的所有非空有限子集上有定义，并且在 $D_I(d)$ 上取值 $\Delta(I)\log d$。因此 $\price$ 所用的是普通复谱点，并不要求近似张量在某个模谱点上取到最大值。
+
+由 $1\le\varphi_S(T)\le R(T)$，上确界是区间 $[0,\Delta(S)\log R(T)]$ 内的实数。对任一共享指标之积 $Y$，所有泛函取值相同，故 $\price(Y)=w(Y)$。对一般非零张量，由每一族的可加性可知
+\[
+ \price(T^{\otimes n})=n\price(T),\qquad
+ \price(T\otimes U)\le\price(T)+\price(U).
+\]
+后一式中，分别使 $T$ 与 $U$ 的谱值接近上确界的泛函族可能不同，不能仅由定义把不等号换成等号。
+
+对同一张量空间中的 $T_1,\ldots,T_m$ 及复数 $c_1,\ldots,c_m$，还有
+\begin{equation}\label{eq:sum-price}
+ \price\left(\sum_{j=1}^m c_j T_j\right)
+       \le\max_j\price(T_j)+\Delta(S)\log m .
+\end{equation}
+事实上，非零标量倍可通过在一个槽位上乘以该标量及其逆而互为限制。略去零项，对每一族用式~\eqref{eq:spectral-sum}，取对数并乘 $\Delta(S)$，再取上确界即可。若总和为零，左端按约定为 $-\infty$。
+
+若 $Z=\sum_{j=1}^m T_j\ne0$ 且 $T_j\preceq X_j$，其中各 $X_j$ 是线张量积（若使用辅助点，约定此式指 $T_j\otimes\mathbf 1_{S_j\setminus S}\preceq X_j$，$S_j$ 为加入辅助点后的集合），则逐族应用第八章的证明并取上确界，得
+\begin{equation}\label{eq:upper-price}
+  \price(Z)\le\max_j w(X_j)+\Delta(S)\log m .
+\end{equation}
+要从此式得到输入成本的下界，尚需从 $Y=Z+G+L$ 反推出 $\price(Z)$ 的下界。
+
+\section{双误差不等式}
+记 $\diam(S)=\max_{P,Q\in S}|PQ|$ 为点集的直径。以下以实际相对误差 $\epsilon=\|L\|_F/\|Y\|_F$ 定义三个参数
+\[
+ \alpha=\log(1+3\epsilon),\qquad
+ \beta=\frac b{b+q},\qquad \theta=1-\alpha-\beta .
+\]
+若 $\theta>0$，则 $\alpha<1$，从而 $\epsilon<1/3$。这比单个割的定理~\ref{thm:robust} 所要求的 $\epsilon<1$ 更强。
+
+\begin{thm}[平面双误差估计，原论文定理 1.1]\label{thm:two}
+若 $Y$ 为共享指标之积，$Y=Z+G+L$ 满足定义~\ref{def:two} 且 $\theta>0$，则
+\[
+ \theta\bigl(w(Y)-\price(Z)\bigr)
+ \le(\alpha+\beta)\diam(S)\log D_Y+\Delta(S)\log 3 .
+\]
+\end{thm}
+
+本章先使用此定理，第四篇将由更精细的估计导出它。注意 $D_Y$ 是全部系数的数目。事实上，对任一与 $Y$ 同形的非零张量 $A$，用式~\eqref{eq:transport} 将全部槽位移到同一个 $P\in S$，所得非零张量的谱值为零。每个维数为 $d$ 的槽位贡献至多 $\diam(S)\log d$，因而
+\[
+   0\le\price(A)\le\diam(S)\log D_Y .
+\]
+这给出了与 $G$ 的系数大小无关的统一上界。整除性如何限制展开式中含 $G$ 的项数，将在第十六章说明。
+
+\begin{exmp}[有界分母与误差比例]
+设 $Y=D_{ABC}(2)$，三点构成单位等边三角形，则 $\Delta(S)=3/2$、$\log D_Y=3$。对 $Y^{\otimes n}$ 取 $b_n=1$、$q_n=n$、$\epsilon_n\le 1/n$。此时
+\[
+ \alpha_n\le\frac{3}{n\ln 2},\qquad
+ \beta_n=\frac1{n+1},
+\]
+其中 $\ln$ 表示自然对数，第一式使用了 $\ln(1+x)\le x$。故充分大的 $n$ 有 $\theta_n\ge1/2$。将 $\log D_{Y^{\otimes n}}=3n$ 代入定理，得到 $\price(Z_n)\ge 3n/2-O(1)$。这里 $O(1)$ 表示一个与 $n$ 无关的有界量。
+\end{exmp}
+
+\section{每份张量的渐近下界}
+\begin{prop}[原论文推论 1.2]\label{pr:no-saving}
+设 $Y$ 是固定的共享指标之积。若对每个 $n$，$Y^{\otimes n}=Z_n+G_n+L_n$ 满足定义~\ref{def:two}，且
+\[
+ \frac{b_n}{q_n}\to0,\qquad
+ \frac{\|L_n\|_F}{\|Y\|_F^n}\to0 ,
+\]
+则 $\liminf_{n\to\infty}\price(Z_n)/n\ge w(Y)$。若另有 $Z_n=\sum_{j=1}^{m_n}T_{n,j}$，$T_{n,j}\preceq X_{n,j}$，各 $X_{n,j}$ 为线张量积，且 $\log m_n=o(n)$，则
+\[
+  \liminf_{n\to\infty}\frac{\max_j w(X_{n,j})}{n}\ge w(Y).
+\]
+\end{prop}
+\begin{proof}
+由假设，$\alpha_n,\beta_n\to0$，故 $\theta_n\to1$。对充分大的 $n$，用 $\theta_n n$ 除定理~\ref{thm:two} 中的不等式，得
+\[
+ w(Y)-\frac{\price(Z_n)}n
+ \le\frac{\alpha_n+\beta_n}{\theta_n}\diam(S)\log D_Y
+       +\frac{\Delta(S)\log3}{n\theta_n}.
+\]
+右端趋于零，即得第一条结论。再将式~\eqref{eq:upper-price} 除以 $n$，附加项 $\Delta(S)(\log m_n)/n$ 趋于零，故第二条结论成立。
+\end{proof}
+
+此处下界约束的是每个 $n$ 的各输入成本中的最大值。达到最大值的项可随 $n$ 改变。即使 $b_n=0$、$q_n=1$ 恒定，该推论也适用。下一篇将证明在 $L=0$ 且 $Z$ 为整数张量时，无须取极限就能得到 $\price(Z)\ge w(Y)$。
+
+\problems
+\begin{tasks}
+\item 若 $q=3b$ 且 $b>0$，求使 $\theta>0$ 的 $\epsilon$ 的范围。固定这一比例时，能否直接应用推论~\ref{pr:no-saving}？
+\item 设 $S$ 为单位正方形四顶点，$Y=D_S(4)$。在推论~\ref{pr:no-saving} 中将项数改为 $m_n=2^n$，其他假设不变。由证明仍能得到怎样的每份成本下界？
+\end{tasks}
