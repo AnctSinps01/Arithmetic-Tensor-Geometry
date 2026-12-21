@@ -1,36 +1,71 @@
-\chapter{把张量切成矩阵}\label{ch:cuts}
-\section{从一张矩阵看见障碍}
-把点集 $S$ 分成两个非空集合 $L$ 和 $R$，记这个\key{割}为 $\cut=L\mid R$。把左侧的所有下标合成行标，右侧的所有下标合成列标，得到展平矩阵 $T^{[\cut]}$。定义\key{割秩}
-\[
-   r_{\cut}(T)=\rank T^{[\cut]} .
-\]
-行内或列内的下标次序只会改变排列，交换左右两侧则把矩阵转置。两者都不改变割秩。
+\chapter{割秩与三角形下界}\label{ch:cuts}
+\section{展平矩阵与割秩的单调性}
+第二章通过把顶点 $C$ 与其余两点 $A,B$ 分置于矩阵的行、列两侧，排除了孤立顶点的可能。现在将这一做法推广到有限点集 $S$ 的任意二划分。
 
-例如对 $C\mid AB$，按 $00,01,10,11$ 排列列标，比较上一章的目标和输入，有
+将 $S$ 划分为两个非空不相交子集 $L$ 与 $R$（满足 $L\cup R=S$），称该划分为 $S$ 的一个\key{割}（cut），记作 $\cut=L\mid R$。对定义在 $S$ 上的张量 $T\in\bigotimes_{P\in S}V_P$，记 $V_L=\bigotimes_{P\in L}V_P$ 与 $V_R=\bigotimes_{P\in R}V_P$，从而 $T$ 可自然地视为 $V_L\otimes V_R$ 中的二阶张量。在选定的标准基下，将 $V_L$ 的基下标组合为行标、$V_R$ 的基下标组合为列标，所得系数矩阵称为 $T$ 沿割 $\cut$ 的\key{展平矩阵}（flattening），记作 $T^{[\cut]}$；其矩阵秩称为 $T$ 的\key{割秩}：
 \[
-   D_{ABC}(2)^{[C\mid AB]}
-        =\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
-   \qquad W^{[C\mid AB]}=I_4 .
+  r_{\cut}(T)=\rank T^{[\cut]}.
 \]
-前者秩为 $2$，后者秩为 $4$。点 $C$ 比较两个下标的操作淘汰了两个方向。对任意局部变换，割秩都沿着同一方向变化。
+改变行标或列标内部的排列顺序仅对 $T^{[\cut]}$ 施加行、列置换，交换 $L$ 与 $R$ 则将 $T^{[\cut]}$ 变为其转置矩阵；这些操作均不改变矩阵的秩，因此 $r_\cut(T)$ 仅依赖于无序划分 $\{L,R\}$。
+
+\begin{exmp}[沿割 $C\mid AB$ 的展平矩阵]\label{ex:flatten-abc}
+对割 $\cut=C\mid AB$，将 $A,B$ 处的组合列标按 $00,01,10,11$ 排序。比较例~\ref{ex:twowires} 中的目标 $D_{ABC}(2)$ 与输入 $W=D_{AC}(2)\otimes D_{BC}(2)$，可得
+\[
+  D_{ABC}(2)^{[C\mid AB]}
+    =\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
+  \qquad W^{[C\mid AB]}=I_4.
+\]
+两者的割秩分别为 $2$ 与 $4$：局部映射 $M_C$ 在淘汰下标不一致的项时，将割秩从 $4$ 降至 $2$。
+\end{exmp}
+
+如下命题表明，任何张量限制都不能增大任一割上的割秩。
 
 \begin{prop}[割秩的单调性]\label{pr:monotone}
-若 $T\preceq X$，则对每个割 $\cut$ 都有 $r_\cut(T)\le r_\cut(X)$。
+若 $T\preceq X$，则对 $S$ 的每个割 $\cut=L\mid R$ 均有 $r_\cut(T)\le r_\cut(X)$。
 \end{prop}
 \begin{proof}
-把 $L$ 侧的局部映射作张量积得到 $M_L$，同样得到 $M_R$。在选定的基下，
+设局部映射族 $\{M_P\}_{P\in S}$ 满足 $T=(\bigotimes_{P\in S}M_P)X$。令 $M_L=\bigotimes_{P\in L}M_P$，$M_R=\bigotimes_{P\in R}M_P$，则在标准基下对任意秩 $1$ 张量 $u\otimes v\in V_L\otimes V_R$（展平矩阵为 $uv^{\mathsf T}$），有
 \[
- T^{[\cut]}=M_L X^{[\cut]} M_R^{\mathsf T}.
+  \bigl((M_L\otimes M_R)(u\otimes v)\bigr)^{[\cut]}
+    =(M_L u)(M_R v)^{\mathsf T}
+    =M_L(uv^{\mathsf T})M_R^{\mathsf T}.
 \]
-左乘和右乘均不能增加矩阵秩。这里使用普通转置，因为我们变换的是张量的系数，过程里没有复共轭。
+由线性性，对一般张量 $X$ 同样成立
+\[
+  T^{[\cut]}=M_L X^{[\cut]} M_R^{\mathsf T}.
+\]
+这里出现的是普通转置而非共轭转置，因为线性变换直接作用于张量系数，并不涉及复共轭。由于矩阵左乘或右乘另一矩阵均不能增加秩，故 $\rank T^{[\cut]}\le\rank X^{[\cut]}$，即 $r_\cut(T)\le r_\cut(X)$。
 \end{proof}
 
-只要找到一个割使不等式失效，就能否定一次限制。要系统地利用所有割，先要有一种不用写出大矩阵就能计算秩的方法。
+只要找到一个割使不等式 $r_\cut(T)\le r_\cut(X)$ 失效，即可否定限制关系 $T\preceq X$。为了系统地联立所有割给出的约束，我们需要一个不必显式写出庞大展平矩阵就能计算共享指标之积割秩的公式。
 
-\clearpage
-\section{跨过割的指标才贡献秩}
-沿一条割看 $D_I(d)$。如果 $I$ 全部落在左边，右边只剩一个固定向量，割秩为 $1$。如果 $I$ 同时接触两侧，左边能读出 $j$，右边也能读出 $j$。两边下标相同时系数为 $1$，删去全零行列便得到 $I_d$。
+\section{跨割公式}
+先考察单个共享指标 $D_I(d)$（$d\ge 1$）沿割 $\cut=L\mid R$ 的展平矩阵。记 $I\pitchfork\cut$ 表示 $I$ 横跨割 $\cut$，即 $I\cap L\ne\varnothing$ 且 $I\cap R\ne\varnothing$。
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item 若 $I$ 不横跨 $\cut$（例如 $I\subseteq L$），则右侧 $R$ 上仅有一维平凡空间，展平矩阵 $D_I(d)^{[\cut]}$ 是一个含 $d$ 个 $1$ 的非零列向量，因而 $r_\cut(D_I(d))=1$；$I\subseteq R$ 时同理为非零行向量，割秩仍为 $1$。
+\item 若 $I\pitchfork\cut$，则左侧行标对应 $I\cap L$ 上各点下标的元组，右侧列标对应 $I\cap R$ 上各点下标的元组。一个行标仅当 $I\cap L$ 中所有点的下标均取同一值 $j\in\{0,\ldots,d-1\}$ 时才包含非零元，列标亦然；且非零元恰好出现在两侧取值相同（$j=j'$）的位置上，取值为 $1$。删去所有全零行与全零列后，所得子矩阵恰为单位矩阵 $I_d$，故 $r_\cut(D_I(d))=d$。
+\end{itemize}
 
+\begin{prop}[跨割公式]\label{pr:cross}
+对式~\eqref{eq:weight} 中定义的共享指标之积 $Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)$ 及任意割 $\cut=L\mid R$，有
+\[
+  r_\cut(Y)=\prod_{\nu:\, I_\nu\pitchfork\cut}d_\nu,
+  \qquad
+  \log r_\cut(Y)=\sum_{\nu:\, I_\nu\pitchfork\cut}\log d_\nu .
+\]
+（空积约定为 $1$，空和约定为 $0$。）
+\end{prop}
+\begin{proof}
+对每个因子分别沿 $\cut$ 展平后再作矩阵 Kronecker 积 $\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)^{[\cut]}$，与先按顶点合并因子再整体沿 $\cut$ 展平得到 $Y^{[\cut]}$，两者仅相差行、列的重新排序，因此秩相等。由线性代数中 Kronecker 积的秩公式 $\rank(A\otimes B)=\rank(A)\rank(B)$ 归纳可得
+\[
+  r_\cut(Y)=\prod_{\nu=1}^m r_\cut\bigl(D_{I_\nu}(d_\nu)\bigr)
+           =\prod_{\nu:\, I_\nu\pitchfork\cut} d_\nu.
+\]
+两端取以 $2$ 为底的对数即得第二式。
+\end{proof}
+
+\begin{exmp}[内部指标只引起块重复]\label{ex:four-point}
+考虑四个顶点 $A,B,C,D$ 上的三条线 $Y=D_{AB}(2)\otimes D_{AC}(3)\otimes D_{BD}(5)$，以及割 $\cut=AB\mid CD$，如下图所示。指标 $a$ 位于 $L$ 侧内部，而 $b,c$ 横跨割 $\cut$。
 \begin{center}
 \begin{tikzpicture}
 \draw[cutline] (0,-.4)--(0,2.85);
@@ -40,55 +75,42 @@
 \foreach \x/\y/\lab/\pos in {-3.5/2.2/A/above left,-3.5/0/B/below left,3.5/2.2/C/above right,3.5/0/D/below right}
   \node[pt,label=\pos:$\lab$] at (\x,\y){};
 \end{tikzpicture}
-\figtext{指标 $a$ 留在左侧。若 $b,c$ 分别有 $3,5$ 种取值，则割秩为 $15$。}
+\figtext{线 $a$ 留在 $L$ 侧内部；跨割的线 $b,c$ 分别有 $3,5$ 种取值，故割秩为 $3\times 5=15$。}
 \end{center}
-
-\begin{prop}[跨割公式]\label{pr:cross}
-对式~\eqref{eq:weight} 的共享指标之积，记 $I_\nu\pitchfork\cut$ 表示 $I_\nu$ 在割的两侧都有点。则
-\[
- r_\cut(Y)=\prod_{\nu:\, I_\nu\pitchfork\cut}d_\nu,
- \qquad
- \log r_\cut(Y)=\sum_{\nu:\, I_\nu\pitchfork\cut}\log d_\nu .
-\]
-\end{prop}
-\begin{proof}
-先分别展平每个因子再作 Kronecker 积，与先按点相乘再展平，只相差行列置换。每个展平矩阵都可以通过可逆行列变换化为一个单位块和若干零行、零列。作 Kronecker 积时单位块的阶数相乘。代入单个指标的割秩即可。
-\end{proof}
-
-\lead{把图中的矩阵写出来}设 $a$ 有两种取值。左边的行标是 $((a_A,b),(a_B,c))$，右边的列标是 $(b',c')$。删掉 $a_A\ne a_B$ 的全零行，按 $a_A$ 分块，再按 $(b,c)$ 排序，矩阵化为
+为了看清跨割公式的几何含义，可直接考察展平矩阵的分块结构：左侧行标为 $((a_A,b),(a_B,c))$，右侧列标为 $(b',c')$。凡满足 $a_A\ne a_B$ 的行全为零；删去这些全零行后，按 $a_A=a_B\in\{0,1\}$ 分块，再在每块内按 $(b,c)$ 排序，展平矩阵化为
 \[
   \begin{pmatrix}I_{15}\\I_{15}\end{pmatrix}.
 \]
-两个块对应 $a_A=a_B=0$ 和 $a_A=a_B=1$。内部指标多出一个选择，只让同一组行重复出现，秩仍然是 $15$。
+内部指标 $a$ 的两个取值只是使同一个 $15$ 阶单位块纵向重复出现，并不增加矩阵的秩，因此 $r_\cut(Y)=15$。一般地，对任意共享指标之积，删去全零行列并重排后，展平矩阵总是由全 $1$ 矩阵与 $I_r$ 作 Kronecker 积构成，其中 $r=\prod_{\nu:\,I_\nu\pitchfork\cut}d_\nu$。
+\end{exmp}
 
-\clearpage
-\section{等边三角形的成本下界}
-回到单位等边三角形。设输入是若干条线的张量积，在 $AB,BC,CA$ 三条边上分别放了 $x,y,z$ 比特。每个量都是该边各条线的 $\log d$ 之和。目标 $D_{ABC}(2^n)$ 沿任一非平凡割的秩都是 $2^n$。
+\section{单位等边三角形的成本下界}
+现在回到边长为 $1$ 的等边三角形 $ABC$。设输入张量 $X$ 是若干条线的张量积，将落在三条边 $AB,BC,CA$ 上所有线的容量（$\log d_\nu$）之和分别记为 $x,y,z$，于是总成本为 $w(X)=x+y+z$。目标张量 $D_{ABC}(2^n)$ 在三角形的任一非平凡割上均横跨两侧，故其对数割秩恒为 $\log r_\cut(D_{ABC}(2^n))=n$。
+
 \begin{center}
 \begin{tikzpicture}[scale=.87]
-\foreach \dx/\ang/\eq in {0/0/{x+z\ge n},5/120/{x+y\ge n},10/-120/{y+z\ge n}}{
+\foreach \dx/\ang/\eq in {0/120/{x+z\ge n},5/-120/{x+y\ge n},10/0/{y+z\ge n}}{
   \begin{scope}[shift={(\dx,0)}]
-  \draw[wire] (0,0)--node[below]{$x$}(3,0)--node[right]{$y$}(1.5,2.598)--node[left]{$z$}cycle;
-  \draw[cutline,rotate around={\ang:(1.5,.866)}] (1.25,-.58)--(.12,1.38);
-  \node[pt,label=left:$A$] at (0,0){};
-  \node[pt,label=right:$B$] at (3,0){};
+  \draw[wire] (0,0)--node[below]{$x$}(3,0)--node[above right=-1pt]{$y$}(1.5,2.598)--node[above left=-1pt]{$z$}cycle;
+  \draw[cutline,rotate around={\ang:(1.5,.866)}] (.77,1.767)--(2.23,1.767);
+  \node[pt,label=below left:$A$] at (0,0){};
+  \node[pt,label=below right:$B$] at (3,0){};
   \node[pt,label=above:$C$] at (1.5,2.598){};
-  \node at (1.5,-1.12){$\eq$};
+  \node at (1.5,-1.05){$\eq$};
   \end{scope}}
 \end{tikzpicture}
-\figtext{每次隔离一个顶点，对穿过虚线的容量求和。}
+\figtext{依次隔离顶点 $A,B,C$；对每个割，跨过虚线的边容量之和不得小于 $n$。}
 \end{center}
 
-由命题~\ref{pr:monotone} 和命题~\ref{pr:cross}，精确实现目标必须满足图中的三个不等式。三式相加，每条边被数了两次，于是
+若 $D_{ABC}(2^n)\preceq X$，则依次对三个隔离单顶点的割 $A\mid BC$、$B\mid AC$、$C\mid AB$ 应用命题~\ref{pr:monotone} 与命题~\ref{pr:cross}，便得到图中的三条线性不等式 $x+z\ge n$、$x+y\ge n$ 与 $y+z\ge n$。将三式相加，每条边恰好被计入两次，故 $2(x+y+z)\ge 3n$。结合命题~\ref{pr:subadd} 的上界，即证得
 \[
-   2(x+y+z)\ge 3n,\qquad
-   \boxed{\frac32 n\le c_n\le 2n}.
+  \boxed{\frac32 n\le c_n\le 2n}\,.
 \]
-取 $x=y=z=n/2$ 可以使三个约束同时取等号。当 $n$ 为偶数时，这些容量甚至能用整数条二值线实现。但这样的输入能否经局部变换得到目标，仍然需要另外证明。割秩只给出了必要条件。
+
+\lead{注记}割秩不等式仅给出张量限制成立的必要条件。取 $x=y=z=n/2$ 即可使上述三条不等式同时取等；特别地，当 $n$ 为偶数时，在三条边上各放置 $n/2$ 条单位比特线所构成的输入张量已满足全部割秩约束。然而，割秩本身并不能判定这样的输入能否经局部线性映射精确限制出 $D_{ABC}(2^n)$。事实上，当 $n=2$ 时精确限制并不成立；系数 $3/2$ 是在 $n\to\infty$ 的渐近意义下被逼近的（详见第二篇）。
 
 \problems
 \begin{tasks}
-\item 考虑三条线 $D_{AB}(2),D_{BC}(3),D_{CA}(5)$ 的张量积。计算隔离 $A,B,C$ 三个点的割秩。仅用这些秩能否排除得到 $D_{ABC}(7)$？
-\item 把三边长度记作 $a=|AB|,b=|BC|,c=|CA|$。对图中三条不等式分别乘什么非负系数，能够推出
-\(ax+by+cz\ge n(a+b+c)/2\)？
+\item 考虑三条线构成的张量积 $X=D_{AB}(2)\otimes D_{BC}(3)\otimes D_{CA}(5)$。计算 $X$ 沿三个隔离单顶点的割的割秩，并判断仅凭割秩单调性能否排除 $D_{ABC}(7)\preceq X$。
+\item 设一般三角形 $ABC$ 的三边长度为 $a=|AB|$，$b=|BC|$，$c=|CA|$。对本节中的三条割秩不等式 $x+z\ge n$、$x+y\ge n$、$y+z\ge n$ 分别乘以怎样的非负系数，才能推出加权成本下界 $ax+by+cz\ge \frac{a+b+c}{2}n$？退化情形下这些系数表现如何？
 \end{tasks}

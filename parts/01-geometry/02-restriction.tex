@@ -1,51 +1,61 @@
-\chapter{局部线性变换}
-\section{同一点的因子可以合在一起}
-两条线 $AC$ 和 $BC$ 各自携带一个比特。点 $A$ 看到 $i$，点 $B$ 看到 $j$，点 $C$ 同时看到 $(i,j)$。按 $A,B,C$ 的次序重新排列因子，得到
+\chapter{张量限制与基本界}
+\section{局部线性映射与张量限制}
+考虑置于点集 $S=\{A,B,C\}$ 上的两条单位比特线 $D_{AC}(2)$ 与 $D_{BC}(2)$。按第一章约定的按顶点分组规则，记其张量积为
 \begin{equation}\label{eq:fork}
   W=D_{AC}(2)\otimes D_{BC}(2)
-    =\sum_{i,j=0}^1 e_i\otimes e_j\otimes(e_i\otimes e_j).
+    =\sum_{i,j=0}^1 e_i\otimes e_j\otimes(e_i\otimes e_j)
+    \in \C^2\otimes\C^2\otimes(\C^2\otimes\C^2).
 \end{equation}
-三个局部空间的维数依次为 $2,2,4$。如果要求 $C$ 分别处理两个输入，它就无法直接比较二者。我们允许 $C$ 对整个四维空间做一次线性变换。
+在张量 $W$ 中，点 $A,B,C$ 处的局部空间维数依次为 $2,2,4$。关键在于，点 $C$ 处的两个二值因子已经合并为一个四维局部空间 $\C^2\otimes\C^2$，因此作用于 $C$ 点的线性映射可以同时读取并耦合 $i$ 与 $j$ 两个下标，而不必局限于两个二维映射的张量积。
 
 \begin{defn}[张量限制]\label{def:restriction}
-给定同一组点上的张量 $X\in\bigotimes_{P\in S}V_P$ 与 $T\in\bigotimes_{P\in S}U_P$。若存在一族线性映射 $M_P:V_P\to U_P$ 使得
+设 $X\in\bigotimes_{P\in S}V_P$ 与 $T\in\bigotimes_{P\in S}U_P$ 是定义在同一有限点集 $S$ 上的两个张量。若对每个 $P\in S$ 均存在线性映射 $M_P:V_P\to U_P$，使得
 \[
-    T=\left(\bigotimes_{P\in S}M_P\right)X,
+  T=\left(\bigotimes_{P\in S}M_P\right)X,
 \]
-就称 $T$ 是 $X$ 的一个\key{限制}（restriction），记作 $T\preceq X$。
+则称 $T$ 是 $X$ 的一个\key{限制}（restriction），记作 $T\preceq X$。
 \end{defn}
 
-要得到 $D_{ABC}(2)$，在 $A,B$ 取恒等映射。在 $C$ 按 $00,01,10,11$ 的次序排列输入基，取
+直观而言，张量限制刻画了仅允许在各顶点独立执行线性运算（不能跨点传递信息）时，哪些目标张量可以从给定输入张量精确构造出来。
+
+\begin{exmp}[两线构造三点共享比特]\label{ex:twowires}
+为从式~\eqref{eq:fork} 中的 $W$ 得到 $D_{ABC}(2)$，在 $A,B$ 处取二维恒等映射 $M_A=M_B=I_2$；在 $C$ 处按 $e_0\otimes e_0,\,e_0\otimes e_1,\,e_1\otimes e_0,\,e_1\otimes e_1$ 的顺序排列标准基，定义线性映射 $M_C:\C^2\otimes\C^2\to\C^2$ 为
 \[
-   M_C=\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
-   \qquad M_C(e_i\otimes e_j)=
-   \begin{cases}e_i,&i=j,\\0,&i\ne j.\end{cases}
+  M_C(e_i\otimes e_j)=\begin{cases}e_i,&i=j,\\0,&i\ne j,\end{cases}
+  \qquad\text{其矩阵为}\quad
+  M_C=\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix}.
 \]
-代回式~\eqref{eq:fork}，四项中仅有 $00$ 和 $11$ 两项留下，正好得到三点共享的比特。因此 $D_{ABC}(2)\preceq W$。在单位等边三角形上，两条线共花费 $2$，从而给出实现成本的一个上界。
+将 $M_A\otimes M_B\otimes M_C$ 作用于式~\eqref{eq:fork}，四个求和项中仅保留 $(i,j)=(0,0)$ 与 $(1,1)$ 两项，从而精确得到 $D_{ABC}(2)$，即 $D_{ABC}(2)\preceq W$。在边长为 $1$ 的等边三角形上，$w(W)=1\cdot\log 2+1\cdot\log 2=2$，这就给出了精确实现一个三点共享比特的成本上界 $2$。
+\end{exmp}
 
-\clearpage
-\section{为什么不能把线随手拆开}
-假设只给 $A,B$ 一条线，让 $C$ 从一个固定向量 $v$ 开始。无论怎样选择局部映射，输出始终具有以下形式
+\section{孤立顶点障碍与次可加性}
+既然两条边上的线足以构造 $D_{ABC}(2)$，一个自然的问题是：能否仅靠一条边上的线（即使赋予它极大的容量 $d$）来实现 $D_{ABC}(2)$？答案是否定的，因为局部线性映射无法凭空在孤立顶点与其他顶点之间建立关联。
+
+具体而言，假设输入张量 $X$ 仅包含连接 $A,B$ 的线（无论有多少条、容量多大），此时点 $C$ 处只有一维平凡空间 $\C$，基向量记为 $v=1$，故 $X$ 具有分离形式 $X=X_{AB}\otimes v$（其中 $X_{AB}=\sum_{j=0}^{d-1}e_j\otimes e_j$）。对任意局部线性映射 $M_A,M_B,M_C$，输出张量必为
 \[
-  \left(\sum_i M_A e_i\otimes M_B e_i\right)\otimes M_Cv .
+  \left(\sum_{j=0}^{d-1} M_A e_j\otimes M_B e_j\right)\otimes M_C v.
 \]
-把 $C$ 单独放到矩阵的行侧，所有列都是 $M_Cv$ 的倍数。另一方面，$D_{ABC}(2)$ 的列中既有 $e_0$ 也有 $e_1$，这就排除了用一条线实现目标的可能性。即使这条线能携带一百万个比特，结论也一样。
+若按顶点 $C$ 为行标、顶点对 $(A,B)$ 为列标将该张量的系数排成矩阵，则输出矩阵的每一列都是单个向量 $M_C v$ 的标量倍，其矩阵秩至多为 $1$。另一方面，对 $D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1$ 作同样排列，所得矩阵的列中包含线性无关的基向量 $e_0$ 与 $e_1$，秩为 $2$。由此排除了仅在 $A,B$ 间布线实现 $D_{ABC}(2)$ 的可能，无论连接 $A,B$ 的线携带多少比特。
 
-\lead{一次任务与多次任务}在三角形的三个顶点上，每条非平凡的线至少花费 $1$。刚才的论证说明精确实现一个共享比特的最小成本为 $2$。处理 $n$ 个比特时，我们可以把 $n$ 份输入在各点合并后再变换。于是存在比逐份处理更大的选择空间。
+将这一观察与成本的离散性结合，立即可以确定单个共享比特的精确最小成本。在边长为 $1$ 的等边三角形上，任一条非平凡线（$d\ge 2$）的成本均为 $1\cdot\log d\ge 1$。因此，任何总成本严格小于 $2$ 的线张量积至多包含一条非平凡线，必然至少孤立三角形的某一个顶点，从而无法限制出 $D_{ABC}(2)$。结合例~\ref{ex:twowires} 给出的上界构造，精确实现 $D_{ABC}(2)$ 的最小成本恰好为 $2$。
 
-\begin{prop}\label{pr:subadd}
-设 $c_n$ 为在单位等边三角形的顶点间，从一个线的张量积精确得到 $D_{ABC}(2^n)$ 所需成本的下确界。则
+然而，若一次处理 $n$ 个独立的共享比特（即目标为 $D_{ABC}(2^n)$），我们可以先在每个顶点将来自三条边的全部因子合并，再施加高维的局部线性映射。此时可供利用的变换空间远大于逐比特独立处理的情形。
+
+\begin{prop}[成本的次可加性]\label{pr:subadd}
+设 $c_n$ 表示在边长为 $1$ 的等边三角形顶点上，由若干条线的张量积经张量限制精确得到 $D_{ABC}(2^n)$ 所需总成本的下确界（由于各线的取值数均为正整数，可能的成本值离散，该下确界实为最小值）。则对任意正整数 $m,n$，有
 \[
- c_{m+n}\le c_m+c_n,\qquad c_n\le 2n .
+  c_{m+n}\le c_m+c_n,\qquad c_n\le 2n.
 \]
 \end{prop}
 \begin{proof}
-任取处理 $m$ 和 $n$ 个比特的两套方案。在每个顶点将其局部映射作张量积，输出的两个指标合并为一个 $2^{m+n}$ 值指标。成本相加，再分别取下确界即得第一式。反复使用第一式及 $c_1=2$ 得第二式。
+设线的张量积 $X$ 与 $X'$ 分别满足 $D_{ABC}(2^m)\preceq X$ 与 $D_{ABC}(2^n)\preceq X'$，对应的局部映射族分别为 $\{M_P\}$ 与 $\{M'_P\}$。在每个顶点 $P\in\{A,B,C\}$ 取映射 $M_P\otimes M'_P$，则其张量积将 $X\otimes X'$ 映为 $D_{ABC}(2^m)\otimes D_{ABC}(2^n)$。将两个独立指标在各点一致地合并为一个 $2^{m+n}$ 值指标（参见第一章习题~1.2），即得 $D_{ABC}(2^{m+n})\preceq X\otimes X'$。由成本的可加性有 $c_{m+n}\le w(X\otimes X')=w(X)+w(X')$，对所有可行方案取下确界即证得第一式。反复应用第一式并代入 $c_1=2$，即得 $c_n\le 2n$。
 \end{proof}
+
+由次可加性可知极限 $\lim_{n\to\infty}c_n/n=\inf_{n\ge 1}c_n/n\le 2$ 存在。下一章将把本节针对孤立顶点的矩阵秩论证推广到一般的点集划分，从而证明每比特的渐近成本下界为 $3/2$。
 
 \problems
 \begin{tasks}
-\item 把式~\eqref{eq:fork} 中的 $M_C$ 换成 $e_i\otimes e_j\mapsto e_{i+j\bmod 2}$。列出输出的非零项，判断它与 $D_{ABC}(2)$ 是否相等。
-\item 在 $D_{ABC}(d)$ 的 $C$ 点施加什么映射，可以得到 $D_{AB}(d)$？当 $d>1$ 时，说明反向限制为何不成立。
-\item 证明限制关系有传递性。若每个局部映射都可逆，两个张量的限制关系如何？
+\item 将例~\ref{ex:twowires} 中的局部映射 $M_C$ 替换为 $M'_C(e_i\otimes e_j)=e_{(i+j)\bmod 2}$。写出所得输出张量的全部非零项，并判断它是否等于 $D_{ABC}(2)$。
+\item 在 $D_{ABC}(d)$ 的顶点 $C$ 处施加何种线性映射，可得到限制关系 $D_{AB}(d)\preceq D_{ABC}(d)$？当 $d>1$ 时，证明反向限制 $D_{ABC}(d)\preceq D_{AB}(d)$ 不成立。
+\item 证明张量限制关系 $\preceq$ 具有传递性：若 $T\preceq X$ 且 $X\preceq Y$，则 $T\preceq Y$。进一步说明，当实现 $T\preceq X$ 的每个局部线性映射 $M_P$ 均可逆时，$T$ 与 $X$ 之间满足怎样的关系？
 \end{tasks}

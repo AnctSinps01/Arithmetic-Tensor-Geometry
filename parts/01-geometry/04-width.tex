@@ -1,6 +1,14 @@
-\chapter{从投影到半周长}\label{ch:width}
-\section{让一条直线扫过点集}
-三角形只有三种非平凡的割。对一般点集，如何给各种割分配权重？我们先固定一个方向 $u_\theta=(\cos\theta,\sin\theta)$，把每个点投影到这条有向轴上。选取阈值 $t$，将满足 $\langle P,u_\theta\rangle\le t$ 的点放在左侧，其余放在右侧，记所得的割为 $\cut_{\theta,t}$。
+\chapter{投影积分与平均宽度}\label{ch:width}
+\section{方向投影与线性扫描割}
+三角形仅有三种非平凡割，因而可以像习题~3.2 那样手动配平各条割秩不等式的权重。对于欧氏平面中的一般有限点集 $S\subset\R^2$，非平凡割的数目随 $|S|$ 指数增长，我们需要一种系统且自然的方式为各类割赋权。
+
+几何上最直接的办法是用直线族沿所有方向扫描点集。固定单位方向向量 $u_\theta=(\cos\theta,\sin\theta)$（$\theta\in\R$），将每个点 $P\in S$ 投影到该有向轴上，得标量坐标 $\langle P,u_\theta\rangle$。任取阈值 $t\in\R$，定义划分
+\[
+  L_{\theta,t}=\{P\in S:\langle P,u_\theta\rangle\le t\},\qquad
+  R_{\theta,t}=\{P\in S:\langle P,u_\theta\rangle>t\},
+\]
+记所得的割为 $\cut_{\theta,t}=L_{\theta,t}\mid R_{\theta,t}$。当 $t$ 落在所有投影值的范围之外时，两侧中必有一侧为空（即平凡割）；对此我们约定，任意非零张量在平凡割上的割秩为 $1$，从而其对数割秩为 $0$。
+
 \begin{center}
 \begin{tikzpicture}[scale=.94]
 \draw[axis] (-.7,-.1)--(10.8,-.1)node[right]{$u_\theta$};
@@ -16,73 +24,91 @@
 \node[below] at (0,-.28){$m_\theta$};
 \node[below] at (9.6,-.28){$M_\theta$};
 \end{tikzpicture}
-\figtext{当阈值落在投影区间内，直线会把四个点分到两侧。}
+\figtext{固定方向 $u_\theta$ 后，当且仅当阈值 $t$ 落在区间 $[m_\theta,M_\theta)$ 内时，法向直线将点集 $I$ 切分至两侧。}
 \end{center}
 
-对共享指标 $D_I(d)$，记 $m_\theta,M_\theta$ 为 $I$ 在该轴上投影的最小值和最大值。只有当 $m_\theta\le t<M_\theta$ 时，割秩才贡献一个因子 $d$。若一侧为空，约定非零张量的割秩为 $1$。于是
+考察单个共享指标 $D_I(d)$（$\varnothing\ne I\subseteq S$，$d\ge 1$）。记 $I$ 在 $u_\theta$ 方向上的投影极值为
 \[
-  \int_{\R}\log r_{\cut_{\theta,t}}(D_I(d))\,dt
+  m_\theta=\min_{P\in I}\langle P,u_\theta\rangle,\qquad
+  M_\theta=\max_{P\in I}\langle P,u_\theta\rangle,
+\]
+并称差值 $b_I(\theta)=M_\theta-m_\theta$ 为点集 $I$ 沿方向 $\theta$ 的\key{宽度}。当 $t<m_\theta$ 时 $I\subseteq R_{\theta,t}$，当 $t\ge M_\theta$ 时 $I\subseteq L_{\theta,t}$；因而 $I$ 横跨割 $\cut_{\theta,t}$ 当且仅当 $m_\theta\le t<M_\theta$。在此半开区间上 $\log r_{\cut_{\theta,t}}(D_I(d))=\log d$，区间外恒为 $0$。对阈值 $t\in\R$ 积分，即得
+\[
+  \int_{\R}\log r_{\cut_{\theta,t}}\bigl(D_I(d)\bigr)\,dt
     =\underbrace{(M_\theta-m_\theta)}_{b_I(\theta)}\log d .
 \]
-这个积分只是把阶梯函数下的矩形面积加起来。宽度 $b_I(\theta)$ 只取决于凸包，因为任意凸组合的投影都位于原来的极值之间。
+注意，对 $I$ 中各点的任意凸组合 $\sum_i\lambda_i P_i$（$\lambda_i\ge 0$，$\sum_i\lambda_i=1$），其投影 $\sum_i\lambda_i\langle P_i,u_\theta\rangle$ 必介于 $m_\theta$ 与 $M_\theta$ 之间。因此，方向宽度 $b_I(\theta)$ 仅依赖于点集的凸包 $\conv(I)$，在凸包内部增删点不会改变积分结果。
 
-\clearpage
-\section{平均宽度的归一化}
-反转方向不改变宽度，只需考虑 $0\le\theta<\pi$。若对这些方向取通常的平均，得到\key{平均宽度}
+\section{平面投影公式与平均宽度}
+将方向反转（即 $\theta\mapsto\theta+\pi$）只会同时取反所有投影坐标并互换极值，因此 $b_I(\theta+\pi)=b_I(\theta)$，只需在半圈 $[0,\pi)$ 上对方向求平均。定义点集 $I$ 的\key{平均宽度}为
 \[
- \bar b(I)=\frac{1}{\pi}\int_0^\pi b_I(\theta)\,d\theta .
+  \bar b(I)=\frac{1}{\pi}\int_0^\pi b_I(\theta)\,d\theta .
 \]
-对长度为 $\ell$、方向角为 $\alpha$ 的线段，宽度为 $\ell|\cos(\theta-\alpha)|$，在半圈上的积分为 $2\ell$。为了使单位线段的成本等于 $1$，我们应当把该积分除以 $2$。
+
+先检验最简单的情形：设 $I$ 为长度为 $\ell$、方向角为 $\alpha$ 的线段两端点，则 $b_I(\theta)=\ell|\cos(\theta-\alpha)|$。由于被积函数以 $\pi$ 为周期，有
+\[
+  \int_0^\pi |\cos(\theta-\alpha)|\,d\theta
+    =\int_0^\pi |\cos\theta|\,d\theta
+    =2,
+\]
+故该线段的半圈宽度积分为 $2\ell$。为了使长度为 $\ell$ 的线段恰好获得几何权重 $\ell$，只需将半圈积分除以 $2$。下面的经典平面几何公式（Cauchy 宽度公式的二维情形）说明，这一归一化对任意平面有限点集都恰好给出凸包的半周长。
 
 \begin{prop}[平面投影公式]\label{pr:width}
-对任意非空有限点集 $I\subset\R^2$，有
+对任意非空有限点集 $I\subset\R^2$，均有
 \[
   \Delta(I)=\frac12\int_0^\pi b_I(\theta)\,d\theta
-        =\frac{\pi}{2}\bar b(I).
+           =\frac{\pi}{2}\bar b(I).
 \]
 \end{prop}
 \begin{proof}
-点和线段的情形已经清楚。设凸包为多边形，按边界顺序记各边向量为 $v_1,\ldots,v_k$。从投影最小的顶点出发沿边界走一圈，投影先从最小值增至最大值，再降回最小值。这里用到了凸性，任一垂直于投影轴的直线与凸包相交时，交集总是一段或一点。
+当 $\conv(I)$ 为单点时等式两端均为 $0$；当 $\conv(I)$ 退化为线段时已由上述计算验证。下设 $\conv(I)$ 为非退化凸多边形，沿其边界逆时针依次记各有向边向量为 $v_1,\ldots,v_k$。
 
-因此所有边的投影长度之和恰为两倍宽度。对方向积分得
+固定方向 $\theta\in[0,\pi]$，选取投影达到最小值 $m_\theta$ 的一个顶点作为起点，沿凸多边形边界绕行一周。由于凸多边形的任意支撑线（垂直于 $u_\theta$）与凸包的交集必为单点或线段，边界被投影最小值与最大值处的顶点分为两条弧：在第一条弧上，顶点的投影值从 $m_\theta$ 单调不减地增至 $M_\theta$，该弧上所有边的投影增量之和恰为 $M_\theta-m_\theta=b_I(\theta)$；在第二条弧上，投影值从 $M_\theta$ 单调不增地降回 $m_\theta$，各边投影变化量的绝对值之和亦为 $b_I(\theta)$。将两段弧合并，对每个 $\theta$ 均有
+\[
+  2b_I(\theta)=\sum_{j=1}^k|\langle v_j,u_\theta\rangle|.
+\]
+对 $\theta\in[0,\pi]$ 积分，并应用线段情形的结果 $\int_0^\pi|\langle v_j,u_\theta\rangle|\,d\theta=2\|v_j\|$，得
 \[
   2\int_0^\pi b_I(\theta)\,d\theta
-   =\sum_{j=1}^k\int_0^\pi|\langle v_j,u_\theta\rangle|\,d\theta
-   =2\sum_{j=1}^k\|v_j\|.
+    =\sum_{j=1}^k\int_0^\pi|\langle v_j,u_\theta\rangle|\,d\theta
+    =2\sum_{j=1}^k\|v_j\|.
 \]
-最右边的求和给出多边形的周长。等式两边除以 $4$ 即得所求。
+最右端恰为凸多边形周长的两倍，两边同除以 $4$ 即得所求。
 \end{proof}
 
-\lead{用正方形核对常数}单位正方形在方向 $\theta$ 上的宽度为 $|\cos\theta|+|\sin\theta|$。半圈积分是 $4$，平均宽度是 $4/\pi$，半周长是 $2$。下面的割秩公式使用最后一个量。
+\begin{exmp}[单位正方形的常数核验]\label{ex:square-width}
+设 $I$ 为单位正方形的四个顶点，其在方向 $\theta\in[0,\pi/2]$ 上的宽度为 $b_I(\theta)=\cos\theta+\sin\theta$，一般方向上为 $|\cos\theta|+|\sin\theta|$。容易算出半圈积分 $\int_0^\pi b_I(\theta)\,d\theta=4$，故平均宽度为 $\bar b(I)=4/\pi$，而 $\frac12\int_0^\pi b_I(\theta)\,d\theta=2$，恰等于单位正方形的半周长 $\Delta(I)$。
+\end{exmp}
 
-\clearpage
 \section{精确限制下的成本定理}
-把刚才的两次积分合在一起。对于固定在 $S$ 上的任意非零张量 $T$，定义
+将对阈值 $t$ 与对方向 $\theta$ 的两次积分合在一起，即可为定义在 $S$ 上的任意非零张量 $T$ 构造\key{割秩积分泛函}：
 \begin{equation}\label{eq:integral}
   J(T)=\frac12\int_0^\pi\int_{\R}
                \log r_{\cut_{\theta,t}}(T)\,dt\,d\theta .
 \end{equation}
-点集有限，固定方向后至多有 $|S|-1$ 个非平凡的阈值区间。投影顺序只在有限个方向上发生变化，因而积分有意义。
+由于点集 $S$ 有限，对固定的 $\theta$，被积函数关于 $t$ 是紧支阶梯函数（至多在 $|S|-1$ 个有限区间上非零）；而随着 $\theta$ 变动，各点投影的先后次序仅在有限个临界方向（两点连线的法方向）处发生变化，因此内层积分关于 $\theta$ 分段光滑且有界，二重积分~\eqref{eq:integral} 良定义。
 
-\begin{thm}\label{thm:cost}
-若 $Y$ 是共享指标之积，则 $J(Y)=w(Y)$。若 $X$ 也是共享指标之积且 $Y\preceq X$，则 $w(Y)\le w(X)$。
+\begin{thm}[精确限制下的成本下界]\label{thm:cost}
+若 $Y$ 为共享指标之积，则 $J(Y)=w(Y)$。进而，若 $X$ 亦为共享指标之积且满足 $Y\preceq X$，则必有
+\[
+  w(Y)\le w(X).
+\]
 \end{thm}
 \begin{proof}
-用命题~\ref{pr:cross} 展开被积函数，分别计算每个指标的贡献。先对阈值积分，再用命题~\ref{pr:width}，得到
+设 $Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)$。在每个非平凡割 $\cut_{\theta,t}$ 上应用跨割公式（命题~\ref{pr:cross}），在平凡割上各项对数均为 $0$，于是可交换有限求和与积分顺序，先对 $t$ 积分再应用命题~\ref{pr:width}：
 \[
- J(Y)=\sum_\nu\left(\frac12\int_0^\pi b_{I_\nu}(\theta)\,d\theta\right)
-           \log d_\nu
-      =\sum_\nu \Delta(I_\nu)\log d_\nu .
+  J(Y)=\sum_{\nu=1}^m\left(\frac12\int_0^\pi b_{I_\nu}(\theta)\,d\theta\right)\log d_\nu
+      =\sum_{\nu=1}^m \Delta(I_\nu)\log d_\nu=w(Y).
 \]
-若 $Y\preceq X$，命题~\ref{pr:monotone} 在每个割上都成立。取对数并积分，即得 $J(Y)\le J(X)$。
+若 $Y\preceq X$，由于共享指标之积 $Y$ 非零，其原像 $X$ 亦非零。对每个非平凡割 $\cut_{\theta,t}$，由命题~\ref{pr:monotone} 有 $r_{\cut_{\theta,t}}(Y)\le r_{\cut_{\theta,t}}(X)$；在平凡割上两者割秩均约定为 $1$。逐点取对数并积分即得 $J(Y)\le J(X)$，结合第一部分即证得 $w(Y)\le w(X)$。
 \end{proof}
 
-\lead{一个等号例子}设 $A,B,C$ 依次在一条直线上。把 $D_{AB}(d)$ 和 $D_{BC}(d)$ 相乘，让 $B$ 只保留相同的下标，就能实现 $D_{ABC}(d)$。输入与输出的成本分别是
+\begin{exmp}[共线取等与离线间隙]\label{ex:collinear}
+设三点 $A,B,C$ 依次落在同一条直线上。令输入为两条线之积 $X=D_{AB}(d)\otimes D_{BC}(d)$，在点 $B$ 处施加映射 $e_i\otimes e_j\mapsto \delta_{ij}e_i$ 并在 $A,C$ 取恒等映射，即可精确得到 $Y=D_{ABC}(d)$。此时输入与输出的成本分别为
 \[
- (|AB|+|BC|)\log d,\qquad |AC|\log d .
+  w(X)=(|AB|+|BC|)\log d,\qquad w(Y)=|AC|\log d.
 \]
-两者相等。因此，在共线情形，最简单的两线构造已经最优。把 $B$ 移出直线后，这个构造仍然有效，但上下界之间会留出空隙。
-
+由于三点共线，$|AB|+|BC|=|AC|$，从而 $w(X)=w(Y)$，最简单的两线构造已经达到定理~\ref{thm:cost} 给出的下界。若将 $B$ 移出线段 $AC$，同一两线构造依然有效，但输入成本与下界之间出现严格正间隙 $\frac12(|AB|+|BC|-|AC|)\log d$。
 \begin{center}
 \begin{tikzpicture}[scale=.92]
 \draw[wire] (0,0)--(2.4,0)--(5,0);
@@ -94,34 +120,49 @@
 \node[pt,label=above:$B$] at (2.4,0){};
 \node[pt,label=above:$B$] at (10.4,1.8){};
 \end{tikzpicture}
-\figtext{左图两线恰好覆盖线段。右图的构造比下界多花了半个绕行增量乘以 $\log d$。}
+\figtext{左图中 $A,B,C$ 共线，两线构造与下界取等；右图中 $B$ 离线后，两线构造比下界多出绕行增量乘以 $\log d$。}
 \end{center}
+\end{exmp}
 
-\clearpage
-\section{哪一步在求和时失效}
-原论文允许把许多不同的限制相加。若要从总和的成本推出某一项的成本很大，我们希望 $J$ 在两项相加时至多比其中较大者多出一个只依赖点集的常数。下面的例子表明做不到。
+\section{割秩积分在直和下的失效}
+定理~\ref{thm:cost} 解决了单个张量限制下的精确下界问题。然而，原论文所面对的核心情形允许将多个不同的张量限制相加（例如次指数多个线张量积的限制之和）。若要从总和的泛函值反推出至少某一个求和项具有较大成本，所用的对数泛函就必须满足如下性质：两项相加（或作直和）时，泛函值至多比两项各自泛函值中的较大者多出一个\textbf{仅依赖于点集 $S$（而与空间维数无关）的常数}。本节通过一个反例说明，割秩积分 $J$ 不具备这一性质。
 
-取直线上三个点 $A=0,B=1,C=2$，令 $U=D_{AB}(d)$，$V=D_{BC}(d)$。在每个点都用两个互不相交的坐标块分别放置 $U,V$，相加得到\key{直和} $U\oplus V$。每个非平凡割的矩阵都是块对角矩阵，因而秩相加。
+对定义在同一有限点集 $S$ 上的两个张量 $U\in\bigotimes_{P\in S}V_P^{(U)}$ 与 $V\in\bigotimes_{P\in S}V_P^{(V)}$，在每个顶点 $P\in S$ 取局部空间的直和 $V_P^{(U)}\oplus V_P^{(V)}$，将 $U$ 与 $V$ 分别嵌入两个互不相交的坐标块后相加，所得张量称为两者的\key{直和}，记作 $U\oplus V$。沿任一非平凡割 $\cut=L\mid R$，由于 $U$ 与 $V$ 在两侧均占据互不相交的基下标块（交叉块上的系数全为零），删去全零行、列并按所属块重排后，展平矩阵具有分块对角形式 $\operatorname{diag}(U^{[\cut]},V^{[\cut]})$，因而割秩满足可加性：
+\[
+  r_\cut(U\oplus V)=r_\cut(U)+r_\cut(V).
+\]
+
+\begin{exmp}[直和使割秩积分无界偏离极大值]\label{ex:direct-sum-fail}
+在数轴（视为 $\R^2$ 中的 $x$ 轴）上取三个点 $A=(0,0)$，$B=(1,0)$，$C=(2,0)$，令 $U=D_{AB}(d)$，$V=D_{BC}(d)$（$d>1$）。直线扫描只能产生两类非平凡割 $A\mid BC$ 与 $AB\mid C$（及其反向），各割的秩列于下表：
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-割 & $r(U)$ & $r(V)$ & $r(U\oplus V)$\\
+割 & $r_\cut(U)$ & $r_\cut(V)$ & $r_\cut(U\oplus V)$\\
 \midrule
 $A\mid BC$ & $d$ & $1$ & $d+1$\\
 $AB\mid C$ & $1$ & $d$ & $d+1$\\
 \bottomrule
 \end{tabular}
 \end{center}
-直线扫描只能产生表中两种非平凡割及其反向。两个区间的长度都为 $1$，投影后同时乘以 $|\cos\theta|$。故
+线段 $AB$ 与 $BC$ 的长度均为 $1$，经方向投影后宽度均为 $|\cos\theta|$，且半圈积分除以 $2$ 恰为 $1$。因此
 \[
- J(U)=J(V)=\log d,\qquad J(U\oplus V)=2\log(d+1).
+  J(U)=J(V)=\log d,\qquad J(U\oplus V)=2\log(d+1).
 \]
-两者的差随 $d$ 无界增长。原因就在表中，第一行由 $U$ 提供大秩，第二行由 $V$ 提供大秩。逐行选出较大者再积分，结果可以远超任一项单独的积分。
+由此可见，差值 $J(U\oplus V)-\max\{J(U),J(V)\}=2\log(d+1)-\log d$ 随 $d\to\infty$ 无界增长，不可能被任何仅依赖于点集 $S$ 的常数控制。
+\end{exmp}
 
-第二篇将研究满足 $\varphi(U\oplus V)=\varphi(U)+\varphi(V)$ 的谱点。取对数后，直和的值至多比两个对数中的较大者多 $1$。如何同时保留几何信息，将成为新的问题。
+失效的根源在表中一目了然：在割 $A\mid BC$ 上取得大秩的是 $U$，而在割 $AB\mid C$ 上取得大秩的却是 $V$。尽管在单个割上仍有 $\log r_\cut(U\oplus V)\le\max\{\log r_\cut(U),\log r_\cut(V)\}+1$，但逐割选取较大者后再对所有割积分，会把来自不同求和项的峰值叠加在一起，从而远超任一项单独的积分。
+
+要克服这一障碍，不能先取对数再对割积分，而必须先找到在直和下直接可加的量，再整体取对数。第二篇将引入满足直和可加性 $\varphi(U\oplus V)=\varphi(U)+\varphi(V)$、张量积可乘性及限制单调性的\key{谱点} $\varphi$。对这样的 $\varphi$ 取对数并乘以尺度因子 $\Delta(S)$，便自动有
+\[
+  \Delta(S)\log\varphi(U\oplus V)
+    \le\max\bigl\{\Delta(S)\log\varphi(U),\,\Delta(S)\log\varphi(V)\bigr\}
+      +\Delta(S),
+\]
+多出的误差项恰好是仅依赖于点集 $S$ 的常数 $\Delta(S)$。如何构造这样的谱点并使其同时保留点集的欧氏几何信息，将是第二篇的核心主题。
 
 \problems
 \begin{tasks}
-\item 在单位正方形的四个顶点共享一个 $d$ 值指标。用定理~\ref{thm:cost} 给出线的成本下界，再沿三条边构造一个上界。
-\item 在上表中取 $d=8$，计算 $J(U\oplus V)-\max\{J(U),J(V)\}$。证明对任意 $d>1$，这个差严格大于 $2$。
+\item 设 $S$ 为单位正方形的四个顶点，目标为四点共享指标 $D_S(d)$。利用定理~\ref{thm:cost} 给出由若干条线的张量积精确实现 $D_S(d)$ 所需总成本的下界，并沿正方形的三条连续边构造一个显式的上界方案。
+\item 在例~\ref{ex:direct-sum-fail} 中取 $d=8$，计算 $J(U\oplus V)-\max\{J(U),J(V)\}$ 的数值；并证明对任意整数 $d>1$，该差值均严格大于 $2$。
 \end{tasks}

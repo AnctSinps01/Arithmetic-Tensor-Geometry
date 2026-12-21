@@ -1,44 +1,51 @@
 \chapter{习题解答}
 \markboth{习题解答}{}
-\section*{第一章\quad 一个指标，几个位置}
-\lead{1.1}三条边长为 $3,4,5$。原来的成本是 $4\log 8=12$，加上 $C$ 后为 $6\log 8=18$，增加 $6$。点 $P$ 在三角形内部，因为 $1/4+1/3<1$，加上它不改变凸包，额外增加量为零。
+\section*{第一章\quad 共享指标与凸包成本}
+\lead{1.1}三角形 $ABC$ 的三边长为 $|AB|=4$，$|AC|=3$，$|BC|=5$，半周长为 $\Delta(ABC)=6$。原本的成本为 $|AB|\log 8=4\times 3=12$；扩展至 $C$ 后成本变为 $6\log 8=18$，增加了 $6$。点 $P=(1,1)$ 满足 $x>0$，$y>0$ 且 $x/4+y/3=7/12<1$，位于三角形 $ABC$ 内部，并入它不改变凸包，因此额外增加量为 $0$。
 
-\lead{1.2}在每个点把局部基向量 $e_{j_1}\otimes\cdots\otimes e_{j_n}$ 重标为 $e_k$，其中 $k=\sum_{i=1}^n j_i2^{n-i}$。各点使用相同的重标规则，因此各点的比特串相同等价于 $k$ 相同。两种成本都是 $n\Delta(I)$。
+\lead{1.2}在点集 $I$ 的每个顶点上，将张量积基向量 $e_{j_1}\otimes\cdots\otimes e_{j_n}$（$j_i\in\{0,1\}$）按二进制展开一致地重标为 $e_k$，其中 $k=\sum_{i=1}^n j_i 2^{n-i}\in\{0,1,\ldots,2^n-1\}$。由于各点采用相同的重标规则，各顶点处的比特串相同当且仅当指标 $k$ 相同，故 $D_I(2)^{\otimes n}$ 与 $D_I(2^n)$ 等同。按式~\eqref{eq:weight} 计算，前者的成本为 $n\cdot\Delta(I)\log 2=n\Delta(I)$，后者的成本为 $\Delta(I)\log 2^n=n\Delta(I)$，两者相等。
 
-\section*{第二章\quad 局部线性变换}
-\lead{2.1}记 $e_{ijk}=e_i\otimes e_j\otimes e_k$，则输出是
+\section*{第二章\quad 张量限制与基本界}
+\lead{2.1}简记 $e_{ijk}=e_i\otimes e_j\otimes e_k$，将 $I_2\otimes I_2\otimes M'_C$ 作用于式~\eqref{eq:fork}，得到输出张量
 \[
-   e_{000}+e_{011}+e_{101}+e_{110}.
+  e_{000}+e_{011}+e_{101}+e_{110}.
 \]
-第三个下标记录前两个下标之和的奇偶性。系数在 $011$ 处为 $1$，与 $D_{ABC}(2)$ 在这里的系数 $0$ 不同。
+第三个下标记录前两个下标之和的奇偶性。该张量在 $011$ 处的系数为 $1$（而在 $111$ 处为 $0$），与 $D_{ABC}(2)$ 相反，因此两者不相等。
 
-\lead{2.2}取线性形式 $f(e_j)=1$ 对所有 $j$ 成立，便可在 $C$ 处消去这个指标。反过来，$D_{AB}(d)$ 沿 $C\mid AB$ 的秩只有 $1$，目标秩为 $d$，不可能通过局部映射增大。
+\lead{2.2}在 $A,B$ 处取恒等映射 $I_d$，在 $C$ 处取线性形式 $M_C:\C^d\to\C$ 满足 $M_C(e_j)=1$（对所有 $j=0,\ldots,d-1$），作用在 $D_{ABC}(d)$ 上即得 $\sum_{j=0}^{d-1}e_j\otimes e_j\otimes 1=D_{AB}(d)$，故 $D_{AB}(d)\preceq D_{ABC}(d)$。反过来，在 $D_{AB}(d)$ 中，点 $C$ 处仅有一维平凡空间 $\C$（基向量记为 $v=1$），因此经任意局部线性映射 $M_A,M_B,M_C$ 后，输出必为 $(\sum_{j=0}^{d-1} M_A e_j\otimes M_B e_j)\otimes M_C v$。将点 $C$ 排为行标、$(A,B)$ 排为列标写成矩阵，输出矩阵的每一列都是 $M_C v$ 的标量倍，秩至多为 $1$；而目标 $D_{ABC}(d)$ 对应的矩阵包含 $d$ 个线性无关的标准基向量 $e_0,\ldots,e_{d-1}$ 作为列，秩为 $d>1$，故当 $d>1$ 时 $D_{ABC}(d)\preceq D_{AB}(d)$ 不成立。
 
-\lead{2.3}若第一步的映射为 $M_P$，第二步为 $N_P$，各点使用 $N_PM_P$ 即可一步完成两次限制。若所有 $M_P$ 可逆，分别施加 $M_P^{-1}$ 即可返回，两个张量互为限制。
+\lead{2.3}若 $T=(\bigotimes_{P\in S}M_P)X$ 且 $X=(\bigotimes_{P\in S}N_P)Y$，则由张量积映射的复合规则有 $T=\bigl(\bigotimes_{P\in S}(M_P N_P)\bigr)Y$，故 $T\preceq Y$，传递性得证。若实现 $T\preceq X$ 的每个 $M_P$ 均可逆，则在各顶点分别施加逆映射 $M_P^{-1}$ 即得 $X=(\bigotimes_{P\in S}M_P^{-1})T$，从而 $X\preceq T$，两个张量互为限制。
 
-\clearpage
-\section*{第三章\quad 把张量切成矩阵}
-\lead{3.1}隔离 $A,B,C$，分别得到 $2\cdot5=10$、$2\cdot3=6$ 和 $3\cdot5=15$。目标沿三个割的秩均为 $7$。第二个割已足以排除所求限制。
-
-\lead{3.2}设隔离三个点的不等式依次乘 $\lambda_A,\lambda_B,\lambda_C$。要让三条边各自的系数等于其长度，就要解
+\section*{第三章\quad 割秩与三角形下界}
+\lead{3.1}由跨割公式（命题~\ref{pr:cross}），依次隔离 $A,B,C$ 所得的割秩为：
 \[
- \lambda_A+\lambda_B=a,\qquad
- \lambda_B+\lambda_C=b,\qquad
- \lambda_C+\lambda_A=c .
+  r_{A\mid BC}(X)=2\times 5=10,\qquad
+  r_{B\mid AC}(X)=2\times 3=6,\qquad
+  r_{C\mid AB}(X)=3\times 5=15.
 \]
-解得
+目标张量 $D_{ABC}(7)$ 沿三个割的割秩均为 $7$。因为 $r_{B\mid AC}(X)=6<7$，仅凭第二个割的单调性即足以排除 $D_{ABC}(7)\preceq X$。
+
+\lead{3.2}设隔离 $A,B,C$ 的三条不等式 $x+z\ge n$、$x+y\ge n$、$y+z\ge n$ 分别乘以系数 $\lambda_A,\lambda_B,\lambda_C$。为使三条边 $x,y,z$ 的合并系数依次等于边长 $a,b,c$，需解线性方程组
 \[
- (\lambda_A,\lambda_B,\lambda_C)
-   =\tfrac12(a+c-b,\ a+b-c,\ b+c-a).
+  \lambda_A+\lambda_B=a,\qquad
+  \lambda_B+\lambda_C=b,\qquad
+  \lambda_C+\lambda_A=c .
 \]
-三角不等式保证各项非负，三者之和正好是半周长。在退化三角形中，中间那个点对应的系数为零。
+唯一解为
+\[
+  (\lambda_A,\lambda_B,\lambda_C)
+    =\tfrac12(a+c-b,\ a+b-c,\ b+c-a).
+\]
+三角不等式保证 $\lambda_A,\lambda_B,\lambda_C\ge 0$，且三者之和恰为半周长 $(a+b+c)/2$，从而推出 $ax+by+cz\ge \frac{a+b+c}{2}n$。在三点共线的退化三角形中（例如 $B$ 落在线段 $AC$ 上，满足 $a+b=c$），中间顶点对应的系数为零（$\lambda_B=0$），其余两项给出有效约束。
 
-\section*{第四章\quad 从投影到半周长}
-\lead{4.1}正方形半周长为 $2$，下界为 $2\log d$。沿三条连续的边各放一条 $d$ 值线。两个内部顶点各自将 $e_i\otimes e_j$ 映为 $\delta_{ij}e_i$，端点用恒等映射。只有三条线的指标全部相等的项能够留下，成本为 $3\log d$。
+\section*{第四章\quad 投影积分与平均宽度}
+\lead{4.1}单位正方形的半周长为 $\Delta(S)=2$，由定理~\ref{thm:cost} 即得任何精确线构造的总成本下界为 $2\log d$。为给出上界，沿正方形的三条连续边各放置一条 $d$ 值线；在连接两条边的两个中间顶点上施加局部映射 $e_i\otimes e_j\mapsto \delta_{ij}e_i$，在两个端点处施加恒等映射 $I_d$。经此限制后，仅当三条线的下标全部一致时系数保留为 $1$，精确得到 $D_S(d)$，总成本为 $3\log d$。
 
-\lead{4.2}取 $d=8$，差为 $\log(81/8)\approx 3.34$。对一般的 $d>1$，
+\lead{4.2}取 $d=8$ 时，$J(U\oplus V)-\max\{J(U),J(V)\}=2\log 9-\log 8=\log(81/8)\approx 3.34$。对任意整数 $d>1$，有
 \[
   2\log(d+1)-\log d
-     =\log\left(4+\frac{(d-1)^2}{d}\right)>2 .
+    =\log\frac{(d+1)^2}{d}
+    =\log\left(4+\frac{(d-1)^2}{d}\right)
+    >\log 4=2 .
 \]
-注意此处讨论的是直和。若两个张量原先就放在同一个空间里，直接相加还可能发生抵消。
+注：此处考察的是直和 $U\oplus V$；若两个张量原本就位于同一个向量空间中，直接相加还可能发生系数抵消，使割秩低于直和情形。
