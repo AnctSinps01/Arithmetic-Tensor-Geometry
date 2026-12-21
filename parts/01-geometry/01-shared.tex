@@ -4,7 +4,7 @@
 \[
   x_0y_0+x_1y_1,\qquad x_0y_0z_0+x_1y_1z_1 .
 \]
-前者是二元双线性型，对应的系数数组为 $2\times 2$ 单位矩阵；后者是三元三线性型，对应的 $2\times 2\times 2$ 系数数组仅在 $(0,0,0)$ 与 $(1,1,1)$ 两处取值为 $1$，其余各处均为 $0$。两式的共同特征在于：虽然参与的因子数目不同，但求和号中均只有一个自由变动的指标，且该指标只取 $0,1$ 两个值。
+前者是二元双线性型，对应的系数数组为 $2\times 2$ 单位矩阵；后者是三元三线性型，对应的 $2\times 2\times 2$ 系数数组仅在 $(0,0,0)$ 与 $(1,1,1)$ 两处取值为 $1$，其余各处均为 $0$。两式的共同特征在于：虽然参与的变量个数不同，但求和号中均只有一个自由变动的指标，且该指标只取 $0,1$ 两个值。
 
 为精确刻画这种结构，需同时指定两个要素：指标的取值个数 $d$，以及共享该指标的顶点集合 $I$。
 
@@ -13,42 +13,44 @@
 \[
   D_I(d)=\sum_{j=0}^{d-1}\ \bigotimes_{P\in I} e_j^{(P)} ,
 \]
-书写时省略 $P\in S\setminus I$ 处的一维因子 $1$。特别地，当 $|I|=2$ 时，称 $D_I(d)$ 为连接该两点的\key{线}（wire）；当 $d=1$ 时称其为平凡的。
+书写时常省略 $P\in S\setminus I$ 处的一维空间基向量 $1$。特别地，当 $|I|=2$ 时，称 $D_I(d)$ 为连接该两点的\key{线}（wire）；当 $d=1$ 时称其为平凡的。
 \end{defn}
 
-简记集合 $\{A,B,C\}$ 为 $ABC$，则三点共享一个二值指标即写作
-\[
-  D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1 \in \C^2\otimes\C^2\otimes\C^2 .
-\]
-选定各顶点的标准基后，张量 $T\in\bigotimes_{P\in S} V_P$ 与其坐标数组以及对应的多线性型三者一一对应：将各点上的线性形式 $x,y,z$（在标准基下由坐标 $x_i,y_j,z_k$ 表示）分别作用于 $D_{ABC}(2)$ 的三个因子，即得开头给出的三线性型 $x_0y_0z_0+x_1y_1z_1$。后文将在张量、系数数组与多线性型三种表述之间按需切换。
+为何要在未参与共享的顶点 $P\in S\setminus I$ 处补入一维空间 $\C$ 与基向量 $1$？因为这样一来，无论共享指标涉及哪个子集 $I\subseteq S$，所有张量都统一占据相同的 $|S|$ 个顶点槽位；同时，补基向量 $1$ 既不会像补 $0$ 那样使张量积化零，又在与其他张量作张量积时因 $\C\otimes V\cong V$（$1\otimes v\mapsto v$）而自然吸收，不引入多余维数。
 
-当多个独立的共享指标张量 $D_{I_1}(d_1),\ldots,D_{I_m}(d_m)$ 同时置于点集 $S$ 上时，我们作张量积
+简记集合 $\{A,B,C\}$ 为 $ABC$，并固定张量积位置依次对应顶点 $A,B,C$（同一组点上的不同张量允许在各点配置不同维数的复向量空间）。三点共享一个二值指标即写作
 \[
-  Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu),
+  D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1 \in \C^2\otimes\C^2\otimes\C^2 ,
 \]
-并始终遵循\key{按顶点分组}的约定：对每个 $P\in S$，把所有包含 $P$ 的因子汇集为该点上的单个局部空间 $V_P=\bigotimes_{\nu:\,P\in I_\nu}\C^{d_\nu}$（若不存在包含 $P$ 的 $I_\nu$，则取 $V_P=\C$），从而 $Y$ 仍视为 $\bigotimes_{P\in S}V_P$ 中的元素。
+而连接 $A,C$ 的线 $D_{AC}(2)=e_0\otimes 1\otimes e_0+e_1\otimes 1\otimes e_1$ 位于 $\C^2\otimes\C\otimes\C^2$ 中（未参与的 $B$ 点取一维空间 $\C$ 及基向量 $1$ 占位）。选定各顶点的标准基后，张量 $T\in\bigotimes_{P\in S} V_P$ 与其坐标数组以及对应的多线性型三者一一对应：将满足 $x(e_i)=x_i$、$y(e_j)=y_j$、$z(e_k)=z_k$ 的三个线性函数 $x,y,z:\C^2\to\C$ 按 $e_i\otimes e_j\otimes e_k\mapsto x_i y_j z_k$ 线性作用在 $D_{ABC}(2)$ 上，即得开头给出的三线性型 $x_0y_0z_0+x_1y_1z_1$。后文将在张量、系数数组与多线性型三种表述之间按需切换。
+
+当多个独立的共享指标张量 $D_{I_1}(d_1),\ldots,D_{I_m}(d_m)$ 同时置于点集 $S$ 上时，记第 $\nu$ 个张量在顶点 $P$ 处配置的向量空间为 $V_P^{(\nu)}$（当 $P\in I_\nu$ 时为 $\C^{d_\nu}$，当 $P\notin I_\nu$ 时为一维空间 $\C$）。作张量积
+\[
+  Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)
+\]
+时，我们始终遵循\key{按顶点分组}的约定：对每个顶点 $P\in S$，令该点处的向量空间为张量积 $V_P=\bigotimes_{\nu=1}^m V_P^{(\nu)}$（利用 $\C\otimes V\cong V$ 省去一维空间后，即 $V_P\cong\bigotimes_{\nu:\,P\in I_\nu}\C^{d_\nu}$；若没有任何 $I_\nu$ 包含 $P$，则 $V_P=\C$），并按顶点重新排列张量分量，使 $Y$ 仍视为 $\bigotimes_{P\in S}V_P$ 中的元素。
 
 从纯代数的角度看，若将 $C$ 移动至线段 $AB$ 的中点，$D_{ABC}(2)$ 的八个系数不会发生任何变化。然而，在欧氏平面中连接这三个位置所需的几何距离已然改变。下一节将引入一个兼具几何意义与可加性的成本函数，用以度量这种位置变化的影响。
 
 \section{凸包半周长与成本函数}
-对欧氏平面中的非空有限点集 $I\subset\R^2$，记 $\conv(I)$ 为 $I$ 的凸包，定义 $\Delta(I)$ 为 $\conv(I)$ 周长的一半，即\key{半周长}：
+对欧氏平面中的非空有限点集 $I\subset\R^2$，记 $\conv(I)$ 为 $I$ 的\key{凸包}（即包含 $I$ 的最小凸集，由所有形如 $\sum_{P\in I}\lambda_P P$ 的凸组合构成，其中 $\lambda_P\ge 0$ 且 $\sum_{P\in I}\lambda_P=1$），定义 $\Delta(I)$ 为 $\conv(I)$ 周长的一半，即\key{半周长}：
 \begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
 \item 若 $|I|=1$，则 $\conv(I)$ 退化为单点，规定 $\Delta(I)=0$；
 \item 若 $\conv(I)$ 退化为线段 $AB$，将沿线段往返一周的长度 $2|AB|$ 视作周长，故 $\Delta(I)=|AB|$；
 \item 若 $\conv(I)$ 为非退化凸多边形，则 $\Delta(I)$ 为其各边欧氏长度之和的一半。
 \end{itemize}
 \begin{center}
-\begin{tikzpicture}[scale=.91]
+\begin{tikzpicture}[scale=.78]
 \foreach \x in {0,5,10}{
  \begin{scope}[shift={(\x,0)}]
  \ifnum\x=5
    \filldraw[fill=mist,draw=sea,thick] (0,0)--(2.8,0)--(1.4,2.425)--cycle;
    \node[pt,label=above:$C$] at (1.4,2.425){};
-   \node at (1.4,-1.05){$\Delta=3/2$};
+   \node at (1.4,-0.92){$\Delta=3/2$};
  \else
    \draw[wire] (0,0)--(2.8,0);
    \ifnum\x=10 \node[pt,label=above:$C$] at (1.4,0){};\fi
-   \node at (1.4,-1.05){$\Delta=1$};
+   \node at (1.4,-0.92){$\Delta=1$};
  \fi
  \node[pt,label=below:$A$] at (0,0){};
  \node[pt,label=below:$B$] at (2.8,0){};

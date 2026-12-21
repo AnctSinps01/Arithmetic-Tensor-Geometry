@@ -1,113 +1,154 @@
 \chapter{渐近限制与谱比较}\label{ch:comparison}
 \section{张量幂的直和重数}
-设 $X,Y$ 是固定点集 $S$ 上的两个非零张量，$|S|\ge 2$。若 $X\preceq Y$，对实现限制的各局部映射取 $n$ 次张量幂，即得 $X^{\otimes n}\preceq Y^{\otimes n}$。现在允许在输入端使用若干份 $Y^{\otimes n}$ 的直和。由例~\ref{ex:copies}，重数为 $m$ 的直和等价于附加一个由全部顶点共享的 $m$ 值指标，因而每份张量对应的附加比特数为 $(\log m)/n$。
+设 $X,Y$ 是固定有限点集 $S$（$|S|\ge 2$）上的两个非零张量。记 $X^{\otimes n}$ 为 $n$ 份 $X$ 按顶点分组作张量积所得的 $n$ 次张量幂（若 $X\in\bigotimes_{P\in S}V_P$，则 $X^{\otimes n}\in\bigotimes_{P\in S}V_P^{\otimes n}$）。显然，若 $X\preceq Y$，将实现限制的各顶点线性映射分别取 $n$ 次张量幂，立得 $X^{\otimes n}\preceq Y^{\otimes n}$。
+
+然而，在只看“每份张量的平均成本”的渐近问题中，要求每个 $n$ 都精确满足 $X^{\otimes n}\preceq Y^{\otimes n}$ 过于严格。现在我们放宽条件，允许在输入端使用若干份 $Y^{\otimes n}$ 的直和。由例~\ref{ex:copies}，$m_n$ 份直和 $(Y^{\otimes n})^{\oplus m_n}$ 等价于给 $Y^{\otimes n}$ 附加一个由全部顶点共享的 $m_n$ 值指标 $D_S(m_n)$；平摊到 $n$ 份张量上，每份张量新增的共享比特数为 $(\log m_n)/n$。只要当 $n\to\infty$ 时这一平摊开销趋于零，它在渐近尺度上就可以忽略不计。
 
 \begin{defn}[渐近限制]\label{def:asres}
-若存在一列正整数 $m_n$，使得
+对 $S$ 上的两个非零张量 $X,Y$，若存在一列正整数 $\{m_n\}_{n\ge 1}$，使得
 \[
- X^{\otimes n}\preceq (Y^{\otimes n})^{\oplus m_n}
- \quad(n\ge 1),\qquad
- \lim_{n\to\infty}\frac{\log m_n}{n}=0 ,
+  X^{\otimes n}\preceq (Y^{\otimes n})^{\oplus m_n}
+  \quad(n\ge 1),\qquad
+  \lim_{n\to\infty}\frac{\log m_n}{n}=0 ,
 \]
 则称 $X$ 是 $Y$ 的\key{渐近限制}，记作 $X\asres Y$。
 \end{defn}
 
-条件 $m_n=2^{o(n)}$ 限制的是直和重数的增长率。每个 $n$ 所对应的限制仍须精确成立。例如，$m_n=n^2$ 符合要求，而 $m_n=2^{n/10}$ 即使向上取整也不符合要求。
+通常用小 $o$ 记号将满足 $\lim_{n\to\infty}a_n/n=0$ 的数列记作 $a_n=o(n)$；相应地，条件 $\lim_{n\to\infty}(\log m_n)/n=0$ 也写作 $m_n=2^{o(n)}$（称为\key{次指数增长}）。需要强调的是，渐近限制只放宽了直和重数 $m_n$ 的增长率，对每个固定的 $n$，限制关系 $X^{\otimes n}\preceq(Y^{\otimes n})^{\oplus m_n}$ 仍须精确成立。例如，$m_n=n^2$ 满足 $(\log n^2)/n\to 0$，符合定义要求；而 $m_n=\lceil 2^{n/10}\rceil$（这里 $\lceil x\rceil$ 表示不小于 $x$ 的最小整数，$\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数）满足 $(\log m_n)/n\to 1/10>0$，不符合要求。
 
-若 $X\asres Y$，任取 $\varphi\in\specS$，则
+若 $X\asres Y$，则对任意谱点 $\varphi\in\specS$，依次利用限制单调性、直和可加性与张量积可乘性，可得
 \[
- \varphi(X)^n\le m_n\varphi(Y)^n .
+  \varphi(X)^n=\varphi(X^{\otimes n})
+    \le\varphi\bigl((Y^{\otimes n})^{\oplus m_n}\bigr)
+    =m_n\varphi(Y)^n .
 \]
-两端取 $n$ 次方根，利用 $m_n^{1/n}\to1$，即得 $\varphi(X)\le\varphi(Y)$。为了证明逆命题，需要一个同时涉及全部谱点的比较定理。
+两端同时取 $n$ 次方根，得 $\varphi(X)\le m_n^{1/n}\varphi(Y)$。因为 $\log(m_n^{1/n})=(\log m_n)/n\to 0$，故 $m_n^{1/n}\to 1$；令 $n\to\infty$，即得必要条件 $\varphi(X)\le\varphi(Y)$。为了证明其逆命题（即全部谱点上的不等式足以反推出渐近限制），需要引入 Strassen 渐近谱理论的核心比较定理。
 
 \section{严格比较与非严格比较}
 \begin{thm}[严格谱比较，引用原论文命题 3.1]\label{thm:strict}
-在固定的有限点集 $S$ 上，设 $X,Y$ 非零。若每个 $\varphi\in\specS$ 都满足 $\varphi(X)<\varphi(Y)$，则存在与 $n$ 无关的正整数 $C$，使得
+在固定的有限点集 $S$ 上，设 $X,Y$ 为非零张量。若每个谱点 $\varphi\in\specS$ 均满足严格不等式 $\varphi(X)<\varphi(Y)$，则存在与 $n$ 无关的正整数 $C$，使得
 \[
-   X^{\otimes n}\preceq (Y^{\otimes n})^{\oplus C}
-   \qquad(n\ge1).
+  X^{\otimes n}\preceq (Y^{\otimes n})^{\oplus C}
+  \qquad(n\ge 1).
 \]
 \end{thm}
-此处引用的是原命题在复数域上的严格比较部分，证明依赖 Strassen 的渐近谱理论。下面给出从严格不等式过渡到非严格不等式的推导。关键在于，允许的直和重数可以随 $n$ 次指数增长。
+
+此处引用的是原论文命题~3.1 在复数域上的严格比较部分，其证明依赖 Strassen 关于交换半环渐近谱的抽象理论，本书暂不展开。下面我们利用定理~\ref{thm:strict}，通过一个自包含的初等论证，将其推广到非严格不等式的情形——关键在于将固定的直和重数 $C$ 放宽为次指数增长的重数 $m_n=2^{o(n)}$。
 
 \begin{thm}[渐近限制的谱刻画]\label{thm:comparison}
-对 $S$ 上的非零张量 $X,Y$，有
+对有限点集 $S$ 上的非零张量 $X,Y$，有
 \[
- X\asres Y
- \quad\Longleftrightarrow\quad
- \varphi(X)\le\varphi(Y)\quad\text{对所有 }\varphi\in\specS .
+  X\asres Y
+  \quad\Longleftrightarrow\quad
+  \varphi(X)\le\varphi(Y)\quad\text{对所有 }\varphi\in\specS .
 \]
 \end{thm}
 \begin{proof}
-必要性已在上一节证明。反过来，设所有谱点均满足所给的非严格不等式。记 $b_n$ 为满足 $X^{\otimes n}\preceq(Y^{\otimes n})^{\oplus b_n}$ 的最小正整数，并约定 $b_0=1$。由于 $\oneS\preceq Y$ 且 $X\preceq D_S(R(X))$，取 $R(X)$ 份 $Y$ 的直和即可限制出 $X$，故 $b_1$ 有限。将两次限制作张量积并应用分配律，得
-\[
- b_{p+q}\le b_p b_q.
-\]
-于是每个 $b_n$ 都有限。
+必要性已在上节证毕。下证充分性：假设对所有 $\varphi\in\specS$ 均有 $\varphi(X)\le\varphi(Y)$。
 
-固定正整数 $k$，在 $Y^{\otimes k}$ 上附加一个全点共享的二值指标。由 $\varphi(Y)\ge1$，对任意谱点均有
+对每个正整数 $n$，记 $b_n$ 为满足 $X^{\otimes n}\preceq(Y^{\otimes n})^{\oplus b_n}$ 的最小正整数，并约定 $b_0=1$。先确认每个 $b_n$ 都是有限的。由命题~\ref{pr:rank-bounds} 的证明知 $\oneS\preceq Y$，两边同时作 $R(X)$ 重直和并应用例~\ref{ex:copies}，得
 \[
- \varphi(X^{\otimes k})\le\varphi(Y)^k
-     <2\varphi(Y)^k
-     =\varphi\bigl(D_S(2)\otimes Y^{\otimes k}\bigr).
+  X\preceq D_S(R(X))\sim \oneS^{\oplus R(X)}\preceq Y^{\oplus R(X)},
 \]
-将定理~\ref{thm:strict} 应用于这两个张量，得到仅依赖于 $k,X,Y$ 的整数 $C_k$。取 $\ell$ 次幂时，附加的 $\ell$ 个二值指标合并为一个 $2^\ell$ 值指标，因而 $b_{k\ell}\le C_k2^\ell$。
+因此 $b_1\le R(X)<\infty$。对任意正整数 $p,q$，将 $X^{\otimes p}\preceq(Y^{\otimes p})^{\oplus b_p}$ 与 $X^{\otimes q}\preceq(Y^{\otimes q})^{\oplus b_q}$ 作张量积，并反复应用半环的分配律，得
+\[
+  X^{\otimes(p+q)}
+    \preceq (Y^{\otimes p})^{\oplus b_p}\otimes(Y^{\otimes q})^{\oplus b_q}
+    \sim (Y^{\otimes(p+q)})^{\oplus b_p b_q},
+\]
+故 $b_{p+q}\le b_p b_q$。由 $b_1<\infty$ 归纳即知每个 $b_n$ 均有限。
 
-对 $n=k\ell+r$，其中 $0\le r<k$，有
+为应用严格谱比较定理，任取固定的正整数 $k$，在 $Y^{\otimes k}$ 上附加一个全点共享的二值指标 $D_S(2)$。由命题~\ref{pr:rank-bounds} 知 $\varphi(Y)\ge 1$，故对每个谱点 $\varphi\in\specS$ 都有严格不等式
 \[
- b_n\le C_k2^\ell\max_{0\le j<k}b_j,\qquad
- \limsup_{n\to\infty}\frac{\log b_n}{n}\le\frac1k .
+  \varphi(X^{\otimes k})\le\varphi(Y)^k
+    <2\varphi(Y)^k
+    =\varphi\bigl(D_S(2)\otimes Y^{\otimes k}\bigr).
 \]
-先固定 $k$ 令 $n$ 趋于无穷，常数 $C_k$ 对极限的贡献为零。再令 $k$ 趋于无穷，由 $b_n\ge1$ 得 $\log b_n=o(n)$。取 $m_n=b_n$ 即得结论。
+对张量 $X^{\otimes k}$ 与 $D_S(2)\otimes Y^{\otimes k}$ 应用定理~\ref{thm:strict}，存在仅依赖于 $k,X,Y$ 的正整数 $C_k$，使对任意正整数 $\ell$ 均有
+\[
+  X^{\otimes k\ell}
+    =(X^{\otimes k})^{\otimes\ell}
+    \preceq\bigl((D_S(2)\otimes Y^{\otimes k})^{\otimes\ell}\bigr)^{\oplus C_k}
+    \sim\bigl(D_S(2^\ell)\otimes Y^{\otimes k\ell}\bigr)^{\oplus C_k}
+    \sim\bigl(Y^{\otimes k\ell}\bigr)^{\oplus C_k 2^\ell},
+\]
+其中用到了第一章习题~1.2（$D_S(2)^{\otimes\ell}\sim D_S(2^\ell)$）与例~\ref{ex:copies}。由此可得 $b_{k\ell}\le C_k 2^\ell$。
+
+对一般的正整数 $n$，作带余除法 $n=k\ell+r$（$0\le r<k$），利用 $b_{p+q}\le b_p b_q$ 得
+\[
+  b_n\le b_{k\ell}\,b_r\le C_k 2^\ell\max_{0\le j<k}b_j.
+\]
+两端取对数并除以 $n$，注意到 $\ell/n\le 1/k$，有
+\[
+  0\le\frac{\log b_n}{n}
+    \le\frac{1}{k}+\frac{\log\bigl(C_k\max_{0\le j<k}b_j\bigr)}{n}.
+\]
+先固定 $k$ 并令 $n\to\infty$，右端第二项趋于零，故 $\limsup_{n\to\infty}(\log b_n)/n\le 1/k$。由于 $k\ge 1$ 任意，再令 $k\to\infty$ 即得 $\lim_{n\to\infty}(\log b_n)/n=0$。取 $m_n=b_n$，即证 $X\asres Y$。
 \end{proof}
 
 \section{渐近秩与渐近次秩}
-对非零张量 $T$，定义
+命题~\ref{pr:rank-bounds} 在单份张量上给出了上下界 $Q(T)\le\varphi(T)\le R(T)$。取高次张量幂并开 $n$ 次方根后，这两个界会分别收紧到全部谱点的下确界与上确界。对任意非零张量 $T$，定义其\key{渐近秩}与\key{渐近次秩}分别为
 \[
- \widetilde R(T)=\lim_{n\to\infty}R(T^{\otimes n})^{1/n},
- \qquad
- \widetilde Q(T)=\lim_{n\to\infty}Q(T^{\otimes n})^{1/n}.
+  \widetilde R(T)=\lim_{n\to\infty}R(T^{\otimes n})^{1/n},
+  \qquad
+  \widetilde Q(T)=\lim_{n\to\infty}Q(T^{\otimes n})^{1/n}.
 \]
-将两个简单张量分解相乘可知 $R(X\otimes Y)\le R(X)R(Y)$。将两个对角张量的提取映射相乘，得到 $Q(X\otimes Y)\ge Q(X)Q(Y)$。因此两列对数分别为次可加和超可加数列。由次可加数列的极限定理及 $1\le Q(T^{\otimes n})\le R(T)^n$，上述极限均存在。
+先确认这两个极限均存在。若 $X$ 与 $Y$ 分别可写成 $R(X)$ 项与 $R(Y)$ 项简单张量之和，将两式相乘即得 $X\otimes Y$ 的 $R(X)R(Y)$ 项简单张量分解，故 $R(X\otimes Y)\le R(X)R(Y)$。同理，若 $D_S(q_1)\preceq X$ 且 $D_S(q_2)\preceq Y$，作张量积得 $D_S(q_1 q_2)\sim D_S(q_1)\otimes D_S(q_2)\preceq X\otimes Y$，故 $Q(X\otimes Y)\ge Q(X)Q(Y)$。取对数后，$\{\log R(T^{\otimes n})\}$ 是非负次可加数列，由第二章的 Fekete 引理知 $\lim_{n\to\infty}\frac1n\log R(T^{\otimes n})$ 存在；对次秩而言，由命题~\ref{pr:rank-bounds} 知 $1\le Q(T^{\otimes n})\le R(T^{\otimes n})\le R(T)^n$，于是数列 $a_n=n\log R(T)-\log Q(T^{\otimes n})$ 非负且次可加，再次应用 Fekete 引理立知 $\lim_{n\to\infty}\frac1n\log Q(T^{\otimes n})$ 亦存在。
 
 \begin{prop}[渐近秩的上确界公式]\label{pr:asym-rank}
 对任意非零张量 $T$，有
 \[
-   \widetilde R(T)=\sup_{\varphi\in\specS}\varphi(T).
+  \widetilde R(T)=\sup_{\varphi\in\specS}\varphi(T).
 \]
 \end{prop}
 \begin{proof}
-记右端为 $\rho$。由命题~\ref{pr:rank-bounds}，$\varphi(T)^n\le R(T^{\otimes n})$，所以 $\rho\le\widetilde R(T)$。反过来，固定 $k\ge1$，令 $a_k=\lfloor\rho^k\rfloor+1$。对每个谱点都有
+记右端为 $\rho$。对任意 $\varphi\in\specS$ 与 $n\ge 1$，由命题~\ref{pr:rank-bounds} 得 $\varphi(T)^n=\varphi(T^{\otimes n})\le R(T^{\otimes n})$，两端开 $n$ 次方根并令 $n\to\infty$，即得 $\varphi(T)\le\widetilde R(T)$，取上确界有 $\rho\le\widetilde R(T)$。
+
+反过来，由命题~\ref{pr:rank-bounds} 知 $\rho\ge 1$。固定正整数 $k$，令 $a_k=\lfloor\rho^k\rfloor+1$，则对每个谱点 $\varphi\in\specS$ 均有严格不等式
 \[
-  \varphi(T^{\otimes k})\le\rho^k<a_k=\varphi(D_S(a_k)).
+  \varphi(T^{\otimes k})=\varphi(T)^k\le\rho^k<a_k=\varphi(D_S(a_k)).
 \]
-由严格谱比较，存在常数 $C_k$，使 $T^{\otimes k\ell}$ 可由 $C_k$ 份 $D_S(a_k^\ell)$ 的直和限制得到。故
+由定理~\ref{thm:strict}，存在常数 $C_k$，使对任意正整数 $\ell$ 都有
 \[
- R(T^{\otimes k\ell})\le C_k a_k^\ell .
+  T^{\otimes k\ell}
+    \preceq\bigl(D_S(a_k)^{\otimes\ell}\bigr)^{\oplus C_k}
+    \sim D_S(a_k^\ell)^{\oplus C_k}
+    \sim D_S(C_k a_k^\ell),
 \]
-取 $k\ell$ 次方根，先令 $\ell\to\infty$，得 $\widetilde R(T)\le a_k^{1/k}$。再由 $\rho^k<a_k\le 2\rho^k$ 令 $k\to\infty$ 即得反向不等式。
+因而 $R(T^{\otimes k\ell})\le C_k a_k^\ell$。两端取 $k\ell$ 次方根并令 $\ell\to\infty$，因 $C_k^{1/(k\ell)}\to 1$，得 $\widetilde R(T)\le a_k^{1/k}$。最后，由 $\rho\ge 1$ 知 $a_k\le\rho^k+1\le 2\rho^k$，故 $a_k^{1/k}\le 2^{1/k}\rho$；令 $k\to\infty$ 即证 $\widetilde R(T)\le\rho$。
 \end{proof}
 
-对次秩，命题~\ref{pr:rank-bounds} 直接给出 $\widetilde Q(T)\le\inf_{\varphi\in\specS}\varphi(T)$。反向估计需要处理严格比较定理在输入端引入的额外直和。下面证明足以用于三角形的情形。
+对于渐近次秩，命题~\ref{pr:rank-bounds} 同样直接给出上界 $\widetilde Q(T)\le\inf_{\varphi\in\specS}\varphi(T)$。证明反向不等式时，定理~\ref{thm:strict} 会在输入端引入一个额外的直和重数 $C_k$；只要 $T$ 自身至少能提取出一个二值共享指标（即 $Q(T)\ge 2$），就可以用固定份数的 $T$ 把这份额外重数吸收掉。下面的命题足以应对第七章的三角形张量。
 
 \begin{prop}[具有非平凡对角限制的张量]\label{pr:asym-subrank}
-若 $Q(T)\ge 2$，则 $\widetilde Q(T)=\inf_{\varphi\in\specS}\varphi(T)$。
+若非零张量 $T$ 满足 $Q(T)\ge 2$，则
+\[
+  \widetilde Q(T)=\inf_{\varphi\in\specS}\varphi(T).
+\]
 \end{prop}
 \begin{proof}
-记右端为 $\sigma\ge2$。固定 $k\ge1$，令 $b=\lceil\sigma^k\rceil-1$，则 $1\le b<\varphi(T)^k$ 对每个谱点都成立。由定理~\ref{thm:strict}，存在 $C_k$ 使得
+记右端为 $\sigma$。由命题~\ref{pr:rank-bounds}，对每个谱点 $\varphi\in\specS$ 均有 $\varphi(T)\ge Q(T)\ge 2$，故 $\sigma\ge 2$。固定正整数 $k$，令 $b=\lceil\sigma^k\rceil-1$，则对每个谱点都有
 \[
- D_S(b^\ell)\preceq D_S(C_k)\otimes T^{\otimes k\ell}
- \qquad(\ell\ge1).
+  \varphi(D_S(b))=b<\sigma^k\le\varphi(T)^k=\varphi(T^{\otimes k}),
 \]
-取 $h=\lceil\log C_k\rceil$。由于 $D_S(2)\preceq T$，从 $h$ 份 $T$ 中可以得到 $D_S(2^h)$，再保留前 $C_k$ 个坐标即可得到 $D_S(C_k)$。当 $h=0$ 时约定 $T^{\otimes 0}=\oneS$。于是
+且因 $\sigma\ge 2$ 有 $b\ge 1$。对 $D_S(b)$ 与 $T^{\otimes k}$ 应用定理~\ref{thm:strict}，存在常数 $C_k$，使对任意正整数 $\ell$ 均有
 \[
- Q(T^{\otimes(k\ell+h)})\ge b^\ell.
+  D_S(b^\ell)
+    \sim D_S(b)^{\otimes\ell}
+    \preceq (T^{\otimes k\ell})^{\oplus C_k}
+    \sim D_S(C_k)\otimes T^{\otimes k\ell}.
 \]
-对固定的 $k$，额外使用的份数 $h$ 与 $\ell$ 无关。取 $(k\ell+h)$ 次方根并令 $\ell\to\infty$，得 $\widetilde Q(T)\ge b^{1/k}$。最后，由 $\sigma^k-1\le b<\sigma^k$ 令 $k\to\infty$，即得 $\widetilde Q(T)\ge\sigma$。
+令 $h=\lceil\log C_k\rceil$（当 $C_k=1$ 即 $h=0$ 时约定 $T^{\otimes 0}=\oneS$）。由于 $D_S(2)\preceq T$，取 $h$ 次张量幂得 $D_S(2^h)\preceq T^{\otimes h}$；又因 $C_k\le 2^h$，在各顶点将前 $C_k$ 个标准基向量映为自身、其余映为零即可得 $D_S(C_k)\preceq D_S(2^h)\preceq T^{\otimes h}$。代入上式，有
+\[
+  D_S(b^\ell)\preceq D_S(C_k)\otimes T^{\otimes k\ell}
+    \preceq T^{\otimes h}\otimes T^{\otimes k\ell}
+    =T^{\otimes(k\ell+h)},
+\]
+从而 $Q(T^{\otimes(k\ell+h)})\ge b^\ell$。注意固定 $k$ 后，额外使用的份数 $h$ 与 $\ell$ 无关。对不等式两端取 $(k\ell+h)$ 次方根，利用 $\ell/(k\ell+h)\to 1/k$ 并令 $\ell\to\infty$，得 $\widetilde Q(T)\ge b^{1/k}$。最后，由 $\sigma\ge 2$ 可知 $b\ge\sigma^k-1\ge\frac12\sigma^k$，故 $b^{1/k}\ge 2^{-1/k}\sigma$；令 $k\to\infty$ 即得 $\widetilde Q(T)\ge\sigma$。
 \end{proof}
 
 \problems
 \begin{tasks}
-\item 证明若 $X\asres Y$ 且 $Y\asres Z$，则 $X\asres Z$。写出合成限制所需的直和重数。
-\item 设 $a,b$ 为正整数。求满足 $D_S(a)^{\otimes n}\preceq(D_S(b)^{\otimes n})^{\oplus m}$ 的最小正整数 $m$，并由此确定渐近限制成立的充要条件。
+\item 证明渐近限制关系 $\asres$ 具有传递性：若 $X\asres Y$ 且 $Y\asres Z$，则 $X\asres Z$，并显式写出合成后的直和重数。
+\item 设 $a,b$ 为正整数。求满足 $D_S(a)^{\otimes n}\preceq(D_S(b)^{\otimes n})^{\oplus m}$ 的最小正整数 $m$，并由此确定 $D_S(a)\asres D_S(b)$ 成立的充要条件。
 \end{tasks}

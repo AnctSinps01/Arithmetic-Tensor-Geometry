@@ -15,7 +15,7 @@
     =\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
   \qquad W^{[C\mid AB]}=I_4.
 \]
-两者的割秩分别为 $2$ 与 $4$：局部映射 $M_C$ 在淘汰下标不一致的项时，将割秩从 $4$ 降至 $2$。
+两者的割秩分别为 $2$ 与 $4$：映射 $M_C$ 将 $e_0\otimes e_1$ 与 $e_1\otimes e_0$ 映为零，把割秩从 $4$ 降至 $2$。
 \end{exmp}
 
 如下命题表明，任何张量限制都不能增大任一割上的割秩。
@@ -24,7 +24,7 @@
 若 $T\preceq X$，则对 $S$ 的每个割 $\cut=L\mid R$ 均有 $r_\cut(T)\le r_\cut(X)$。
 \end{prop}
 \begin{proof}
-设局部映射族 $\{M_P\}_{P\in S}$ 满足 $T=(\bigotimes_{P\in S}M_P)X$。令 $M_L=\bigotimes_{P\in L}M_P$，$M_R=\bigotimes_{P\in R}M_P$，则在标准基下对任意秩 $1$ 张量 $u\otimes v\in V_L\otimes V_R$（展平矩阵为 $uv^{\mathsf T}$），有
+设局部映射族 $\{M_P\}_{P\in S}$ 满足 $T=(\bigotimes_{P\in S}M_P)X$。令 $M_L=\bigotimes_{P\in L}M_P$，$M_R=\bigotimes_{P\in R}M_P$。在选定标准基下，把向量 $u\in V_L$、$v\in V_R$ 写作列向量，则简单张量 $u\otimes v\in V_L\otimes V_R$ 的第 $(a,b)$ 个分量为 $u_a v_b$，即其展平矩阵为 $uv^{\mathsf T}$。于是
 \[
   \bigl((M_L\otimes M_R)(u\otimes v)\bigr)^{[\cut]}
     =(M_L u)(M_R v)^{\mathsf T}
@@ -56,7 +56,7 @@
 （空积约定为 $1$，空和约定为 $0$。）
 \end{prop}
 \begin{proof}
-对每个因子分别沿 $\cut$ 展平后再作矩阵 Kronecker 积 $\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)^{[\cut]}$，与先按顶点合并因子再整体沿 $\cut$ 展平得到 $Y^{[\cut]}$，两者仅相差行、列的重新排序，因此秩相等。由线性代数中 Kronecker 积的秩公式 $\rank(A\otimes B)=\rank(A)\rank(B)$ 归纳可得
+对乘积 $Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)$ 中的每一项 $D_{I_\nu}(d_\nu)$ 分别沿 $\cut$ 展平后再作矩阵 Kronecker 积 $\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)^{[\cut]}$（两矩阵 $A=(a_{ij})$ 与 $B$ 的 Kronecker 积 $A\otimes B$ 是指将每个元素 $a_{ij}$ 替换为分块 $a_{ij}B$ 所得的分块矩阵），与先按顶点分组再整体沿 $\cut$ 展平得到 $Y^{[\cut]}$，两者仅相差行、列的重新排序，因此秩相等。由线性代数中 Kronecker 积的秩公式 $\rank(A\otimes B)=\rank(A)\rank(B)$ 归纳可得
 \[
   r_\cut(Y)=\prod_{\nu=1}^m r_\cut\bigl(D_{I_\nu}(d_\nu)\bigr)
            =\prod_{\nu:\, I_\nu\pitchfork\cut} d_\nu.
@@ -67,7 +67,7 @@
 \begin{exmp}[内部指标只引起块重复]\label{ex:four-point}
 考虑四个顶点 $A,B,C,D$ 上的三条线 $Y=D_{AB}(2)\otimes D_{AC}(3)\otimes D_{BD}(5)$，以及割 $\cut=AB\mid CD$，如下图所示。指标 $a$ 位于 $L$ 侧内部，而 $b,c$ 横跨割 $\cut$。
 \begin{center}
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=.90]
 \draw[cutline] (0,-.4)--(0,2.85);
 \node[above,slate] at (-2.3,2.5){$L$};\node[above,slate] at (2.3,2.5){$R$};
 \draw[wire] (-3.5,0)--node[left]{$a$}(-3.5,2.2)--node[pos=.34,above]{$b$}(3.5,2.2);
@@ -77,7 +77,7 @@
 \end{tikzpicture}
 \figtext{线 $a$ 留在 $L$ 侧内部；跨割的线 $b,c$ 分别有 $3,5$ 种取值，故割秩为 $3\times 5=15$。}
 \end{center}
-为了看清跨割公式的几何含义，可直接考察展平矩阵的分块结构：左侧行标为 $((a_A,b),(a_B,c))$，右侧列标为 $(b',c')$。凡满足 $a_A\ne a_B$ 的行全为零；删去这些全零行后，按 $a_A=a_B\in\{0,1\}$ 分块，再在每块内按 $(b,c)$ 排序，展平矩阵化为
+为了看清跨割公式的几何含义，可直接考察展平矩阵的分块结构：记 $a_A,a_B\in\{0,1\}$ 分别为线 $a$ 在 $A,B$ 处的下标，$b,b'\in\{0,1,2\}$ 为线 $b$ 在 $A,C$ 处的下标，$c,c'\in\{0,\ldots,4\}$ 为线 $c$ 在 $B,D$ 处的下标，则左侧行标为 $((a_A,b),(a_B,c))$，右侧列标为 $(b',c')$。凡满足 $a_A\ne a_B$ 的行全为零；删去这些全零行后，按 $a_A=a_B\in\{0,1\}$ 分块，再在每块内按 $(b,c)$ 排序，展平矩阵化为
 \[
   \begin{pmatrix}I_{15}\\I_{15}\end{pmatrix}.
 \]
@@ -88,7 +88,7 @@
 现在回到边长为 $1$ 的等边三角形 $ABC$。设输入张量 $X$ 是若干条线的张量积，将落在三条边 $AB,BC,CA$ 上所有线的容量（$\log d_\nu$）之和分别记为 $x,y,z$，于是总成本为 $w(X)=x+y+z$。目标张量 $D_{ABC}(2^n)$ 在三角形的任一非平凡割上均横跨两侧，故其对数割秩恒为 $\log r_\cut(D_{ABC}(2^n))=n$。
 
 \begin{center}
-\begin{tikzpicture}[scale=.87]
+\begin{tikzpicture}[scale=.80]
 \foreach \dx/\ang/\eq in {0/120/{x+z\ge n},5/-120/{x+y\ge n},10/0/{y+z\ge n}}{
   \begin{scope}[shift={(\dx,0)}]
   \draw[wire] (0,0)--node[below]{$x$}(3,0)--node[above right=-1pt]{$y$}(1.5,2.598)--node[above left=-1pt]{$z$}cycle;
@@ -96,7 +96,7 @@
   \node[pt,label=below left:$A$] at (0,0){};
   \node[pt,label=below right:$B$] at (3,0){};
   \node[pt,label=above:$C$] at (1.5,2.598){};
-  \node at (1.5,-1.05){$\eq$};
+  \node at (1.5,-0.92){$\eq$};
   \end{scope}}
 \end{tikzpicture}
 \figtext{依次隔离顶点 $A,B,C$；对每个割，跨过虚线的边容量之和不得小于 $n$。}
@@ -107,7 +107,7 @@
   \boxed{\frac32 n\le c_n\le 2n}\,.
 \]
 
-\lead{注记}割秩不等式仅给出张量限制成立的必要条件。取 $x=y=z=n/2$ 即可使上述三条不等式同时取等；特别地，当 $n$ 为偶数时，在三条边上各放置 $n/2$ 条单位比特线所构成的输入张量已满足全部割秩约束。然而，割秩本身并不能判定这样的输入能否经局部线性映射精确限制出 $D_{ABC}(2^n)$。事实上，当 $n=2$ 时精确限制并不成立；系数 $3/2$ 是在 $n\to\infty$ 的渐近意义下被逼近的（详见第二篇）。
+\lead{注记}割秩不等式仅是必要条件：取 $x=y=z=n/2$（例如 $n$ 为偶数时每条边放置 $n/2$ 条单位比特线）即可使三式同时取等，但割秩本身无法判定该输入能否精确限制出 $D_{ABC}(2^n)$。事实上，$n=2$ 时精确限制并不成立，系数 $3/2$ 是在 $n\to\infty$ 的渐近意义下被逼近的（详见第七章）。
 
 \problems
 \begin{tasks}

@@ -1,129 +1,151 @@
 \chapter{谱泛函与欧氏距离}\label{ch:plane}
 \section{对角张量的谱值与诱导距离}
-在固定点集 $S$ 上，谱点的公理尚未使用平面几何。为了将一个谱点与点间距离联系起来，先考察它在各个子集的对角张量上的取值。
+前两章中，谱点的公理仅涉及有限集合 $S$ 的组合结构，尚未引入欧氏平面上的距离。为了把谱点与点间几何距离联系起来，先对一个固定的谱点取对数，考察它在各子集共享指标上的取值规律。
 
-设 $|S|\ge2$，$\varphi\in\specS$，$a>0$。由命题~\ref{pr:rank-bounds}，非零张量的谱值至少为 $1$。定义尺度为 $a$ 的\key{谱泛函}
+固定有限点集 $S$（$|S|\ge 2$）、谱点 $\varphi\in\specS$ 与正实数尺度 $a>0$。由命题~\ref{pr:rank-bounds}，对任意非零张量 $T$ 均有 $\varphi(T)\ge 1$，故 $\log\varphi(T)\ge 0$。定义尺度为 $a$ 的\key{谱泛函}
 \[
- H(T)=a\log\varphi(T)\quad(T\ne0),\qquad H(0)=-\infty .
+  H(T)=a\log\varphi(T)\quad(T\ne 0),\qquad H(0)=-\infty .
 \]
-由谱点的可乘性，$H$ 对非零张量的张量积可加。对非空子集 $I\subseteq S$，记
+由谱点的张量积可乘性，$H$ 对非零张量的张量积满足可加性 $H(X\otimes Y)=H(X)+H(Y)$；由限制单调性，$X\preceq Y$ 时必有 $H(X)\le H(Y)$。对每个非空子集 $I\subseteq S$ 及任意两点 $P,Q\in S$，记
 \[
- \delta_H(I)=H(D_I(2)),\qquad d_H(P,Q)=\delta_H(\{P,Q\}).
+  \delta_H(I)=H(D_I(2)),\qquad d_H(P,Q)=\delta_H(\{P,Q\}).
 \]
-特别地，$\delta_H(S)=a$。当 $I$ 为单点集时，$D_I(2)$ 是非零简单张量，故 $\delta_H(I)=0$。
+特别地，因 $\varphi(D_S(2))=2$，有 $\delta_H(S)=a\log 2=a$。当 $I=\{P\}$ 为单点集时，$D_{\{P\}}(2)=(e_0+e_1)^{(P)}\otimes\mathbf{1}_{S\setminus\{P\}}$ 与 $\oneS$ 互为限制（在 $P$ 处取 $1\mapsto e_0+e_1$ 与 $e_0\mapsto 1,\,e_1\mapsto 0$），故 $\varphi(D_{\{P\}}(2))=\varphi(\oneS)=1$，从而 $\delta_H(\{P\})=0$。
 
 \begin{prop}[对角张量的维数依赖关系]\label{pr:diagonal}
-对任意正整数 $q$ 和非空子集 $I\subseteq S$，有
+对任意正整数 $q$ 与非空子集 $I\subseteq S$，均有
 \[
   H(D_I(q))=\delta_H(I)\log q .
 \]
 \end{prop}
 \begin{proof}
-对任意 $m\ge1$，令 $k=\lfloor m\log q\rfloor$，则 $2^k\le q^m<2^{k+1}$。在 $I$ 上各点同时截取初始坐标，得到
+对任意正整数 $m$，令 $k=\lfloor m\log q\rfloor$，则 $2^k\le q^m<2^{k+1}$。一般地，当 $a\le b$ 时，在 $I$ 的每个顶点处把前 $a$ 个基向量映为自身、其余映为零（将其余点保持恒等映射），即得 $D_I(a)\preceq D_I(b)$。由此可得
 \[
- D_I(2^k)\preceq D_I(q^m)\preceq D_I(2^{k+1}).
+  D_I(2^k)\preceq D_I(q^m)\preceq D_I(2^{k+1}).
 \]
-将独立指标合并，并应用单调性与可加性，得
+与第一章习题~1.2 同理，将同一子集 $I$ 上的独立指标在各点一致重标，有 $D_I(2)^{\otimes k}\sim D_I(2^k)$ 以及 $D_I(q)^{\otimes m}\sim D_I(q^m)$。对上述限制链应用 $H$ 的单调性与张量积可加性，得
 \[
- k\delta_H(I)\le mH(D_I(q))\le(k+1)\delta_H(I).
+  k\delta_H(I)\le m H(D_I(q))\le (k+1)\delta_H(I).
 \]
-三项同除以 $m$，令 $m\to\infty$ 即得结论。
+三项同除以 $m$，利用 $k/m\to\log q$ 令 $m\to\infty$ 即得结论。
 \end{proof}
 
-函数 $d_H$ 非负、对称，且 $d_H(P,P)=0$。在三个不同顶点 $P,Q,R$ 中，于 $Q$ 处施加线性形式 $e_i\otimes e_j\mapsto\delta_{ij}$，即可得到
+由此可见，函数 $d_H:S\times S\to\R_{\ge 0}$ 满足非负性、对称性以及 $d_H(P,P)=0$。进一步验证三角不等式：对三个互不相同的顶点 $P,Q,R\in S$，张量积 $D_{PQ}(2)\otimes D_{QR}(2)=\sum_{i,j=0}^1 e_i^{(P)}\otimes(e_i\otimes e_j)^{(Q)}\otimes e_j^{(R)}$（其余点取一维空间 $\C$）在点 $Q$ 处有空间 $\C^2\otimes\C^2$。在 $Q$ 处施加映入一维空间 $\C$ 的线性函数 $e_i\otimes e_j\mapsto\delta_{ij}$，其余顶点取恒等映射，则仅保留 $i=j$ 的项并将 $Q$ 处化为基向量 $1$，从而得到
 \[
- D_{PR}(2)\preceq D_{PQ}(2)\otimes D_{QR}(2).
+  D_{PR}(2)\preceq D_{PQ}(2)\otimes D_{QR}(2).
 \]
-因此 $d_H(P,R)\le d_H(P,Q)+d_H(Q,R)$。不同顶点之间的距离可能为零，故 $d_H$ 是伪度量。例如取 $\varphi=r_{L\mid R}$、$a=1$，则同侧两点间距离为 $0$，异侧两点间距离为 $1$。
+应用 $H$ 的单调性与可加性，便得 $d_H(P,R)\le d_H(P,Q)+d_H(Q,R)$。由于不同顶点间的 $d_H$ 值可能为零，我们称 $d_H$ 为 $S$ 上的\key{伪度量}（即满足非负性、对称性、$d(P,P)=0$ 与三角不等式，但允许不同点间距离为零的距离函数）。例如取割秩谱点 $\varphi=r_{L\mid R}$ 与尺度 $a=1$ 时，位于割同侧的两点间距离为 $0$，位于异侧的两点间距离为 $1$。
+
+借助第七章的 Behrend 坐标提取构造，可以立即得到任一谱泛函在三点对角张量上的通用上界。
 
 \begin{prop}[三点对角张量的上界]\label{pr:spectral-triangle}
-对 $S$ 中三个不同顶点 $A,B,C$，有
+对点集 $S$ 中任意三个互不相同的顶点 $A,B,C$，均有
 \[
- 2\delta_H(ABC)\le d_H(A,B)+d_H(B,C)+d_H(C,A).
+  2\delta_H(ABC)\le d_H(A,B)+d_H(B,C)+d_H(C,A).
 \]
 \end{prop}
 \begin{proof}
-沿用定理~\ref{thm:triangle-rate} 中的整数 $k,n_h$，在其余点补入一维平凡因子。由 $D_{ABC}(2^{n_h})\preceq W_2^{\otimes k}$ 得
+沿用定理~\ref{thm:triangle-rate} 证明中的整数序列 $k$ 与 $n_h$，将三角形张量 $W_2=D_{CA}(2)\otimes D_{AB}(2)\otimes D_{BC}(2)$ 与 $D_{ABC}(2^{n_h})$ 在其余点 $S\setminus\{A,B,C\}$ 处均补入一维空间 $\C$（基向量取 $1$），则限制关系 $D_{ABC}(2^{n_h})\preceq W_2^{\otimes k}$ 在整个 $S$ 上依然成立。应用 $H$ 的单调性与张量积可加性，得
 \[
- n_h\delta_H(ABC)\le k\bigl(d_H(A,B)+d_H(B,C)+d_H(C,A)\bigr).
+  n_h\delta_H(ABC)=H\bigl(D_{ABC}(2^{n_h})\bigr)
+    \le k H(W_2)
+    =k\bigl(d_H(A,B)+d_H(B,C)+d_H(C,A)\bigr).
 \]
-同除以 $k$ 并利用 $n_h/k\to2$ 即得结论。
+两端同除以 $k$ 并利用 $n_h/k\to 2$ 令 $h\to\infty$，即得所证不等式。
 \end{proof}
 
 \section{指标位置的变动与谱值估计}
-设非零张量 $T\in\bigotimes_{i=1}^s\C^{q_i}$ 的第 $i$ 个因子配置在点 $x_i\in S$。允许多个因子配置在同一点，按点合并后在空余点补入一维平凡因子，以 $H(T;x)$ 表示所得谱值。若将第 $i$ 个因子从 $P$ 移至 $Q$，其他位置不变，记新配置为 $y$。把该因子单独写出，令
+伪度量 $d_H$ 不仅度量两点间的线的成本，还直接控制将张量的某个槽位从一个顶点搬运到另一个顶点时谱值的改变量。
+
+设非零张量 $T\in\bigotimes_{i=1}^s\C^{q_i}$ 共有 $s$ 个张量槽位。任取一个位置指派 $x=(x_1,\ldots,x_s)\in S^s$，意即将 $T$ 的第 $i$ 个槽位 $\C^{q_i}$ 配置到顶点 $x_i\in S$（允许多个槽位指派给同一个顶点 $P$，此时该点处的向量空间为指派给 $P$ 的所有 $\C^{q_i}$ 的张量积；未被任何槽位指派的点取一维空间 $\C$）。由此得到一个定义在 $S$ 上的张量，记其谱值为 $H(T;x)$。
+
+现在考察仅将第 $i$ 个槽位从顶点 $P=x_i$ 移至顶点 $Q=y_i$、其余 $s-1$ 个槽位位置不变的新指派 $y$。把第 $i$ 个槽位按标准基展开，写作
 \[
- T=\sum_{j=0}^{q_i-1}e_j^{(P)}\otimes T_j .
+  T=\sum_{j=0}^{q_i-1}e_j^{(P)}\otimes T_j,
 \]
-在 $P,Q$ 间附加一条 $q_i$ 值线后，$P$ 处含有两个维数为 $q_i$ 的因子。对这两个因子施加线性形式 $e_j\otimes e_k\mapsto\delta_{jk}$，其余因子保持不变，得到
+其中 $T_j$ 为其余 $s-1$ 个槽位构成的张量。在输入端附加一条连接 $P,Q$ 的 $q_i$ 值线 $D_{PQ}(q_i)=\sum_{k=0}^{q_i-1}e_k^{(P)}\otimes e_k^{(Q)}$，得到张量积
 \[
-  \sum_{j,k}\delta_{jk}e_k^{(Q)}\otimes T_j
-       =\sum_j e_j^{(Q)}\otimes T_j .
+  \sum_{j,k=0}^{q_i-1}\bigl(e_j^{(P)}\otimes e_k^{(P)}\bigr)\otimes e_k^{(Q)}\otimes T_j.
 \]
-故 $H(T;y)\le H(T;x)+d_H(P,Q)\log q_i$。逆向移动给出反向估计。依次移动所有因子，便得到原论文式~(3.1)
+在顶点 $P$ 处，对被移动的第 $i$ 槽位与该线 $P$ 端构成的 $\C^{q_i}\otimes\C^{q_i}$ 施加映入 $\C$ 的线性函数 $e_j\otimes e_k\mapsto\delta_{jk}$（若 $P$ 处还配置了 $T_j$ 中的其他槽位，则对那些槽位所在空间保持恒等映射不变），其余顶点均取恒等映射，输出便化为
+\[
+  \sum_{j,k=0}^{q_i-1}\delta_{jk}\,e_k^{(Q)}\otimes T_j
+    =\sum_{j=0}^{q_i-1}e_j^{(Q)}\otimes T_j,
+\]
+这正是新指派 $y$ 下的张量！由 $H$ 的单调性、张量积可加性与命题~\ref{pr:diagonal}，立得
+\[
+  H(T;y)\le H(T;x)+H\bigl(D_{PQ}(q_i)\bigr)=H(T;x)+d_H(P,Q)\log q_i.
+\]
+将 $P$ 与 $Q$ 对调即得反向不等式，故 $|H(T;x)-H(T;y)|\le d_H(P,Q)\log q_i$。对所有 $s$ 个槽位依次逐个移动并累加三角不等式，便证得原论文式~(3.1)：
 \begin{equation}\label{eq:transport}
   |H(T;x)-H(T;y)|\le\sum_{i=1}^s d_H(x_i,y_i)\log q_i .
 \end{equation}
-若两个位置的诱导距离为零，任意因子在这两个位置之间移动均不改变谱值。
+特别地，若两点满足 $d_H(P,Q)=0$，则任意槽位在这两点之间搬运均不改变谱值。
 
 \section{欧氏平面上的相容谱泛函族}
-为同时比较不同点集上的张量，需规定添加一维因子时谱值如何变化。对每个非空有限集 $S\subset\R^2$ 给定谱泛函 $H_S$。若 $S$ 为单点集，约定 $H_S$ 在非零张量上取值为零，并仍令 $H_S(0)=-\infty$。若对每对非空有限集 $I\subseteq S$ 和 $I$ 上的任意张量 $T$ 均有
-\[
-  H_S(T\otimes\mathbf 1_{S\setminus I})=H_I(T),
-\]
-称这族泛函\key{相容}。当 $I=S$ 时，无须添加因子。
+前面讨论的谱泛函 $H$ 都固定在单个有限点集 $S$ 上。若要同时比较不同点集（例如原目标点集 $S$ 与添加了若干辅助点的更大点集 $S'$）上的张量，就需要规定在空余顶点补入一维空间 $\C$ 时谱值如何衔接。
 
-\begin{thm}[平面谱泛函，引用原论文定理 1.1 的第一部分]\label{thm:plane}
-欧氏平面上存在相容的谱泛函族，使得对每个非空有限集 $S\subset\R^2$、每个非空 $I\subseteq S$ 及每个正整数 $q$ 均有
+对欧氏平面中的每个非空有限点集 $S\subset\R^2$，给定一个谱泛函 $H_S$（当 $S$ 为单点集时，约定 $H_S$ 在所有非零张量上取值为 $0$，并仍令 $H_S(0)=-\infty$）。对任意非空子集 $I\subseteq S$ 及定义在 $I$ 上的张量 $T$，记 $T\otimes\mathbf{1}_{S\setminus I}$ 表示在 $S\setminus I$ 的每个顶点补入一维空间 $\C$（基向量取 $1$）后所得的 $S$ 上张量。若对每对非空有限集 $I\subseteq S$ 及 $I$ 上的任意张量 $T$ 均有
+\[
+  H_S(T\otimes\mathbf{1}_{S\setminus I})=H_I(T),
+\]
+则称这族谱泛函 $\{H_S\}$ 是\key{相容的}（当 $I=S$ 时无需补入新顶点，等式自然成立）。
+
+\begin{thm}[平面谱泛函的存在性，引用原论文定理 1.1 第一部分]\label{thm:plane}
+欧氏平面上存在一族相容的谱泛函 $\{H_S\}$，使得对每个非空有限集 $S\subset\R^2$、每个非空子集 $I\subseteq S$ 及每个正整数 $q$，均有
 \[
   H_S(D_I(q))=\Delta(I)\log q.
 \]
-当 $|S|\ge2$ 时，存在 $\varphi_S\in\specS$ 使得 $H_S=\Delta(S)\log\varphi_S$ 在非零张量上成立。
+并且当 $|S|\ge 2$ 时，存在谱点 $\varphi_S\in\specS$ 使得 $H_S(T)=\Delta(S)\log\varphi_S(T)$ 对 $S$ 上一切非零张量 $T$ 成立。
 \end{thm}
 
-这一存在性结论是本章引用的主要结果。第四章的投影积分给出了具有相同对角值的泛函 $J$，但例~\ref{ex:direct-sum-fail} 已说明 $J$ 一般不满足谱泛函的求和估计。因此，单独计算投影积分尚不足以构造定理中的谱点。
+这一存在性定理是本篇引用的另一项核心结果（原论文引用了关于张量渐近谱几何构造的既有定理，其思路将在第四篇讨论）。值得对比的是，第四章的割秩积分泛函 $J$ 虽然在对角张量上也满足 $J(D_I(q))=\Delta(I)\log q$，但例~\ref{ex:direct-sum-fail} 已证明 $J$ 并非来自单个谱点的对数，因而不能满足求和估计；定理~\ref{thm:plane} 保证确实存在同时兼具欧氏半周长公式与谱点公理的泛函族。
 
-取 $I=PQ$ 和 $q=2$，可知 $d_{H_S}(P,Q)=|PQ|$。因而式~\eqref{eq:transport} 中的距离此时恰为欧氏距离。另取 $|I|\ge2$，将相容性等式两边代入各自的尺度，得到
+在定理~\ref{thm:plane} 中取 $I=\{P,Q\}$ 与 $q=2$，即得诱导距离 $d_{H_S}(P,Q)=\Delta(\{P,Q\})=|PQ|$，因此式~\eqref{eq:transport} 中的伪度量此时恰好退化为平面欧氏距离。另取满足 $|I|\ge 2$ 的子集 $I\subseteq S$ 与非零张量 $T$，将 $H_S=\Delta(S)\log\varphi_S$ 与 $H_I=\Delta(I)\log\varphi_I$ 代入相容性等式，得
 \[
- \varphi_S(T\otimes\mathbf1_{S\setminus I})
-     =\varphi_I(T)^{\Delta(I)/\Delta(S)} .
+  \Delta(S)\log\varphi_S(T\otimes\mathbf{1}_{S\setminus I})
+    =\Delta(I)\log\varphi_I(T),
+  \qquad\text{即}\quad
+  \varphi_S(T\otimes\mathbf{1}_{S\setminus I})
+    =\varphi_I(T)^{\Delta(I)/\Delta(S)} .
 \]
-可见，添加平凡因子时保持不变的是带有尺度的谱值 $H$。例如当 $S=ABC$ 为单位等边三角形时，$\varphi_{AB}(D_{AB}(2))=2$，而在 $C$ 处补入平凡因子后，$\varphi_{ABC}(D_{AB}(2))=2^{2/3}$。
+可见，添删一维占位顶点时保持不变的是带几何尺度 $\Delta(S)$ 的谱泛函 $H_S$，而不是未乘尺度的谱点 $\varphi_S$。例如，当 $S=ABC$ 为单位等边三角形时，$\Delta(AB)=1$ 而 $\Delta(ABC)=3/2$，故 $\varphi_{AB}(D_{AB}(2))=2$，而在 $C$ 处补入一维占位后变为 $\varphi_{ABC}(D_{AB}(2))=2^{2/3}$。
 
 \section{精确分解的成本下界}
-\begin{thm}[若干张量限制之和]\label{thm:exact-sum}
-设有限集 $S\subset\R^2$ 至少含两个点，$Y$ 是 $S$ 上的共享指标之积，且存在精确分解 $Y=\sum_{j=1}^m T_j$，其中 $m\ge1$。若每个 $T_j$ 都是线张量积 $X_j$ 的限制，则
+结合第五章的求和估计~\eqref{eq:spectral-sum} 与定理~\ref{thm:plane} 的相容谱泛函族，现在可以一次性证明本篇开头提出的精确分解成本下界，并且允许每个求和项各自使用不同的辅助顶点。
+
+\begin{thm}[若干张量限制之和的成本下界]\label{thm:exact-sum}
+设有限集 $S\subset\R^2$ 至少含两个点，$Y\in\bigotimes_{P\in S}U_P$ 是 $S$ 上的共享指标之积，且存在精确分解 $Y=\sum_{j=1}^m T_j$（$m\ge 1$，各 $T_j\in\bigotimes_{P\in S}U_P$）。假设每个 $T_j$ 都可由一个线张量积 $X_j$ 经张量限制得到；其中允许每个 $X_j$ 额外使用 $S$ 以外的有限个辅助点（记总点集为 $S_j\supseteq S$），此时要求限制映射将各辅助点映入一维空间 $\C$，即 $T_j\otimes\mathbf{1}_{S_j\setminus S}\preceq X_j$。则必有
 \begin{equation}\label{eq:exact-sum}
   \max_{1\le j\le m} w(X_j)\ge w(Y)-\Delta(S)\log m .
 \end{equation}
-各 $X_j$ 可分别使用 $S$ 以外的有限个辅助点，此时要求限制后在辅助点上只余一维平凡因子。
 \end{thm}
 \begin{proof}
-固定定理~\ref{thm:plane} 中的一族泛函。设 $S_j$ 为 $S$ 与第 $j$ 项辅助点的并集。由相容性、限制单调性及对角张量公式，
+固定定理~\ref{thm:plane} 给出的相容谱泛函族 $\{H_S\}$。对每个 $j=1,\ldots,m$，依次利用相容性、$H_{S_j}$ 的限制单调性以及对角张量公式，得
 \[
   H_S(T_j)
-    =H_{S_j}(T_j\otimes\mathbf1_{S_j\setminus S})
-    \le H_{S_j}(X_j)=w(X_j).
+    =H_{S_j}(T_j\otimes\mathbf{1}_{S_j\setminus S})
+    \le H_{S_j}(X_j)=w(X_j)
 \]
-在共同的输出点集 $S$ 上对谱点 $\varphi_S$ 应用式~\eqref{eq:spectral-sum}，取对数并乘以 $\Delta(S)$，得到
+（即使某项 $T_j=0$，此时左端为 $-\infty$，不等式亦平凡成立）。另一方面，因 $Y$ 是共享指标之积故 $Y\ne 0$，在共同的输出点集 $S$ 上对谱点 $\varphi_S$ 应用式~\eqref{eq:spectral-sum}，得 $0<\varphi_S(Y)\le m\max_{1\le j\le m}\varphi_S(T_j)$。两端取以 $2$ 为底的对数并乘以 $\Delta(S)$，结合 $H_S(Y)=w(Y)$，得
 \[
- w(Y)=H_S(Y)\le \max_j H_S(T_j)+\Delta(S)\log m .
+  w(Y)=H_S(Y)\le\max_{1\le j\le m}H_S(T_j)+\Delta(S)\log m .
 \]
-代入各项的估计即得结论。此处先消去辅助点，再对输出张量求和，故附加项中只出现 $\Delta(S)$。
+将 $H_S(T_j)\le w(X_j)$ 代入上式，即证得式~\eqref{eq:exact-sum}。注意证明中先在各自点集 $S_j$ 上消去辅助点，回到共同输出点集 $S$ 上后再求和，因此附加项中只出现 $\Delta(S)$，不受各辅助点位置的影响。
 \end{proof}
 
 \begin{exmp}[次指数项数下的成本下界]
-设 $S=ABC$ 为单位等边三角形，$Y_n=D_{ABC}(2^n)$。若 $Y_n$ 是 $m_n$ 个线张量积的限制之和，则至少有一个输入的成本不低于
+设 $S=ABC$ 为单位等边三角形，$Y_n=D_{ABC}(2^n)$。若 $Y_n$ 是 $m_n$ 个线张量积的限制之和，由定理~\ref{thm:exact-sum} 及 $\Delta(ABC)=3/2$ 可知，至少有一个输入线的总成本不低于
 \[
   \frac32\,n-\frac32\log m_n .
 \]
-当 $m_n=2^{o(n)}$ 时，此下界为 $3n/2-o(n)$。若取 $m_n=2^n$，下界退化为零。此时把对角张量逐项展开，每项均为非零简单张量，确实可从成本为零的平凡张量得到。
+当项数满足次指数增长 $m_n=2^{o(n)}$ 时，该下界为 $\frac32 n-o(n)$，说明次指数多项求和仍无法把单位比特成本压低到 $3/2$ 以下。反过来，若允许项数达到指数级 $m_n=2^n$，下界退化为 $0$；这与事实完全吻合——此时只需将 $D_{ABC}(2^n)=\sum_{j=0}^{2^n-1}e_j\otimes e_j\otimes e_j$ 逐项拆成 $2^n$ 个非零简单张量，每一项都可由成本为零的平凡张量 $\oneS$ 限制得到。
 \end{exmp}
 
-以上论证使用了精确等式 $Y=\sum_jT_j$。若只知道该和与 $Y$ 在某种范数下相近，就不能直接将求和估计左端替换为 $H_S(Y)$。例如矩阵 $\operatorname{diag}(1,\varepsilon)$ 在 $\varepsilon\ne0$ 时的秩恒为 $2$，而极限矩阵的秩为 $1$。第三篇将先对单个割研究范数误差和整除误差的共同影响，再讨论一般谱泛函的稳定性问题。
+上述证明高度依赖精确等式 $Y=\sum_{j=1}^m T_j$。若只知道和 $\sum_{j=1}^m T_j$ 在某种范数下与 $Y$ 非常接近，就不能直接用 $H_S(Y)$ 替代左端：例如对 $2\times 2$ 矩阵而言，当 $\varepsilon\ne 0$ 任意小时，秩为 $2$ 的矩阵 $\operatorname{diag}(1,\varepsilon)$ 与秩为 $1$ 的矩阵 $\operatorname{diag}(1,0)$ 仅相差 $\varepsilon$（而在高阶张量中，即使固定目标张量，其张量秩也可能在极限中发生跳跃）。第三篇将先对单个割研究相对范数误差与 $2^q$ 整除误差的共同稳定性，再把这一算术稳定性推广至一般谱泛函。
 
 \problems
 \begin{tasks}
-\item 设 $I$ 为 $S$ 的非空子集。证明 $\max_{P,Q\in I}d_H(P,Q)\le\delta_H(I)$，并证明 $\delta_H(I)$ 不超过以 $I$ 为顶点集的任一生成树的边长之和，其中边长按 $d_H$ 计量。
-\item 取 $A=(0,0)$、$B=(1,0)$、$C=(2,0)$，并令 $U=D_{AB}(d)$、$V=D_{BC}(d)$。对定理~\ref{thm:plane} 中的 $H_S$ 计算 $H_S(U\oplus V)$，与例~\ref{ex:direct-sum-fail} 中的 $J(U\oplus V)$ 比较。
+\item 设 $I$ 为有限点集 $S$ 的非空子集。证明 $\max_{P,Q\in I}d_H(P,Q)\le\delta_H(I)$，并证明 $\delta_H(I)$ 不超过以 $I$ 为顶点集的任一生成树（即连接 $I$ 中所有顶点且不含圈的 $|I|-1$ 条边）的边长之和，其中每条边的长度按伪度量 $d_H$ 计量。
+\item 取共线三点 $A=(0,0)$、$B=(1,0)$、$C=(2,0)$，并令 $U=D_{AB}(d)$、$V=D_{BC}(d)$（$d>1$）。对定理~\ref{thm:plane} 中的相容谱泛函 $H_S$ 计算 $H_S(U\oplus V)$，并与例~\ref{ex:direct-sum-fail} 中的割秩积分 $J(U\oplus V)$ 比较。
 \end{tasks}

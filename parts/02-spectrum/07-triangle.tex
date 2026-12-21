@@ -1,41 +1,59 @@
 \chapter{三角形张量的渐近次秩}\label{ch:triangle}
 \section{三条等容量线的精确限制}
-设 $q\ge 2$ 为整数。在单位等边三角形的三条边 $CA,AB,BC$ 上分别配置一个 $q$ 值指标 $i,j,k$。记 $e_{ij}=e_i\otimes e_j$，则按顶点 $A,B,C$ 分组所得的张量为
+回到边长为 $1$ 的等边三角形 $ABC$。设 $q\ge 2$ 为整数，在三条边 $CA,AB,BC$ 上分别配置一条 $q$ 值线，记三条线的共享下标分别为 $i,j,k\in\{0,\ldots,q-1\}$。在每个顶点处，两条入射边的向量空间作张量积构成 $\C^q\otimes\C^q\cong\C^{q^2}$；在 $A,B,C$ 三点分别按 $(i,j)$、$(j,k)$、$(k,i)$ 的循环次序排列各自的两个下标，并简记 $e_{rs}=e_r\otimes e_s$，则三条线的张量积写为
 \[
   \triwire=D_{CA}(q)\otimes D_{AB}(q)\otimes D_{BC}(q)
-    =\sum_{0\le i,j,k<q}e_{ij}\otimes e_{jk}\otimes e_{ki}.
+    =\sum_{0\le i,j,k<q}e_{ij}\otimes e_{jk}\otimes e_{ki}
+    \in \C^{q^2}\otimes\C^{q^2}\otimes\C^{q^2}.
 \]
-每个局部空间均为 $\C^{q^2}$。由跨割公式，三个非平凡割的割秩均为 $q^2$，故 $Q(\triwire)\le q^2$。另一方面，在每个顶点只保留下标相等的基向量 $e_{ii}$，即可得到 $D_{ABC}(q)$。
+（在线性代数中，$\triwire$ 正是表示两个 $q\times q$ 矩阵乘法的经典张量。）由跨割公式（命题~\ref{pr:cross}），$\triwire$ 沿三个非平凡割 $A\mid BC$、$B\mid AC$、$C\mid AB$ 的割秩均为 $q\times q=q^2$，故其次秩满足 $Q(\triwire)\le q^2$。另一方面，在三个顶点均施加线性映射 $e_{rs}\mapsto\delta_{rs}e_r$（仅保留 $r=s$ 的基向量），则只有 $i=j=k$ 的 $q$ 项得以保留，由此直接得到 $D_{ABC}(q)\preceq\triwire$，故 $Q(\triwire)\ge q$。
+
+第三章曾指出，在 $n=2$ 时仅凭割秩下界不能排除 $D_{ABC}(4)\preceq W_2$。下面的命题用纯线性代数证明，对任意有限的 $q\ge 2$，次秩的上界 $q^2$ 实际上永远无法精确达到。
 
 \begin{prop}[有限维情形下的严格不等式]\label{pr:strict-triangle}
-当 $q\ge2$ 时，$D_{ABC}(q^2)\npreceq\triwire$。
+对任意整数 $q\ge 2$，均有 $D_{ABC}(q^2)\npreceq\triwire$（从而 $Q(\triwire)<q^2$）。
 \end{prop}
 \begin{proof}
-若存在这样的限制，则各点的局部映射都是 $q^2$ 阶方阵。沿隔离任一顶点的割展平，输出的秩为 $q^2$，因而该顶点的局部映射满秩。三个局部映射遂均可逆。
-
-现以线性形式 $f$ 收缩 $A$ 处因子，即在 $A$ 处施加 $f$ 并将所得二阶张量视为矩阵。对于 $D_{ABC}(q^2)$，选取任一坐标泛函均可得到秩为 $1$ 的矩阵。若三个局部映射可逆，则把该泛函与 $A$ 处的映射复合，在 $\triwire$ 上也应得到秩为 $1$ 的矩阵，因为其余两点的可逆映射保持矩阵秩。
-
-然而，令 $f_{ij}=f(e_{ij})$，在 $\triwire$ 上收缩得到
+用反证法。假设存在线性映射 $M_A,M_B,M_C:\C^{q^2}\to\C^{q^2}$，使得
 \[
- \sum_{k=0}^{q-1}\sum_{i,j=0}^{q-1} f_{ij}\,e_{jk}\otimes e_{ki}.
+  D_{ABC}(q^2)=(M_A\otimes M_B\otimes M_C)\triwire.
 \]
-按 $k$ 同时重排行列，所得矩阵由 $q$ 个相同的对角块 $(f_{ij})^{\mathsf T}$ 组成。若 $f\ne0$，其秩至少为 $q$，矛盾。
+沿割 $A\mid BC$ 展平，由命题~\ref{pr:monotone} 的证明有 $D_{ABC}(q^2)^{[A\mid BC]}=M_A\triwire^{[A\mid BC]}(M_B\otimes M_C)^{\mathsf T}$。左侧的秩为 $q^2$，而 $M_A$ 是 $q^2\times q^2$ 方阵，故 $q^2\le\rank M_A\le q^2$，即 $M_A$ 满秩从而可逆；同理 $M_B,M_C$ 均可逆。
+
+为了区分 $D_{ABC}(q^2)$ 与 $\triwire$，对定义在 $\{A,B,C\}$ 上的张量 $T\in\C^{q^2}\otimes\C^{q^2}\otimes\C^{q^2}$ 及线性函数 $f:\C^{q^2}\to\C$，施加乘积映射 $f\otimes I\otimes I$ 将 $A$ 处的空间变为一维空间 $\C$，从而得到 $\C^{q^2}\otimes\C^{q^2}$ 中的二阶张量（即一个 $q^2\times q^2$ 矩阵），称为\key{用 $f$ 对 $A$ 处分量作收缩}。对 $D_{ABC}(q^2)=\sum_{t=0}^{q^2-1}e_t\otimes e_t\otimes e_t$，选取取出第 $0$ 个坐标的线性函数 $g:\C^{q^2}\to\C$（满足 $g(e_0)=1$，将其余标准基向量映为 $0$），收缩 $A$ 处后得到单个简单张量 $e_0\otimes e_0$，对应的矩阵 $e_0 e_0^{\mathsf T}$ 的秩为 $1$。
+
+令 $f=g\circ M_A:\C^{q^2}\to\C$。由于 $g\ne 0$ 且 $M_A$ 可逆，必有 $f\ne 0$。将 $g\otimes I\otimes I$ 作用在 $D_{ABC}(q^2)=(M_A\otimes M_B\otimes M_C)\triwire$ 两端，得
+\[
+  e_0\otimes e_0=(I\otimes M_B\otimes M_C)\bigl((f\otimes I\otimes I)\triwire\bigr).
+\]
+记 $A_f$ 为用 $f$ 收缩 $\triwire$ 的 $A$ 处分量所得的 $q^2\times q^2$ 矩阵，则上式写作矩阵等式 $e_0 e_0^{\mathsf T}=M_B A_f M_C^{\mathsf T}$。因为 $M_B,M_C$ 均可逆，故必有 $\rank A_f=\rank(e_0 e_0^{\mathsf T})=1$。
+
+然而，记 $f_{ij}=f(e_{ij})$ 并构成 $q\times q$ 矩阵 $F=(f_{ij})$，直接计算收缩结果得
+\[
+  (f\otimes I\otimes I)\triwire
+    =\sum_{k=0}^{q-1}\sum_{i,j=0}^{q-1} f_{ij}\,e_{jk}\otimes e_{ki}.
+\]
+将 $B$ 处的行标 $(j,k)$ 先按 $k$ 分组、每组内按 $j\in\{0,\ldots,q-1\}$ 排列，将 $C$ 处的列标 $(k',i)$ 先按 $k'$ 分组、每组内按 $i\in\{0,\ldots,q-1\}$ 排列。当 $k\ne k'$ 时矩阵元全为零；当 $k=k'$ 时，第 $j$ 行、第 $i$ 列的元素恰为 $f_{ij}=(F^{\mathsf T})_{j,i}$。因此重排后的矩阵 $A_f$ 是由 $q$ 个相同的对角块 $F^{\mathsf T}$ 组成的分块对角矩阵 $\operatorname{diag}(F^{\mathsf T},\ldots,F^{\mathsf T})$。因 $f\ne 0$，矩阵 $F$ 非零，从而 $\rank F\ge 1$，故
+\[
+  \rank A_f=q\rank(F^{\mathsf T})=q\rank F\ge q\ge 2,
+\]
+与 $\rank A_f=1$ 矛盾。
 \end{proof}
 
-特别地，第三章中取 $n=2$ 时，若总成本为 $3$，则三条割秩不等式必须同时取等，故 $x=y=z=1$。每条边上的线合并后只能得到 $W_2$，由命题~\ref{pr:strict-triangle} 知 $c_2>3$。以下考察当 $q$ 增大时，$Q(\triwire)$ 的对数与 $2\log q$ 之比能否趋于 $1$。
+特别地，回到第三章中 $n=2$ 的情形：若存在总成本为 $3$ 的线张量积 $X$ 满足 $D_{ABC}(4)\preceq X$，则三条割秩不等式必须同时取等，迫使三条边的容量均为 $x=y=z=1=\log 2$；删去平凡线（$d=1$）后，每条边恰好只有一条二值线，故 $X\sim W_2$，与命题~\ref{pr:strict-triangle} 矛盾，因而 $c_2>3$。既然有限维情形总有严格间隙，我们接下来转而考察当 $q\to\infty$ 时，$\log Q(\triwire)$ 与 $2\log q$ 之比能否趋于 $1$。
 
 \section{无三项等差数列的集合与对角限制}
-从 $\triwire$ 中选取若干项，要求每个局部基向量至多出现一次。仅满足这一条件仍有困难。各点只能独立地筛选本点的下标对，三个不同选中项的下标对可能重新组合成一个未选中的非零项。下面用整数集合控制这种组合。
+要从 $\triwire=\sum_{0\le i,j,k<q}e_{ij}\otimes e_{jk}\otimes e_{ki}$ 中通过张量限制提取出尽可能大的对角张量 $D_{ABC}(M)$，最直接的思路是选定一族三元组 $(i,j,k)$，在三个顶点分别只保留这族三元组所对应的下标对 $(i,j)$、$(j,k)$ 与 $(k,i)$，并将其余基向量映为零。这里有一个微妙的障碍：即使选中的各三元组在每个顶点处使用的下标对两两互不相同，由于三个顶点只能独立筛选各自的下标对，若三个\emph{不同}选中项各自提供的下标对 $(i,j)$、$(j,k)$、$(k,i)$ 恰好拼成一个新的三元组 $(i,j,k)$，那么这个未被选中的交叉项也会被三个局部映射同时保留下来，破坏对角结构。为了杜绝这种“交叉拼凑”，需要借助数论中不含三项等差数列的整数集合。
 
-设 $N$ 为正整数，$E\subseteq\{1,\ldots,N\}$ 非空，且满足
+设 $N$ 为正整数，$E\subseteq\{1,\ldots,N\}$ 非空，且满足条件
 \begin{equation}\label{eq:ap-free}
-    a,b,c\in E,\quad a+b=2c\quad\Longrightarrow\quad a=b=c.
+  a,b,c\in E,\quad a+b=2c\quad\Longrightarrow\quad a=b=c,
 \end{equation}
-即 $E$ 不含由三个不同整数组成的等差数列。取 $q=3N$，考虑由参数 $(s,a)$ 给出的三元组
+即 $E$ 中不含由三个互不相同的整数组成的等差数列。取 $q=3N$，对每对参数 $(s,a)$（其中 $0\le s<N$，$a\in E$），构造三元组
 \[
-  (i,j,k)=(s,s+a,s+2a),\qquad 0\le s<N,\quad a\in E .
+  (i,j,k)=(s,\,s+a,\,s+2a).
 \]
-因 $s+2a\le3N-1$，所有下标均在允许的范围内。
+由于 $s\le N-1$ 且 $a\le N$，有 $0\le i<j<k=s+2a\le 3N-1=q-1$，所有下标均落在合法范围 $\{0,\ldots,q-1\}$ 内。
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -46,93 +64,113 @@
  \draw[wire] (4.4,.23)--node[above]{$k-j=a$}(8.8,.23);
  \draw[rust,thick] (0,.65)--(0,1.25)--node[above]{$k-i=2a$}(8.8,1.25)--(8.8,.65);
 \end{tikzpicture}
-\figtext{三个顶点分别使用下标对 $(i,j)$、$(j,k)$ 和 $(k,i)$。每一对都唯一确定参数 $(s,a)$。}
+\figtext{三个顶点分别读取下标对 $(i,j)$、$(j,k)$ 与 $(k,i)$，每一对都唯一确定参数 $(s,a)$。}
 \end{center}
 
 \begin{prop}[对角张量的坐标提取]\label{pr:extract}
-若 $E$ 满足式~\eqref{eq:ap-free}，则
+若非空集合 $E\subseteq\{1,\ldots,N\}$ 满足式~\eqref{eq:ap-free}，则
 \[
   D_{ABC}(N|E|)\preceq W_{3N}.
 \]
 \end{prop}
 \begin{proof}
-在三个输出空间中均以 $(s,a)$ 为基下标。限定参数范围如上，分别规定
+目标空间取为三个维数为 $N|E|$ 的复向量空间，均以合法参数对 $(s,a)$（$0\le s<N$，$a\in E$）标号其标准基 $\{e_{(s,a)}\}$。在三个顶点 $A,B,C$ 上分别定义线性映射 $M_A,M_B,M_C:\C^{(3N)^2}\to\C^{N|E|}$：
 \[
  \begin{aligned}
- A:\quad e_{s,s+a}&\longmapsto e_{(s,a)},\\
- B:\quad e_{s+a,s+2a}&\longmapsto e_{(s,a)},\\
- C:\quad e_{s+2a,s}&\longmapsto e_{(s,a)}.
+ M_A:\quad e_{s,\,s+a}&\longmapsto e_{(s,a)},\\
+ M_B:\quad e_{s+a,\,s+2a}&\longmapsto e_{(s,a)},\\
+ M_C:\quad e_{s+2a,\,s}&\longmapsto e_{(s,a)},
  \end{aligned}
 \]
-未列出的基向量均映为零。各行的输入下标对都能唯一确定 $s,a$，故这些规定分别定义了三个线性映射。
+而将所有未列出的基向量均映为零。先核验良定义性：对 $M_A$，输入下标对 $(i,j)=(s,s+a)$ 唯一反解出 $s=i$ 与 $a=j-i$；对 $M_B$，$(j,k)=(s+a,s+2a)$ 唯一反解出 $a=k-j$ 与 $s=j-a$；对 $M_C$，$(k,i)=(s+2a,s)$ 唯一反解出 $s=i$ 与 $a=(k-i)/2$。因此三个映射均无歧义地定义在标准基上。
 
-若某一项 $e_{ij}\otimes e_{jk}\otimes e_{ki}$ 在上述映射下非零，则存在 $a,b,c\in E$ 使得
+现在考察 $W_{3N}$ 中的任意一项 $e_{ij}\otimes e_{jk}\otimes e_{ki}$ 经 $M_A\otimes M_B\otimes M_C$ 作用后的像。若该像非零，则三对下标必须分别落在三个映射的非零支撑中，即存在 $a,b,c\in E$ 与 $s_A,s_B,s_C\in\{0,\ldots,N-1\}$，使得
 \[
- j-i=a,\qquad k-j=b,\qquad k-i=2c .
+  j-i=a,\qquad k-j=b,\qquad k-i=2c,
 \]
-前两式相加给出 $a+b=2c$，故 $a=b=c$。于是三个顶点对应的起点分别为 $i,j-b,i$，恰好相同。保留下来的每一项都是对角项。反过来，每个允许的 $(s,a)$ 恰给出一项，故输出为所求对角张量。
+且三个输出下标对应的起点依次为 $s_A=i$、$s_B=j-b$、$s_C=i$。将前两式相加即得 $a+b=k-i=2c$，由条件~\eqref{eq:ap-free} 必有 $a=b=c$。进而由 $j-i=a=b$ 可得 $s_B=j-b=i$，从而三个顶点输出的参数对完全一致，均为 $(i,a)$，即保留下来的每一项都是对角项 $e_{(i,a)}\otimes e_{(i,a)}\otimes e_{(i,a)}$。反之，每个合法参数对 $(s,a)$ 唯一对应三元组 $(s,s+a,s+2a)$，恰好贡献一次对角项 $e_{(s,a)}^{\otimes 3}$。因此输出正是 $D_{ABC}(N|E|)$。
 \end{proof}
 
 \begin{exmp}[局部筛选产生的额外项]
-取 $N=4$。若 $E=\{1,2,3\}$，则 $(i,j,k)=(2,3,6)$ 在三点分别对应参数 $(2,1)$、$(0,3)$、$(2,2)$。三个局部映射都保留该项，所得下标却互不相同。改取 $E=\{1,2,4\}$，条件~\eqref{eq:ap-free} 成立，命题~\ref{pr:extract} 给出 $D_{ABC}(12)\preceq W_{12}$。
+取 $N=4$。若选取含有三项等差数列的集合 $E=\{1,2,3\}$，则三元组 $(i,j,k)=(2,3,6)$ 在 $A,B,C$ 三点对应的下标对分别为 $(2,3)$、$(3,6)$、$(6,2)$，按上述规则反解出的参数对依次为 $(2,1)$、$(0,3)$、$(2,2)$，均在允许范围内。于是三个局部映射同时保留该项，产生非对角项 $e_{(2,1)}\otimes e_{(0,3)}\otimes e_{(2,2)}$。改取满足条件~\eqref{eq:ap-free} 的集合 $E=\{1,2,4\}$，上述交叉项便不再出现，命题~\ref{pr:extract} 给出 $D_{ABC}(12)\preceq W_{12}$。
 \end{exmp}
 
 \section{整数格点的球面构造}
-为使提取的对角张量阶数在对数尺度上接近 $q^2$，需要使 $\log |E|$ 接近 $\log N$。以下给出 Behrend 构造的一种取参方式。
+为了让命题~\ref{pr:extract} 提取的对角张量阶数 $N|E|$ 在对数尺度上接近 $q^2=(3N)^2$，我们需要构造元素个数 $|E|$ 尽量接近 $N$、同时满足式~\eqref{eq:ap-free} 的子集 $E\subseteq\{1,\ldots,N\}$。直观上，欧氏球面严格凸，球面上不可能有三个互不相同的点构成等差数列（即其中一点恰为另两点的中点）；Behrend 构造正是把高维整数格点按欧氏长度平方分组，再借助不产生进位的进制编码把球面上的格点无失真地映入正整数集。
 
-\begin{prop}\label{pr:behrend}
-设 $h\ge2$ 为整数，$N=(2h)^h$。则存在满足式~\eqref{eq:ap-free} 的集合 $E\subseteq\{1,\ldots,N\}$，且
+\begin{prop}[Behrend 球面构造]\label{pr:behrend}
+设 $h\ge 2$ 为整数，$N=(2h)^h$。则存在满足式~\eqref{eq:ap-free} 的非空子集 $E\subseteq\{1,\ldots,N\}$，且
 \[
-   |E|\ge\frac{h^h}{h(h-1)^2+1}.
+  |E|\ge\frac{h^h}{h(h-1)^2+1}.
 \]
 \end{prop}
 \begin{proof}
-在整数格点集 $\{0,\ldots,h-1\}^h$ 中，平方范数只能取 $0$ 至 $h(h-1)^2$ 间的整数。因此存在一个平方范数相同的子集 $F$，其元素个数至少为上述下界。令
+考虑 $h$ 维整数格点集 $\{0,\ldots,h-1\}^h$，它共含 $h^h$ 个向量 $v=(v_0,\ldots,v_{h-1})$。每个向量的欧氏长度平方 $\|v\|^2=\sum_{r=0}^{h-1}v_r^2$ 只能取 $0,1,\ldots,h(h-1)^2$ 共 $h(h-1)^2+1$ 个整数值。由抽屉原理，必存在某个非负整数 $R^2$，使得落在球面 $\|v\|^2=R^2$ 上的格点子集 $F$ 满足 $|F|\ge\frac{h^h}{h(h-1)^2+1}$。
+
+以 $2h$ 为基数对向量 $v\in F$ 编码，定义
 \[
-   p(v)=1+\sum_{r=0}^{h-1} v_r(2h)^r,\qquad E=p(F).
+  p(v)=1+\sum_{r=0}^{h-1} v_r(2h)^r,\qquad E=p(F).
 \]
-由进位制表示的唯一性，$p$ 是单射，且 $1\le p(v)\le N$。若 $p(u)+p(v)=2p(w)$，消去两边的常数 $2$ 后，各位数字之和至多为 $2h-2$，不会发生进位。因此 $u+v=2w$。又因三个向量等长，
+由于各位数字均满足 $0\le v_r\le h-1<2h$，由 $2h$ 进制表示的唯一性可知 $p$ 是单射（故 $|E|=|F|$），且 $1\le p(v)\le 1+(h-1)\sum_{r=0}^{h-1}(2h)^r<(2h)^h=N$。选择 $2h$ 进制（而非 $h$ 进制）的意图在于防止加法进位：若 $u,v,w\in F$ 满足 $p(u)+p(v)=2p(w)$，消去两端的常数 $2$ 后，在每一位上都有 $0\le u_r+v_r\le 2h-2<2h$ 且 $0\le 2w_r\le 2h-2<2h$，均不发生进位，从而逐位相等，即向量等式 $u+v=2w$。又因 $u,v,w$ 同在球面 $\|v\|^2=R^2$ 上，由平行四边形恒等式 $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$ 得
 \[
- \|u-v\|^2=2\|u\|^2+2\|v\|^2-4\|w\|^2=0 .
+  \|u-v\|^2=2\|u\|^2+2\|v\|^2-\|2w\|^2=2R^2+2R^2-4R^2=0.
 \]
-故 $u=v=w$，从而 $E$ 满足式~\eqref{eq:ap-free}。
+因此 $u=v=w$，即 $p(u)=p(v)=p(w)$，故 $E$ 满足式~\eqref{eq:ap-free}。
 \end{proof}
 
 \section{渐近次秩与最小成本}
-沿命题~\ref{pr:behrend} 给出的序列令 $h\to\infty$。由 $\log N=h\log h+h$ 及 $h\log h-O(\log h)\le\log |E|\le\log N$，可得
+沿命题~\ref{pr:behrend} 给出的序列取 $h\to\infty$。一方面，由 $N=(2h)^h$ 得 $\log N=h\log h+h$；另一方面，对所有 $h\ge 2$ 均有 $h(h-1)^2+1=h^3-2h^2+h+1\le h^3$，结合 $|E|\le N$ 立得
 \[
-   \frac{\log (N|E|)}{\log(3N)}\longrightarrow 2 .
+  h\log h-3\log h\le\log|E|\le h\log h+h.
+\]
+于是
+\[
+  \frac{2h\log h+h-3\log h}{\log 3+h\log h+h}
+    \le\frac{\log(N|E|)}{\log(3N)}
+    \le\frac{2h\log h+2h}{\log 3+h\log h+h}.
+\]
+两端均以 $h\log h$ 为主项，由夹逼定理可知当 $h\to\infty$ 时
+\[
+  \frac{\log(N|E|)}{\log(3N)}\longrightarrow 2 .
 \]
 
-\begin{thm}\label{thm:triangle-rate}
-三角形张量 $W_2$ 的渐近次秩为 $4$。单位等边三角形上精确实现 $n$ 个三点共享比特的最小成本满足
+\begin{thm}[三角形张量的渐近次秩与最小成本]\label{thm:triangle-rate}
+三角形张量 $W_2$ 的渐近次秩为 $\widetilde Q(W_2)=4$。在单位等边三角形上，由若干条线的张量积经张量限制精确构造 $D_{ABC}(2^n)$ 所需的最小总成本 $c_n$ 满足
 \[
-    \lim_{n\to\infty}\frac{c_n}{n}=\frac32 .
+  \lim_{n\to\infty}\frac{c_n}{n}=\frac32 .
 \]
 \end{thm}
 \begin{proof}
-令 $k=\lceil\log(3N)\rceil$，$n_h=\lfloor\log(N|E|)\rfloor$。将每条边上的 $k$ 个二值指标合并并截取前 $3N$ 个坐标，再用命题~\ref{pr:extract}，得到
+对每个整数 $h\ge 2$，取命题~\ref{pr:behrend} 中的 $N=(2h)^h$ 与集合 $E$，并令 $k=\lceil\log(3N)\rceil$，$n_h=\lfloor\log(N|E|)\rfloor$。将 $W_2$ 取 $k$ 次张量幂，每条边上 $k$ 条二值线合并为一条 $2^k$ 值线（见第一章习题~1.2），故 $W_2^{\otimes k}\sim W_{2^k}$。因 $2^k\ge 3N$，在每条边对应的向量空间上截取前 $3N$ 个坐标即可得 $W_{3N}\preceq W_{2^k}\sim W_2^{\otimes k}$；类似地，由 $2^{n_h}\le N|E|$ 及命题~\ref{pr:extract}，有链式限制
 \[
- D_{ABC}(2^{n_h})\preceq D_{ABC}(N|E|)
-   \preceq W_{3N}\preceq W_2^{\otimes k}.
+  D_{ABC}(2^{n_h})\preceq D_{ABC}(N|E|)
+    \preceq W_{3N}\preceq W_2^{\otimes k}.
 \]
-因 $n_h/k\to2$，且 $Q(W_2^{\otimes k})\le4^k$，由渐近次秩极限的存在性可知 $\widetilde Q(W_2)=4$。
+由此得 $Q(W_2^{\otimes k})\ge 2^{n_h}$；另一方面，沿任一非平凡割，$W_2^{\otimes k}$ 的割秩为 $4^k$，故 $Q(W_2^{\otimes k})\le 4^k$。两边取 $k$ 次方根得 $2^{n_h/k}\le Q(W_2^{\otimes k})^{1/k}\le 4$。因 $k/\log(3N)\to 1$ 且 $n_h/\log(N|E|)\to 1$，有 $n_h/k\to 2$，结合渐近次秩极限的存在性即得 $\widetilde Q(W_2)=4$。
 
-上述构造的总成本为 $3k$，故 $c_{n_h}/n_h\le3k/n_h\to3/2$。由命题~\ref{pr:subadd} 的次可加性，$c_n/n$ 的极限存在，因而该子序列给出极限的上界 $3/2$。结合第三章的下界 $c_n\ge3n/2$ 即得结论。
+再看最小成本。构造中使用的输入张量 $W_2^{\otimes k}$ 在三条单位长边上各配置了 $k$ 比特，总成本为 $3k$，因此 $c_{n_h}\le 3k$，从而
+\[
+  \frac{c_{n_h}}{n_h}\le\frac{3k}{n_h}\longrightarrow\frac32
+  \qquad(h\to\infty).
+\]
+由第二章命题~\ref{pr:subadd} 与 Fekete 引理，极限 $\lim_{n\to\infty}c_n/n$ 存在，故上述子序列给出上界 $\lim_{n\to\infty}c_n/n\le 3/2$。结合第三章的割秩下界 $c_n\ge\frac32 n$，即证 $\lim_{n\to\infty}c_n/n=3/2$。
 \end{proof}
 
-由命题~\ref{pr:asym-subrank}，所有谱点在 $W_2$ 上取值的下确界为 $4$，且每个非平凡割的割秩都达到该值。因此对所有谱点均有 $\varphi(D_{ABC}(4))=4\le\varphi(W_2)$。将定理~\ref{thm:comparison} 与命题~\ref{pr:strict-triangle} 对照，即得
+这一结果也给出了有限维精确限制与渐近限制本质不同的典型范例。由第~7.1 节知 $Q(W_2)\ge 2$，故可应用命题~\ref{pr:asym-subrank}，得 $\inf_{\varphi\in\specS}\varphi(W_2)=\widetilde Q(W_2)=4$。于是对每个谱点 $\varphi\in\specS$ 均有 $\varphi(D_{ABC}(4))=4\le\varphi(W_2)$。将定理~\ref{thm:comparison} 与命题~\ref{pr:strict-triangle} 对照，便得到
 \[
- D_{ABC}(4)\asres W_2,\qquad D_{ABC}(4)\npreceq W_2 .
+  D_{ABC}(4)\asres W_2,\qquad\text{但}\quad D_{ABC}(4)\npreceq W_2 .
 \]
-对构造给出的子序列 $k$，还可显式写出直和重数。令 $r_h=2k-n_h=o(k)$，由例~\ref{ex:copies}，取 $2^{r_h}$ 份直和即补足所缺的 $r_h$ 个共享比特，故
-\[
- D_{ABC}(4)^{\otimes k}
-     \preceq\bigl(W_2^{\otimes k}\bigr)^{\oplus 2^{r_h}} .
-\]
+不仅如此，沿上述子序列 $k$ 还可以直接写出渐近限制中的次指数直和重数：记 $r_h=2k-n_h$，由 $n_h/k\to 2$ 知 $r_h=o(k)$；由例~\ref{ex:copies}，给 $W_2^{\otimes k}$ 取 $2^{r_h}$ 重直和等价于附加 $r_h$ 个三点共享比特，恰好补足 $2k$ 与 $n_h$ 之差，即
+\begin{align*}
+  D_{ABC}(4)^{\otimes k}
+    &\sim D_{ABC}(2^{2k})
+     \sim D_{ABC}(2^{r_h})\otimes D_{ABC}(2^{n_h}) \\
+    &\preceq D_{ABC}(2^{r_h})\otimes W_2^{\otimes k}
+     \sim\bigl(W_2^{\otimes k}\bigr)^{\oplus 2^{r_h}} .
+\end{align*}
 
 \problems
 \begin{tasks}
-\item 证明 $Q(W_3)\ge 3$，并说明为何 $Q(W_3)\le 8$。在 $A$ 点用非零线性形式收缩 $W_3$ 后，所得矩阵的秩有哪些可能值？
-\item 在命题~\ref{pr:extract} 中取 $N=3$、$E=\{1,3\}$。写出保留的全部三元组，并计算输出的三个割秩。
+\item 证明 $Q(W_3)\ge 3$，并说明为何 $Q(W_3)\le 8$。用任意非零线性函数 $f:\C^9\to\C$ 对 $W_3$ 的 $A$ 处分量作收缩后，所得 $9\times 9$ 矩阵的秩有哪些可能值？
+\item 在命题~\ref{pr:extract} 中取 $N=3$、$E=\{1,3\}$。写出所有被保留的三元组 $(i,j,k)$，并计算输出张量沿三个非平凡割的割秩。
 \end{tasks}

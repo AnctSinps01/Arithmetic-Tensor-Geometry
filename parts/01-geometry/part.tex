@@ -1,15 +1,32 @@
 \bookpart{张量的几何}
-在欧氏平面 $\R^2$ 中取边长为 $1$ 的等边三角形，三个顶点记为 $A,B,C$。我们在每个顶点配置一个带标准基的有限维复向量空间，将三点上向量空间的张量积等同于对应的多线性型（或三维系数数组）。我们的目标是构造三点共享同一个二值下标的对角张量
+在欧氏平面 $\R^2$ 中取边长为 $1$ 的等边三角形，三个顶点记为 $A,B,C$。定义在点集 $\{A,B,C\}$ 上的一个张量，是指属于某个张量积空间 $V_A\otimes V_B\otimes V_C$ 的元素，其中三个张量位置始终按 $A,B,C$ 的固定顺序依次对应三个顶点；各顶点处的有限维复向量空间 $V_A,V_B,V_C$ 允许随张量而异（在标准基下，张量等价于三维系数数组，也等价于三个对偶变量的三线性型）。我们的目标是构造三点共享同一个二值下标的对角张量
 \[
-  D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1,
+  D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1
+    \in \C^2\otimes\C^2\otimes\C^2,
 \]
-写成三个对偶变量 $x,y,z$ 的三线性型即 $x_0y_0z_0+x_1y_1z_1$。
+写成三个变量 $x,y,z$ 的三线性型即 $x_0y_0z_0+x_1y_1z_1$。
 
-允许使用的基本构件是连接任意两个顶点的\key{线}（wire），即仅在两点 $P,Q$ 间共享一个 $d$ 值下标的张量 $D_{PQ}(d)=\sum_{j=0}^{d-1}e_j^{(P)}\otimes e_j^{(Q)}$（在其余顶点取一维平凡空间 $\C$）。按欧氏距离计量，一条长度为 $|PQ|$、取值数为 $d$（即携带 $\log d$ 比特）的线，其\key{成本}定义为 $|PQ|\log d$；若干条独立线作张量积时，总成本为各条线成本之和。允许施加的操作称为\key{张量限制}：先将汇聚于同一顶点的所有因子合并为一个局部向量空间，再在每个顶点独立地施加线性映射，各顶点之间不允许交互。
+允许使用的基本构件是连接任意两个顶点的\key{线}（wire）。为了与三点目标统一置于 $V_A\otimes V_B\otimes V_C$ 的框架下，每条线也按 $A,B,C$ 的顺序写成三个位置的张量积，在未参与该线的顶点处配置一维空间 $\C$（以标量 $1$ 为基向量占位）。例如，连接 $A,C$ 的 $d$ 值线定义为
+\[
+  D_{AC}(d)=\sum_{j=0}^{d-1}
+    \underbrace{e_j}_{A}\otimes\underbrace{1}_{B}\otimes\underbrace{e_j}_{C}
+    \in \C^d\otimes\C\otimes\C^d,
+\]
+简写时常省略基向量 $1$。按欧氏距离计量，连接两点 $P,Q$ 的线 $D_{PQ}(d)$ 的\key{成本}定义为 $|PQ|\log d$（即欧氏长度乘以所携带的比特数）。
 
-在单位等边三角形上，仅用两条单位比特线 $D_{AC}(2)$ 与 $D_{BC}(2)$ 即可精确实现目标：令 $A,B$ 处的映射取恒等映射，而 $C$ 处在其四维局部空间 $\C^2\otimes\C^2$ 上执行线性投影 $e_i\otimes e_j\mapsto \delta_{ij}e_i$，仅保留两线下标一致的项。这一构造的总成本为 $2$。
+若同时取多条线作张量积，则在每个顶点处将各条线置于该点的向量空间作张量积，作为该顶点上的向量空间，总成本为各条线成本之和。例如，同时取两条单位比特线 $D_{AC}(2)\in\C^2\otimes\C\otimes\C^2$ 与 $D_{BC}(2)\in\C\otimes\C^2\otimes\C^2$，在三个顶点分别得到向量空间
+\[
+  V_A=\C^2\otimes\C\cong\C^2,\qquad
+  V_B=\C\otimes\C^2\cong\C^2,\qquad
+  V_C=\C^2\otimes\C^2\cong\C^4,
+\]
+从而张量积 $W=D_{AC}(2)\otimes D_{BC}(2)=\sum_{i,j=0}^1 e_i\otimes e_j\otimes(e_i\otimes e_j)$ 仍属于 $V_A\otimes V_B\otimes V_C$，总成本为 $1\cdot\log 2+1\cdot\log 2=2$。
+
+给定输入张量 $X\in V_A\otimes V_B\otimes V_C$，允许施加的操作称为\key{张量限制}：在三个顶点各自选取一个线性映射 $M_A:V_A\to U_A$、$M_B:V_B\to U_B$、$M_C:V_C\to U_C$，用乘积映射 $M_A\otimes M_B\otimes M_C$ 作用在张量 $X$ 上，得到输出张量 $T=(M_A\otimes M_B\otimes M_C)X\in U_A\otimes U_B\otimes U_C$（对每个简单张量 $u\otimes v\otimes w$，该映射将其映为 $M_A u\otimes M_B v\otimes M_C w$，再按线性性延拓至整个空间）。这一定义包含两层要点：其一，只允许取乘积形式的映射 $M_A\otimes M_B\otimes M_C$，不能在总空间 $V_A\otimes V_B\otimes V_C$ 上任取一般线性映射（不能将不同顶点的分量线性混合）；其二，在单个顶点（如 $C$）处，映射 $M_C$ 可以是整个空间 $V_C=\C^2\otimes\C^2$ 上的任意线性映射，而不必分解为两个二维映射的张量积。
+
+利用上述 $W$ 即可精确构造 $D_{ABC}(2)$：令 $M_A=M_B=I_2$，并在 $C$ 处取线性映射 $M_C:\C^2\otimes\C^2\to\C^2$，$M_C(e_i\otimes e_j)=\delta_{ij}e_i$（其中 $\delta_{ij}$ 为 Kronecker 记号，$i=j$ 时为 $1$，$i\ne j$ 时为 $0$），仅保留 $i=j$ 的项，即得 $(M_A\otimes M_B\otimes M_C)W=D_{ABC}(2)$。
 \begin{center}
-\begin{tikzpicture}[scale=.87]
+\begin{tikzpicture}[scale=.76]
 \foreach \x/\t in {0/两条独立的线（成本 $2$）,8/三点共享指标 $D_{ABC}(2)$}{
   \begin{scope}[shift={(\x,0)}]
   \coordinate(A) at (0,0);\coordinate(B) at (4,0);\coordinate(C) at (2,3.464);
@@ -25,17 +42,17 @@
   \node[pt,label=below left:$A$] at (A){};
   \node[pt,label=below right:$B$] at (B){};
   \node[pt] at (C){};
-  \node[below=14pt] at (2,0){\small\t};
+  \node[below=10pt] at (2,0){\small\t};
   \end{scope}}
 \draw[axis,thick] (4.55,1.45)--node[above]{\small 张量限制}(7.45,1.45);
 \end{tikzpicture}
 \end{center}
-由此自然引出一个核心问题：若一次同时构造 $n$ 个独立的三点共享比特（即 $D_{ABC}(2^n)$），并允许三条边上的线协同参与，经局部线性映射精确实现目标时，每个比特所需的成本能否降到 $2$ 以下，最低又能降至多少？
+由此自然引出一个核心问题：若一次同时构造 $n$ 个独立的三点共享比特（即 $D_{ABC}(2^n)$），并允许三条边上的线共同参与，经张量限制精确实现目标时，每个比特所需的成本能否降到 $2$ 以下，最低又能降至多少？
 
 本篇将证明，上述任务的总成本至少为 $\frac32 n$。在等边三角形的情形下，系数 $3/2$ 表面上来自三次矩阵秩估计的叠加；将三角形推广为欧氏平面中的任意有限点集后，我们将看到，这一系数的本质几何意义正是点集凸包周长的一半。进一步地，第四章末尾还将通过直和反例说明，为什么仅靠割秩积分无法处理原论文中的张量求和问题，从而自然引出第二篇的渐近谱理论。
 
 \medskip
-\lead{阅读约定}本篇默认读者熟悉线性代数与一元微积分。全书所涉向量空间均为有限维复向量空间，无特别说明时 $\log$ 均指以 $2$ 为底的对数 $\log_2$，张量积默认按顶点重新分组。每章末尾附有习题，参考解答集中于书后；讲义与原论文的章节、页码对照及证明范围见第~\pageref{reading}~页。
+\lead{阅读约定}本篇默认读者熟悉线性代数与一元微积分。全书所涉向量空间均为有限维复向量空间，无特别说明时 $\log$ 均指以 $2$ 为底的对数 $\log_2$，多个张量作张量积时默认按顶点将同一点处的向量空间作张量积。每章末尾附有习题，参考解答集中于书后；讲义与原论文的章节、页码对照及证明范围见第~\pageref{reading}~页。
 \input{parts/01-geometry/01-shared}
 \input{parts/01-geometry/02-restriction}
 \input{parts/01-geometry/03-cuts}

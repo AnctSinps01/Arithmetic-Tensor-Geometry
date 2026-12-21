@@ -1,22 +1,22 @@
 \chapter{张量限制与基本界}
 \section{局部线性映射与张量限制}
-考虑置于点集 $S=\{A,B,C\}$ 上的两条单位比特线 $D_{AC}(2)$ 与 $D_{BC}(2)$。按第一章约定的按顶点分组规则，记其张量积为
+考虑置于点集 $S=\{A,B,C\}$ 上的两条单位比特线 $D_{AC}(2)=\sum_{i=0}^1 e_i\otimes 1\otimes e_i$ 与 $D_{BC}(2)=\sum_{j=0}^1 1\otimes e_j\otimes e_j$。按第一章约定的按顶点分组规则，在 $A,B,C$ 三点分别将两线的分量作张量积，并利用 $\C^2\otimes\C\cong\C^2$（$e_i\otimes 1\mapsto e_i$）与 $\C\otimes\C^2\cong\C^2$（$1\otimes e_j\mapsto e_j$），得张量积
 \begin{equation}\label{eq:fork}
   W=D_{AC}(2)\otimes D_{BC}(2)
     =\sum_{i,j=0}^1 e_i\otimes e_j\otimes(e_i\otimes e_j)
     \in \C^2\otimes\C^2\otimes(\C^2\otimes\C^2).
 \end{equation}
-在张量 $W$ 中，点 $A,B,C$ 处的局部空间维数依次为 $2,2,4$。关键在于，点 $C$ 处的两个二值因子已经合并为一个四维局部空间 $\C^2\otimes\C^2$，因此作用于 $C$ 点的线性映射可以同时读取并耦合 $i$ 与 $j$ 两个下标，而不必局限于两个二维映射的张量积。
+在张量 $W\in V_A\otimes V_B\otimes V_C$ 中，三个顶点上的向量空间分别为 $V_A=\C^2$、$V_B=\C^2$ 与 $V_C=\C^2\otimes\C^2$，维数依次为 $2,2,4$。下面引入张量限制的定义；关键在于，点 $C$ 处的线性映射可以自由地取在整个四维空间 $V_C=\C^2\otimes\C^2$ 上，而不要求它分解为两个二维线性映射的张量积。
 
 \begin{defn}[张量限制]\label{def:restriction}
 设 $X\in\bigotimes_{P\in S}V_P$ 与 $T\in\bigotimes_{P\in S}U_P$ 是定义在同一有限点集 $S$ 上的两个张量。若对每个 $P\in S$ 均存在线性映射 $M_P:V_P\to U_P$，使得
 \[
   T=\left(\bigotimes_{P\in S}M_P\right)X,
 \]
-则称 $T$ 是 $X$ 的一个\key{限制}（restriction），记作 $T\preceq X$。
+其中乘积映射 $\bigotimes_{P\in S}M_P$ 在简单张量上定义为 $\bigotimes_{P\in S}v_P\mapsto\bigotimes_{P\in S}M_P(v_P)$，并按线性性延拓至 $\bigotimes_{P\in S}V_P$，则称 $T$ 是 $X$ 的一个\key{限制}（restriction），记作 $T\preceq X$。
 \end{defn}
 
-直观而言，张量限制刻画了仅允许在各顶点独立执行线性运算（不能跨点传递信息）时，哪些目标张量可以从给定输入张量精确构造出来。
+换言之，在从总空间 $\bigotimes_{P\in S}V_P$ 到 $\bigotimes_{P\in S}U_P$ 的全体线性映射中，张量限制仅允许采用可分解为各顶点映射张量积 $\bigotimes_{P\in S}M_P$ 的那一类映射：对不同顶点的分量分别作线性变换，而不允许将不同顶点的基向量线性混合在一起。
 
 \begin{exmp}[两线构造三点共享比特]\label{ex:twowires}
 为从式~\eqref{eq:fork} 中的 $W$ 得到 $D_{ABC}(2)$，在 $A,B$ 处取二维恒等映射 $M_A=M_B=I_2$；在 $C$ 处按 $e_0\otimes e_0,\,e_0\otimes e_1,\,e_1\otimes e_0,\,e_1\otimes e_1$ 的顺序排列标准基，定义线性映射 $M_C:\C^2\otimes\C^2\to\C^2$ 为
@@ -29,17 +29,17 @@
 \end{exmp}
 
 \section{孤立顶点障碍与次可加性}
-既然两条边上的线足以构造 $D_{ABC}(2)$，一个自然的问题是：能否仅靠一条边上的线（即使赋予它极大的容量 $d$）来实现 $D_{ABC}(2)$？答案是否定的，因为局部线性映射无法凭空在孤立顶点与其他顶点之间建立关联。
+既然两条边上的线足以构造 $D_{ABC}(2)$，一个自然的问题是：能否仅靠一条边上的线（即使赋予它极大的容量 $d$）来实现 $D_{ABC}(2)$？答案是否定的，因为乘积映射 $M_A\otimes M_B\otimes M_C$ 总是将分离形式的张量映为分离形式的张量，无法增大孤立顶点与其余顶点之间的矩阵秩。
 
-具体而言，假设输入张量 $X$ 仅包含连接 $A,B$ 的线（无论有多少条、容量多大），此时点 $C$ 处只有一维平凡空间 $\C$，基向量记为 $v=1$，故 $X$ 具有分离形式 $X=X_{AB}\otimes v$（其中 $X_{AB}=\sum_{j=0}^{d-1}e_j\otimes e_j$）。对任意局部线性映射 $M_A,M_B,M_C$，输出张量必为
+具体而言，假设输入张量 $X$ 仅包含连接 $A,B$ 的线（无论有多少条、容量多大；按第一章习题~1.2 的合并方式，多条只连 $A,B$ 的线等价于单条容量为 $d=\prod d_\nu$ 的线 $D_{AB}(d)$），此时点 $C$ 处只有一维平凡空间 $\C$，基向量记为 $v=1$，故 $X$ 具有分离形式 $X=X_{AB}\otimes v$（其中 $X_{AB}=\sum_{j=0}^{d-1}e_j\otimes e_j$）。对任意局部线性映射 $M_A,M_B,M_C$，输出张量必为
 \[
   \left(\sum_{j=0}^{d-1} M_A e_j\otimes M_B e_j\right)\otimes M_C v.
 \]
-若按顶点 $C$ 为行标、顶点对 $(A,B)$ 为列标将该张量的系数排成矩阵，则输出矩阵的每一列都是单个向量 $M_C v$ 的标量倍，其矩阵秩至多为 $1$。另一方面，对 $D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1$ 作同样排列，所得矩阵的列中包含线性无关的基向量 $e_0$ 与 $e_1$，秩为 $2$。由此排除了仅在 $A,B$ 间布线实现 $D_{ABC}(2)$ 的可能，无论连接 $A,B$ 的线携带多少比特。
+记 $\alpha_{pq}$ 为 $\sum_{j=0}^{d-1}M_A e_j\otimes M_B e_j$ 在标准基 $e_p\otimes e_q$ 下的系数。若按顶点 $C$ 的基下标 $r$ 为行标、顶点对 $(A,B)$ 的基下标 $(p,q)$ 为列标将该输出张量的系数排成矩阵，则第 $(p,q)$ 列的第 $r$ 个元素恰为 $\alpha_{pq}(M_C v)_r$，即每一列都是单个向量 $M_C v$ 的标量倍，故输出矩阵的秩至多为 $1$。另一方面，对 $D_{ABC}(2)=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1$ 作同样排列，所得矩阵的列中包含线性无关的基向量 $e_0$ 与 $e_1$，秩为 $2$。由此排除了仅在 $A,B$ 间布线实现 $D_{ABC}(2)$ 的可能，无论连接 $A,B$ 的线携带多少比特。
 
 将这一观察与成本的离散性结合，立即可以确定单个共享比特的精确最小成本。在边长为 $1$ 的等边三角形上，任一条非平凡线（$d\ge 2$）的成本均为 $1\cdot\log d\ge 1$。因此，任何总成本严格小于 $2$ 的线张量积至多包含一条非平凡线，必然至少孤立三角形的某一个顶点，从而无法限制出 $D_{ABC}(2)$。结合例~\ref{ex:twowires} 给出的上界构造，精确实现 $D_{ABC}(2)$ 的最小成本恰好为 $2$。
 
-然而，若一次处理 $n$ 个独立的共享比特（即目标为 $D_{ABC}(2^n)$），我们可以先在每个顶点将来自三条边的全部因子合并，再施加高维的局部线性映射。此时可供利用的变换空间远大于逐比特独立处理的情形。
+然而，若一次处理 $n$ 个独立的共享比特（即目标为 $D_{ABC}(2^n)$），则对每个顶点 $P$，来自三条边所有线的向量空间按顶点分组作张量积后构成一个高维空间 $V_P$，而线性映射 $M_P:V_P\to\C^{2^n}$ 可以在整个 $V_P$ 上自由选取（不必分解为各条线对应映射的张量积）。此时可供利用的变换空间远大于逐比特独立处理的情形。
 
 \begin{prop}[成本的次可加性]\label{pr:subadd}
 设 $c_n$ 表示在边长为 $1$ 的等边三角形顶点上，由若干条线的张量积经张量限制精确得到 $D_{ABC}(2^n)$ 所需总成本的下确界（由于各线的取值数均为正整数，可能的成本值离散，该下确界实为最小值）。则对任意正整数 $m,n$，有
@@ -51,7 +51,9 @@
 设线的张量积 $X$ 与 $X'$ 分别满足 $D_{ABC}(2^m)\preceq X$ 与 $D_{ABC}(2^n)\preceq X'$，对应的局部映射族分别为 $\{M_P\}$ 与 $\{M'_P\}$。在每个顶点 $P\in\{A,B,C\}$ 取映射 $M_P\otimes M'_P$，则其张量积将 $X\otimes X'$ 映为 $D_{ABC}(2^m)\otimes D_{ABC}(2^n)$。将两个独立指标在各点一致地合并为一个 $2^{m+n}$ 值指标（参见第一章习题~1.2），即得 $D_{ABC}(2^{m+n})\preceq X\otimes X'$。由成本的可加性有 $c_{m+n}\le w(X\otimes X')=w(X)+w(X')$，对所有可行方案取下确界即证得第一式。反复应用第一式并代入 $c_1=2$，即得 $c_n\le 2n$。
 \end{proof}
 
-由次可加性可知极限 $\lim_{n\to\infty}c_n/n=\inf_{n\ge 1}c_n/n\le 2$ 存在。下一章将把本节针对孤立顶点的矩阵秩论证推广到一般的点集划分，从而证明每比特的渐近成本下界为 $3/2$。
+\lead{次可加数列的极限（Fekete 引理）}一般地，若非负数列 $\{a_n\}_{n\ge 1}$ 满足次可加性 $a_{m+n}\le a_m+a_n$，则极限 $\lim_{n\to\infty}a_n/n$ 必存在且等于 $\inf_{n\ge 1}a_n/n$。证明只需带余除法：固定任意正整数 $m$，将 $n$ 写作 $n=qm+r$（$0\le r<m$，约定 $a_0=0$），反复使用次可加性得 $a_n\le q a_m+a_r$，两边同除以 $n$ 并令 $n\to\infty$（此时 $q/n\to 1/m$，$a_r/n\to 0$），即得 $\limsup_{n\to\infty}a_n/n\le a_m/m$；再对所有 $m\ge 1$ 取下确界，便有 $\limsup_{n\to\infty}a_n/n\le\inf_{m\ge 1}a_m/m\le\liminf_{n\to\infty}a_n/n$，故极限存在且等于该下确界。
+
+将此引理应用于命题~\ref{pr:subadd}，立得极限 $\lim_{n\to\infty}c_n/n=\inf_{n\ge 1}c_n/n\le 2$ 存在。下一章将把本节针对孤立顶点的矩阵秩论证推广到一般的点集划分，从而证明每比特的渐近成本下界为 $3/2$。
 
 \problems
 \begin{tasks}

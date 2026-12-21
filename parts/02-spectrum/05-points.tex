@@ -1,30 +1,46 @@
 \chapter{张量半环与谱点}\label{ch:points}
 \section{互相限制与半环运算}
-固定有限点集 $S$，设 $|S|\ge 2$。本章与下一章只用到 $S$ 的集合结构，暂不涉及各点之间的距离。各点的复向量空间允许随张量而改变。若 $X\preceq Y$ 且 $Y\preceq X$，称 $X$ 与 $Y$ \key{互相限制}，记作 $X\sim Y$。由限制的自反性和传递性，$\sim$ 是等价关系。
+固定有限点集 $S$，设 $|S|\ge 2$。本章与下一章只用到 $S$ 作为有限集合的结构，暂不涉及各点之间的欧氏距离；沿用第一篇的约定，定义在 $S$ 上的不同张量允许在各顶点配置不同维数的有限维复向量空间。若 $X\preceq Y$ 且 $Y\preceq X$，则称 $X$ 与 $Y$ \key{互相限制}，记作 $X\sim Y$。由张量限制的自反性（各点取恒等映射）与传递性（见第二章习题~2.3），$\sim$ 是一个等价关系。引入这一等价关系的意图在于：互为限制的两个张量（例如相差各点可逆基变换，或在某点补入未使用的零坐标）在限制理论中具有完全相同的构造能力，因此可以归为同一个等价类来统一运算。
 
-设 $X\in\bigotimes_{P\in S}V_P$，$Y\in\bigotimes_{P\in S}U_P$。对每个 $P$，在 $V_P\oplus U_P$ 中分别嵌入两个局部空间，由此得到的两个张量之和为直和 $X\oplus Y$。另一方面，按顶点分组的张量积 $X\otimes Y$ 在 $P$ 处的空间为 $V_P\otimes U_P$。
+回顾定义在 $S$ 上的两种基本张量运算。设 $X\in\bigotimes_{P\in S}V_P$，$Y\in\bigotimes_{P\in S}U_P$：
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item \key{直和} $X\oplus Y$ 定义在 $\bigotimes_{P\in S}(V_P\oplus U_P)$ 中，由 $X$ 与 $Y$ 分别嵌入两个由互不重叠的基下标张成的子空间后相加得到（见第四章第~4.4 节）；
+\item \key{张量积} $X\otimes Y$ 按顶点分组定义在 $\bigotimes_{P\in S}(V_P\otimes U_P)$ 中，每个顶点 $P$ 处的向量空间为 $V_P\otimes U_P$（见第一章第~1.1 节）。
+\end{itemize}
 
-若 $X'\preceq X$ 与 $Y'\preceq Y$ 分别由映射族 $(M_P)$、$(N_P)$ 实现，则在各点分别取 $M_P\oplus N_P$ 和 $M_P\otimes N_P$，便有
+若 $X'\preceq X$ 与 $Y'\preceq Y$ 分别由线性映射族 $\{M_P:V_P\to V'_P\}_{P\in S}$ 与 $\{N_P:U_P\to U'_P\}_{P\in S}$ 实现，则在每个顶点 $P\in S$ 分别构造直和映射 $M_P\oplus N_P:V_P\oplus U_P\to V'_P\oplus U'_P$（定义为 $(v,u)\mapsto(M_P v,N_P u)$，在标准基下为分块对角矩阵）与张量积映射 $M_P\otimes N_P:V_P\otimes U_P\to V'_P\otimes U'_P$，即可直接验证
 \[
- X'\oplus Y'\preceq X\oplus Y,\qquad
- X'\otimes Y'\preceq X\otimes Y.
+  X'\oplus Y'\preceq X\oplus Y,\qquad
+  X'\otimes Y'\preceq X\otimes Y.
 \]
-因此，两种运算都可以定义在等价类上。局部因子的交换与重新分组由可逆线性映射实现，故两种运算均满足交换律和结合律。另取局部空间 $W_P$，由各点的自然同构
-\[
- V_P\otimes(U_P\oplus W_P)
- \simeq (V_P\otimes U_P)\oplus(V_P\otimes W_P)
-\]
-还可得到张量积对直和的分配律。零张量的等价类为加法单位元，因为增加一个未使用的坐标块后，可通过局部投影恢复原张量。乘法单位元由各点均取标量 $1$ 的张量 $\oneS=D_S(1)$ 表示。上述结构称为\key{交换半环}，以下仍用张量本身表示其等价类。
+由此可见，若 $X'\sim X$ 且 $Y'\sim Y$，双向应用上述单调性即得 $X'\oplus Y'\sim X\oplus Y$ 以及 $X'\otimes Y'\sim X\otimes Y$。这说明直和与张量积均不依赖于代表元的选取，良定义在 $\sim$ 的等价类上。
+
+进一步检查等价类上的代数运算法则：
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item \textbf{交换律与结合律}：在各顶点施加可逆线性映射 $(v,u)\mapsto(u,v)$ 可互换 $X\oplus Y$ 与 $Y\oplus X$，施加 $v\otimes u\mapsto u\otimes v$ 可互换 $X\otimes Y$ 与 $Y\otimes X$；结合律同理可由各点上的自然可逆重排映射实现。
+\item \textbf{分配律}：另取张量 $Z\in\bigotimes_{P\in S}W_P$，由各顶点上的自然线性同构 $V_P\otimes(U_P\oplus W_P)\cong (V_P\otimes U_P)\oplus(V_P\otimes W_P)$，立得 $X\otimes(Y\oplus Z)\sim (X\otimes Y)\oplus(X\otimes Z)$。
+\item \textbf{加法与乘法单位元}：任意两个张量空间中的零张量都可通过各点取零映射互相限制，因此所有零张量构成同一个等价类，记作 $0$。对任意 $X\in\bigotimes_{P\in S}V_P$，在各顶点通过嵌入 $v\mapsto(v,0)$ 可将 $X$ 映为 $X\oplus 0$（故 $X\oplus 0\preceq X$），通过投影 $(v,u)\mapsto v$ 可由 $X\oplus 0$ 恢复 $X$（故 $X\preceq X\oplus 0$），因此 $X\oplus 0\sim X$，$0$ 是直和的加法单位元。乘法单位元则是在每个点均取一维空间 $\C$ 与基向量 $1$ 的张量 $\oneS=D_S(1)$：利用互逆映射 $1\otimes v\mapsto v$ 与 $v\mapsto 1\otimes v$ 立得 $\oneS\otimes X\sim X$。
+\end{itemize}
+像非负整数 $\mathbb{Z}_{\ge 0}$ 一样，这种带有满足交换律、结合律、分配律及单位元的加法（$\oplus$）与乘法（$\otimes$），但不要求存在加法逆元（直和不能相减抵消）的代数结构，称为\key{交换半环}。为书写简明，下文仍用张量本身表示其等价类。
 
 \begin{exmp}[直和重数与全点对角张量]\label{ex:copies}
-对正整数 $m$，记 $X^{\oplus m}$ 为 $m$ 份 $X$ 的直和。则
+对正整数 $m$，记 $X^{\oplus m}=X\oplus\cdots\oplus X$ 为 $m$ 份 $X$ 的直和，则
 \[
-   X^{\oplus m}\sim D_S(m)\otimes X .
+  X^{\oplus m}\sim D_S(m)\otimes X .
 \]
-事实上，在每个顶点将 $e_j\otimes v$ 对应到第 $j$ 个坐标块内的向量 $v$。由于 $D_S(m)$ 的每一项在所有点具有相同的下标 $j$，变换后的张量恰好是 $m$ 个互不相交的 $X$ 之和。这里要求下标由全部顶点共享。若仅有部分顶点共享，则其余顶点并未分成 $m$ 个坐标块。
+事实上，设 $X\in\bigotimes_{P\in S}V_P$。在每个顶点 $P\in S$ 处，$D_S(m)\otimes X$ 的向量空间为 $\C^m\otimes V_P$，而 $X^{\oplus m}$ 的向量空间为 $m$ 重直和 $V_P^{\oplus m}=\underbrace{V_P\oplus\cdots\oplus V_P}_{m}$。定义可逆线性映射 $\Phi_P:\C^m\otimes V_P\to V_P^{\oplus m}$ 为
+\[
+  \Phi_P(e_j\otimes v)=(0,\ldots,0,\underbrace{v}_{\text{第 }j\text{ 块}},0,\ldots,0)
+  \qquad(j=0,\ldots,m-1).
+\]
+由于 $D_S(m)=\sum_{j=0}^{m-1}\bigotimes_{P\in S}e_j^{(P)}$ 的第 $j$ 项在所有顶点都取相同的下标 $j$，将乘积映射 $\bigotimes_{P\in S}\Phi_P$ 作用在 $D_S(m)\otimes X$ 上时，第 $j$ 项恰好落入每个顶点的第 $j$ 个直和块，拼成第 $j$ 份 $X$，从而得到 $X^{\oplus m}$。因各 $\Phi_P$ 均可逆，故 $D_S(m)\otimes X\sim X^{\oplus m}$。
+
+注意这里必须要求指标 $j$ 由全部顶点 $S$ 共享：若仅由真子集 $I\subsetneq S$ 共享，则在 $P\notin I$ 处空间并未乘以 $\C^m$，无法把该点拆成 $m$ 个互不相交的直和块。
 \end{exmp}
 
 \section{谱点的公理与基本界}
+有了张量等价类上的半环运算与偏序 $\preceq$，就可以正式定义能同时兼容直和、张量积与限制单调性的数值不变量。
+
 \begin{defn}[谱点与渐近谱]\label{def:point}
 设 $\varphi$ 为定义在 $S$ 上所有张量等价类上的非负实值函数。若 $\varphi(0)=0$，$\varphi(\oneS)=1$，且对任意张量 $X,Y$ 均有
 \begin{align*}
@@ -32,62 +48,78 @@
   \varphi(X\oplus Y)&=\varphi(X)+\varphi(Y),\\
   \varphi(X\otimes Y)&=\varphi(X)\varphi(Y),
 \end{align*}
-则称 $\varphi$ 为 $S$ 上的一个\key{谱点}。全体谱点构成的集合记为 $\specS$，称为 $S$ 上张量的\key{渐近谱}。
+则称 $\varphi$ 为 $S$ 上的一个\key{谱点}（即保持限制单调性的半环同态）。全体谱点构成的集合记为 $\specS$，称为 $S$ 上张量的\key{渐近谱}。
 \end{defn}
 
 \begin{exmp}[非平凡割给出的谱点]\label{ex:cut-point}
-固定一个非平凡割 $\cut=L\mid R$，取 $\varphi(T)=r_\cut(T)$。命题~\ref{pr:monotone} 给出了限制单调性。沿 $\cut$ 展平，直和在两侧的坐标块均互不相交，故所得矩阵在略去未使用的行列后为分块对角矩阵。张量积的展平矩阵则在行列置换意义下等于两个展平矩阵的 Kronecker 积。由矩阵秩对这两种运算的性质，$r_\cut$ 满足直和可加性与张量积可乘性。又 $r_\cut(0)=0$，$r_\cut(\oneS)=1$，故 $r_\cut\in\specS$。
+固定 $S$ 的一个非平凡割 $\cut=L\mid R$，取 $\varphi(T)=r_\cut(T)$。由命题~\ref{pr:monotone}，$r_\cut$ 满足限制单调性（特别地，$X\sim Y$ 时必有 $r_\cut(X)=r_\cut(Y)$，故 $r_\cut$ 在等价类上良定义）。对直和 $X\oplus Y$，第四章第~4.4 节已说明删去全零行列并重排后，展平矩阵化为分块对角矩阵 $\operatorname{diag}(X^{[\cut]},Y^{[\cut]})$，故 $r_\cut(X\oplus Y)=r_\cut(X)+r_\cut(Y)$。对张量积 $X\otimes Y$，展平矩阵在行列置换意义下恰为 Kronecker 积 $X^{[\cut]}\otimes Y^{[\cut]}$，故 $r_\cut(X\otimes Y)=r_\cut(X)r_\cut(Y)$。又 $r_\cut(0)=0$，$r_\cut(\oneS)=1$，因此 $r_\cut\in\specS$。
 \end{exmp}
 
-由例~\ref{ex:copies} 取 $X=\oneS$，可知每个谱点都满足 $\varphi(D_S(m))=m$。这个等式只确定全点对角张量的值。例如，当 $S=ABC$ 时，$D_{AB}(m)$ 在割 $A\mid BC$ 和 $C\mid AB$ 上的秩分别为 $m$ 和 $1$。因此，两个谱点在同一条线上可以取不同的值。
+在例~\ref{ex:copies} 中取 $X=\oneS$，得 $D_S(m)\sim\oneS^{\oplus m}$；由谱点的直和可加性与 $\varphi(\oneS)=1$，立知每个谱点在全点对角张量上的取值都被唯一确定为 $\varphi(D_S(m))=m$。然而，这一等式仅固定了全点共享指标的值，并未确定部分顶点共享指标的值：例如当 $S=ABC$ 时，$D_{AB}(m)$ 在割 $A\mid BC$ 与 $C\mid AB$ 上的割秩分别为 $m$ 与 $1$，可见不同谱点在同一条线上可以取截然不同的值。
+
+对于一般的非零张量 $T$，虽然不同谱点给出的值可能不同，但所有谱点的取值都落在两个纯由张量限制定义的整数界之间：一个是矩阵秩在高阶张量上的自然推广（\key{张量秩}，即把 $T$ 表为简单张量之和所需的最少项数），另一个是从 $T$ 中最多能提取出的全点共享指标的规模（\key{次秩}）。
 
 \begin{prop}[张量秩与次秩]\label{pr:rank-bounds}
-对非零张量 $T$，定义其\key{张量秩}与\key{次秩}分别为
+对非零张量 $T\in\bigotimes_{P\in S}V_P$，定义其\key{张量秩}与\key{次秩}分别为
 \[
- R(T)=\min\{r:T\preceq D_S(r)\},\qquad
- Q(T)=\max\{q:D_S(q)\preceq T\},
+  R(T)=\min\{r\in\mathbb{Z}_{\ge 1}:T\preceq D_S(r)\},\qquad
+  Q(T)=\max\{q\in\mathbb{Z}_{\ge 1}:D_S(q)\preceq T\}.
 \]
-其中 $r,q$ 取正整数。则对任意 $\varphi\in\specS$ 均有
+这两个最值均良定义且有限，并且对任意谱点 $\varphi\in\specS$ 均有
 \[
-   1\le Q(T)\le\varphi(T)\le R(T).
+  1\le Q(T)\le\varphi(T)\le R(T).
 \]
 \end{prop}
 \begin{proof}
-在各点选取坐标泛函，取出 $T$ 的一个非零系数，再在一点乘以该系数的倒数，得到 $\oneS\preceq T$。另一方面，若 $T$ 可写为 $r$ 个简单张量之和
-\[
- T=\sum_{j=0}^{r-1}\bigotimes_{P\in S}v_{P,j},
-\]
-则取 $M_P e_j=v_{P,j}$ 即得 $T\preceq D_S(r)$。反过来将限制映射作用于 $D_S(r)$ 的各项，就得到这样的分解。按基展开可见 $R(T)$ 有限，且正是简单张量分解的最小项数。
+首先证明 $\oneS\preceq T$。因 $T\ne 0$，将 $T$ 在各顶点标准基下展开，必存在至少一个非零系数 $c\ne 0$，对应某组基向量 $\bigotimes_{P\in S}e_{j_P}^{(P)}$。对每个顶点 $P\in S$，定义线性函数 $M_P:V_P\to\C$，规定它将 $e_{j_P}^{(P)}$ 映为 $1$、将其余标准基向量映为 $0$（即取出该点上的第 $j_P$ 个坐标），再把其中任选一个顶点的映射乘以 $c^{-1}$。将乘积映射 $\bigotimes_{P\in S}M_P$ 作用在 $T$ 上，除该项外其余项全化为零，该项变为 $c^{-1}\cdot c\,\oneS=\oneS$，故 $D_S(1)=\oneS\preceq T$，从而 $\{q\ge 1:D_S(q)\preceq T\}$ 非空。
 
-任取满足 $D_S(q)\preceq T$ 的 $q$。由单调性，
-$q\le\varphi(T)\le R(T)$。可取的正整数 $q$ 构成非空有界集，因而存在最大值，结论随即成立。
+其次考察张量秩。若 $T$ 可写成 $r$ 个简单张量之和
+\[
+  T=\sum_{j=0}^{r-1}\bigotimes_{P\in S}v_{P,j}
+  \qquad(v_{P,j}\in V_P),
+\]
+则在每个顶点 $P$ 定义线性映射 $M_P:\C^r\to V_P$ 满足 $M_P(e_j)=v_{P,j}$（$j=0,\ldots,r-1$），即得 $(\bigotimes_{P\in S}M_P)D_S(r)=T$，故 $T\preceq D_S(r)$。反过来，若 $T=(\bigotimes_{P\in S}M_P)D_S(r)$，将乘积映射逐项作用在 $D_S(r)=\sum_{j=0}^{r-1}\bigotimes_{P\in S}e_j^{(P)}$ 上即得 $T$ 的 $r$ 项简单张量分解。由于 $T$ 按标准基展开本身就是有限个简单张量之和，故 $R(T)$ 有限，且恰为 $T$ 写成简单张量之和的最少项数。
+
+最后，任取 $\varphi\in\specS$（例如例~\ref{ex:cut-point} 中的割秩即表明 $\specS$ 非空）以及满足 $D_S(q)\preceq T$ 的正整数 $q$。由 $D_S(q)\preceq T\preceq D_S(R(T))$ 及单调性，得
+\[
+  q=\varphi(D_S(q))\le\varphi(T)\le\varphi(D_S(R(T)))=R(T).
+\]
+这表明满足 $D_S(q)\preceq T$ 的正整数 $q$ 构成非空且以 $R(T)$ 为上界的整数集合，因此最大值 $Q(T)\ge 1$ 存在，且 $1\le Q(T)\le\varphi(T)\le R(T)$ 成立。
 \end{proof}
 
 \section{由直和导出的求和估计}
-设 $T_1,\ldots,T_m$ 均属于 $\bigotimes_{P\in S}V_P$。与普通和相比，直和在每个顶点都多出一个标明求和项的块下标。对每个 $P$ 定义
+本节兑现篇首的承诺：从谱点对直和的可加性推出对普通张量和的估计。设 $T_1,\ldots,T_m$ 均属于同一个张量空间 $\bigotimes_{P\in S}V_P$。直和 $\bigoplus_{j=1}^m T_j$ 位于 $\bigotimes_{P\in S}V_P^{\oplus m}$ 中，与普通和相比，它在每个顶点都把 $m$ 个求和项分别存放在互不重叠的 $m$ 个坐标块里。对每个顶点 $P\in S$，定义线性映射（折叠映射）
 \[
- F_P:V_P^{\oplus m}\longrightarrow V_P,\qquad
- (v_1,\ldots,v_m)\longmapsto \sum_{j=1}^m v_j .
+  F_P:V_P^{\oplus m}\longrightarrow V_P,\qquad
+  (v_1,\ldots,v_m)\longmapsto \sum_{j=1}^m v_j .
 \]
-映射 $F_P$ 在每个块上的限制均为恒等映射。将 $\bigotimes_P F_P$ 作用于直和的第 $j$ 项恰得 $T_j$，由线性性可知
+直和 $\bigoplus_{j=1}^m T_j$ 的第 $j$ 个嵌入项在每个顶点 $P$ 上都只在第 $j$ 块非零（形如 $(0,\ldots,v_P,\ldots,0)$），经 $F_P$ 映为 $v_P$，故乘积映射 $\bigotimes_{P\in S}F_P$ 作用在第 $j$ 个嵌入项上恰得 $T_j$。由线性性即得
 \[
- \sum_{j=1}^m T_j\preceq\bigoplus_{j=1}^m T_j .
+  \sum_{j=1}^m T_j
+    =\left(\bigotimes_{P\in S}F_P\right)\left(\bigoplus_{j=1}^m T_j\right),
+  \qquad\text{即}\quad
+  \sum_{j=1}^m T_j\preceq\bigoplus_{j=1}^m T_j .
 \]
-因此每个谱点均满足
+结合谱点的单调性与直和可加性，对任意谱点 $\varphi\in\specS$ 均有
 \begin{equation}\label{eq:spectral-sum}
- \varphi\left(\sum_{j=1}^m T_j\right)
-   \le\sum_{j=1}^m\varphi(T_j)
-   \le m\max_j\varphi(T_j).
+  \varphi\left(\sum_{j=1}^m T_j\right)
+    \le\sum_{j=1}^m\varphi(T_j)
+    \le m\max_{1\le j\le m}\varphi(T_j).
 \end{equation}
 
 \begin{exmp}[普通和与直和的差别]
-设 $S=AB$，取 $T_1=e_0\otimes e_0$，$T_2=e_0\otimes e_1$。两个张量的直和沿割 $A\mid B$ 的秩为 $2$，普通和 $e_0\otimes(e_0+e_1)$ 的秩却只有 $1$。在 $A$ 处合并坐标块后，原先分属不同块的两个向量具有相同的像，故式~\eqref{eq:spectral-sum} 的第一个不等号可以严格成立。
+设 $S=AB$，在 $\C^2\otimes\C^2$ 中取 $T_1=e_0\otimes e_0$，$T_2=e_0\otimes e_1$。在直和 $T_1\oplus T_2\in(\C^2\oplus\C^2)\otimes(\C^2\oplus\C^2)$ 中，$T_1$ 与 $T_2$ 占据两个完全独立的坐标块，沿割 $A\mid B$ 的秩为 $1+1=2$；而施加折叠映射后，在点 $A$ 处原先分属不同块的两个线性无关向量 $(e_0,0)$ 与 $(0,e_0)$ 被映为同一个向量 $e_0$，使普通和合并为单个简单张量 $T_1+T_2=e_0\otimes(e_0+e_1)$，割秩降为 $1$。由此可见，式~\eqref{eq:spectral-sum} 的第一个不等号可以严格成立。
 \end{exmp}
 
-当总和非零时，对式~\eqref{eq:spectral-sum} 取对数，得到的附加项为 $\log m$，与局部空间的维数无关。此处始终固定同一个谱点。第四章末尾的割秩积分在不同的割上使用不同的谱点，因而不能据此对积分作同样的估计。
+当总和 $\sum_{j=1}^m T_j$ 非零时，对式~\eqref{eq:spectral-sum} 两端取以 $2$ 为底的对数，便得
+\[
+  \log\varphi\left(\sum_{j=1}^m T_j\right)
+    \le\max_{1\le j\le m}\log\varphi(T_j)+\log m,
+\]
+附加项 $\log m$ 与各顶点局部空间的维数完全无关。关键在于，上述估计自始至终固定同一个谱点 $\varphi$；而在第四章末尾的割秩积分 $J$ 中，不同的割对应着不同的谱点，先逐割取对数再积分便破坏了这一统一上界。
 
 \problems
 \begin{tasks}
-\item 证明当 $S$ 只有两个顶点时，$\specS$ 恰含一个谱点，即矩阵秩。
-\item 设 $S=ABC$，$\varphi_1=r_{A\mid BC}$，$\varphi_2=r_{C\mid AB}$。取 $U=D_{AB}(2)$，$V=D_{BC}(2)$。计算 $\psi=(\varphi_1+\varphi_2)/2$ 在 $U,V,U\otimes V$ 上的取值，判断 $\psi$ 是否为谱点。
+\item 证明当点集 $S$ 只有两个顶点时，$\specS$ 恰含一个谱点，即矩阵秩。
+\item 设 $S=ABC$，$\varphi_1=r_{A\mid BC}$，$\varphi_2=r_{C\mid AB}$。取 $U=D_{AB}(2)$，$V=D_{BC}(2)$。计算函数 $\psi=(\varphi_1+\varphi_2)/2$ 在 $U,V,U\otimes V$ 上的取值，并判断 $\psi$ 是否为谱点。
 \end{tasks}

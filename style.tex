@@ -65,8 +65,11 @@
   \popQED\endtrivlist\@endpefalse
 }
 \makeatother
-\newcommand{\problems}{\par\medskip\noindent{\color{sea}\rule{\linewidth}{.55pt}}\par
-  \noindent{\heiti\color{ink}本章习题}\par}
+\makeatletter
+\newcommand{\problems}{\par\medskip
+  \noindent{\color{sea}\rule{\linewidth}{.55pt}}\par\nobreak
+  \noindent{\heiti\color{ink}本章习题}\par\nobreak\@afterheading}
+\makeatother
 \newlist{tasks}{enumerate}{1}
 \setlist[tasks]{label=\textcolor{rust}{\thechapter.\arabic*},leftmargin=2.4em,
   itemsep=4pt,topsep=3pt}
