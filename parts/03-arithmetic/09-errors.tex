@@ -1,67 +1,98 @@
 \chapter{二进有理数与双误差分解}
-\section{分母限制与整除条件}
-记 $\Z$ 为整数集，$\Q$ 为有理数域。称可写成 $a/2^b$（$a\in\Z$，$b$ 为非负整数）的有理数为\key{二进有理数}，全体这样的数记为 $\dyad$。例如 $5/8$ 属于 $\dyad$，而 $1/3$ 不属于 $\dyad$。固定 $b$ 时，$2^{-b}\Z$ 中相邻两数相距 $2^{-b}$，给定一个实数，将它乘以 $2^b$ 后取最近的整数再除以 $2^b$，便可在该集合中找到与原数相差至多 $2^{-b-1}$ 的数。
+\section{分母限制、同余条件与系数范数}
+为了精确刻画本篇开头提出的两类误差以及分母大小的约束，本章先建立二进有理数、系数数组范数与双误差分解的基本记号，再通过矩阵反例说明分母控制为何不可或缺。
 
-对于整数 $a,a'$，若 $a-a'\in2^q\Z$，称 $a$ 与 $a'$ 模 $2^q$ 同余，记作 $a\equiv a'\pmod{2^q}$。在下文的分解中，只要求指定的误差项属于 $2^q\Z$。例如，$1=9/8+4-33/8$ 中的 $4$ 可以被 $2^2$ 整除，但另一个误差 $-33/8$ 很大。为同时限制两项误差，需要在指定基下度量整个系数数组的大小。
+记 $\Z$ 为整数集，$\Q$ 为有理数域。对任意非零实数 $c$，记 $c\Z=\{ck:k\in\Z\}$ 表示 $c$ 的全体整数倍构成的集合。称可以写成 $a/2^b$（其中 $a\in\Z$，$b$ 为非负整数）的有理数为\key{二进有理数}，全体二进有理数构成的集合记为 $\dyad$（易见它对加、减、乘法均封闭）。例如 $5/8\in\dyad$，而 $1/3\notin\dyad$。固定非负整数 $b$ 时，集合 $2^{-b}\Z$ 中相邻两数相距 $2^{-b}$；对任意实数 $x$，将 $2^b x$ 取最近的整数后再除以 $2^b$，便能在 $2^{-b}\Z$ 中找到与 $x$ 相差不超过 $2^{-b-1}$ 的数。
+
+对整数 $a,a'$ 与正整数 $q$，若 $a-a'\in 2^q\Z$，则称 $a$ 与 $a'$ 模 $2^q$ 同余，记作 $a\equiv a'\pmod{2^q}$。在双误差分解中，我们只要求整除误差的每个坐标都属于 $2^q\Z$，而不限制其绝对值大小。单独看这一条件并无足够约束力：例如在等式 $1=9/8+4-33/8$ 中，$4$ 能被 $2^2$ 整除，但余项 $-33/8$ 的绝对值很大。为同时衡量另一类误差的大小，需要在固定基下对整个张量的系数数组引入范数。
 
 \begin{defn}[两种系数范数]
-固定有限点集 $S$ 的排列顺序，并在每个 $V_P$ 中选定标准基。设 $T\in\bigotimes_{P\in S}V_P$，用 $\mathbf i=(i_P)_{P\in S}$ 表示一组基下标，$T_{\mathbf i}$ 表示对应的系数。定义
+固定有限点集 $S$ 的顶点顺序，并在每个顶点空间 $V_P$ 中选定标准基。对张量 $T\in\bigotimes_{P\in S} V_P$，以 $\mathbf i=(i_P)_{P\in S}$ 表示一组标准基下标，$T_{\mathbf i}$ 表示对应的系数。定义
 \[
- \|T\|_F=\left(\sum_{\mathbf i}|T_{\mathbf i}|^2\right)^{1/2},
- \qquad \|T\|_\infty=\max_{\mathbf i}|T_{\mathbf i}|.
+  \|T\|_F=\left(\sum_{\mathbf i}|T_{\mathbf i}|^2\right)^{1/2},
+  \qquad
+  \|T\|_\infty=\max_{\mathbf i}|T_{\mathbf i}|,
 \]
-前者称为 Frobenius 范数，后者称为逐项最大范数。若系数总数为 $D$，则 $\|T\|_\infty\le\|T\|_F\le\sqrt D\|T\|_\infty$。
+分别称为 $T$ 的 \key{Frobenius 范数}与\key{逐项最大范数}。
 \end{defn}
 
-展平只重排系数，两种范数均不变。若 $U$ 的系数为 $U_{\mathbf j}$，则 $T\otimes U$ 的系数恰为所有 $T_{\mathbf i}U_{\mathbf j}$。对其绝对值平方求和，双重求和分解为两个和之积，因而 $\|T\otimes U\|_F=\|T\|_F\|U\|_F$。逐项最大范数同样满足乘法公式。
+记 $D=\prod_{P\in S}\dim V_P$ 为全部标准基下标组 $\mathbf i$ 的个数（即 $T$ 的系数总数）。因为 $D$ 个非负数 $|T_{\mathbf i}|^2$ 之和至少等于其中最大的一项，且至多为最大项的 $D$ 倍，两端取平方根立得
+\[
+  \|T\|_\infty\le\|T\|_F\le\sqrt{D}\,\|T\|_\infty .
+\]
+沿任意割展平为矩阵只是将系数数组重新排列，不改变上述两种范数。此外，设 $U\in\bigotimes_{P\in S}W_P$ 的系数数组为 $(U_{\mathbf j})$。按顶点作张量积后，每个顶点 $P$ 处的空间 $V_P\otimes W_P$ 取乘积标准基，因此 $T\otimes U$ 的标准基下标由成对元组 $(\mathbf i,\mathbf j)$ 编号，相应系数恰好为 $T_{\mathbf i}U_{\mathbf j}$。由此得
+\[
+  \|T\otimes U\|_F^2
+  =\sum_{\mathbf i,\mathbf j}|T_{\mathbf i}U_{\mathbf j}|^2
+  =\left(\sum_{\mathbf i}|T_{\mathbf i}|^2\right)\left(\sum_{\mathbf j}|U_{\mathbf j}|^2\right)
+  =\|T\|_F^2\|U\|_F^2,
+\]
+从而成立乘法公式
+\[
+  \|T\otimes U\|_F=\|T\|_F\|U\|_F,\qquad
+  \|T\otimes U\|_\infty=\|T\|_\infty\|U\|_\infty .
+\]
 
 \begin{defn}[双误差分解]\label{def:two}
-取非零目标张量 $Y$、整数 $b\ge0$、$q\ge1$ 和实数 $\epsilon\ge0$。若同一张量空间中的 $Z,G,L$ 满足
+设 $S$ 为有限点集，$Y\in\bigotimes_{P\in S} V_P$ 为选定标准基下的非零目标张量，取整数 $b\ge 0$、$q\ge 1$ 与实数 $\epsilon\ge 0$。若同一张量空间 $\bigotimes_{P\in S} V_P$ 中的张量 $Z,G,L$ 满足
 \[
- \begin{gathered}
- Y=Z+G+L,\qquad
- Z_{\mathbf i}\in2^{-b}\Z,\quad G_{\mathbf i}\in2^q\Z
- \quad\text{对所有 }\mathbf i,\\
- \|L\|_F\le\epsilon\|Y\|_F ,
- \end{gathered}
+  \begin{gathered}
+    Y=Z+G+L,\qquad
+    Z_{\mathbf i}\in 2^{-b}\Z,\quad G_{\mathbf i}\in 2^q\Z
+    \quad\text{对一切}\,\mathbf i,\\
+    \|L\|_F\le\epsilon\|Y\|_F ,
+  \end{gathered}
 \]
-则称之为参数 $(b,q,\epsilon)$ 下的双误差分解。$Z$ 是近似张量，$G$ 为整除误差，$L$ 为范数误差。
+则称 $Y=Z+G+L$ 为参数 $(b,q,\epsilon)$ 下的\key{双误差分解}。其中 $Z$ 称为近似张量，$G$ 称为整除误差，$L$ 称为范数误差。
 \end{defn}
 
-若目标为标准基下的共享指标之积，则 $Y$ 的系数为 $0$ 或 $1$。因此 $L=Y-Z-G$ 也逐项属于 $2^{-b}\Z$。若 $\epsilon<1$，必有 $Z\ne0$。事实上，若 $Z=0$，则每个满足 $Y_{\mathbf i}=1$ 的位置都有 $|L_{\mathbf i}|=|1-G_{\mathbf i}|\ge1$，求平方和便与 $\epsilon<1$ 矛盾。
+注意，在一般复目标张量 $Y$ 上，$Z$ 与 $G$ 的系数均限定为实数（分别为二进有理数与整数），而 $L=Y-Z-G$ 允许取复系数；但当目标 $Y$ 是标准基下的共享指标之积时，$Y$ 的每个系数都等于 $0$ 或 $1$，此时由 $L=Y-Z-G$ 以及 $G_{\mathbf i}\in 2^q\Z\subseteq\Z\subseteq 2^{-b}\Z$ 可知，范数误差 $L$ 也自动逐项属于 $2^{-b}\Z\subset\R$。进一步，对共享指标之积 $Y$，只要 $\epsilon<1$ 就必有 $Z\ne 0$：事实上，若 $Z=0$，则在每一个满足 $Y_{\mathbf i}=1$ 的位置上，因 $q\ge 1$ 知 $G_{\mathbf i}$ 为偶数，故 $L_{\mathbf i}=1-G_{\mathbf i}$ 为奇数，必满足 $|L_{\mathbf i}|\ge 1$；对这些位置求平方和即得
+\[
+  \|L\|_F^2\ge\sum_{\mathbf i:\,Y_{\mathbf i}=1}|L_{\mathbf i}|^2
+  \ge\sum_{\mathbf i:\,Y_{\mathbf i}=1} 1=\|Y\|_F^2,
+\]
+与 $\|L\|_F\le\epsilon\|Y\|_F$ 及 $\epsilon<1$ 矛盾。
 
 \section{分母增长导致的秩损失}
+篇首提出的问题是：在同时允许整除误差 $G$ 与范数误差 $L$ 时，近似矩阵 $Z$ 的秩是否必然接近目标矩阵的秩？下面两个具体矩阵反例说明，如果不限制 $Z$ 的二进分母参数 $b$，即使整除指数 $q$ 任意大、相对范数误差 $\epsilon$ 任意小，$Z$ 的秩仍可能骤降至 $1$。
+
 \begin{exmp}[二阶矩阵的秩一逼近]\label{ex:two-by-two}
-仍取篇首的 $q=2$。下式中的第一个矩阵秩为 $1$，因为第二行恰为第一行的四倍：
+仍取篇首的 $d=2$、$q=2$。观察分解
 \[
- I_2=\begin{pmatrix}1&1/4\\4&1\end{pmatrix}
-      +\begin{pmatrix}0&0\\-4&0\end{pmatrix}
-      +\begin{pmatrix}0&-1/4\\0&0\end{pmatrix}.
+  I_2=\begin{pmatrix}1&1/4\\4&1\end{pmatrix}
+     +\begin{pmatrix}0&0\\-4&0\end{pmatrix}
+     +\begin{pmatrix}0&-1/4\\0&0\end{pmatrix}.
 \]
-该分解可取 $b=2$、$\epsilon=1/(4\sqrt2)$。若要求 $b=0$ 而保持同一误差上界，则 $L$ 为整数矩阵且 $\|L\|_F\le1/4$，只能等于零。此时 $Z=I_2-G$ 的两个对角元为奇数，非对角元为偶数，其行列式为奇数，故必满秩。
+这里 $Z$ 的第二行恰为第一行的 $4$ 倍，故 $\rank Z=1$；与此同时，$G$ 逐项被 $2^2=4$ 整除，且 $\|L\|_F=1/4$、$\|I_2\|_F=\sqrt2$，从而该分解满足 $b=2$、$q=2$、$\epsilon=1/(4\sqrt2)$。
+
+反之，若保持 $q=2$ 与 $\|L\|_F\le 1/4$，但把分母参数收紧为 $b=0$（即要求 $Z$ 为整数矩阵），则 $L=I_2-Z-G$ 也是整数矩阵；满足 $\sum_{i,j}|L_{ij}|^2\le 1/16<1$ 的整数矩阵只能是 $L=0$。于是 $Z=I_2-G$ 的两个主对角元为奇数、两个副对角元为偶数，其行列式为主对角元之积减去副对角元之积，是奇数与偶数之差，必为奇数而非零，故此时必有 $\rank Z=2$。
 \end{exmp}
 
-\begin{exmp}[任意阶单位矩阵的分解]\label{ex:large-den}
-令 $r\ge2$，$M=2^q$。对 $0\le i,j<r$ 置 $Z_{ij}=M^{i-j}$。由于 $Z_{ij}=M^iM^{-j}$，矩阵 $Z$ 是两个非零向量的外积，秩为 $1$。将 $I_r-Z$ 的严格下三角部分记为 $G$，严格上三角部分记为 $L$，则
+\begin{exmp}[任意阶单位矩阵的秩一分解]\label{ex:large-den}
+对任意整数 $r\ge 2$ 与 $q\ge 1$，记 $M=2^q$。将行列下标从 $0$ 编至 $r-1$，对 $0\le i,j\le r-1$ 定义矩阵 $Z$ 的元素为 $Z_{ij}=M^{i-j}$。由于 $Z_{ij}=M^i\cdot M^{-j}$，矩阵 $Z$ 是列向量 $(1,M,\ldots,M^{r-1})^{\mathsf T}$ 与行向量 $(1,M^{-1},\ldots,M^{-(r-1)})$ 的乘积，故 $\rank Z=1$。
+
+注意到 $Z$ 的主对角元全为 $1$，与 $I_r$ 相同；将 $I_r-Z$ 的严格下三角部分（$i>j$，元素为 $-M^{i-j}$）记为 $G$，严格上三角部分（$i<j$，元素为 $-M^{i-j}$）记为 $L$，则 $I_r=Z+G+L$。此时 $G$ 的每个元素都能被 $M=2^q$ 整除；而对每个 $t=1,\ldots,r-1$，第 $t$ 条上对角线（满足 $j-i=t$）上共有 $r-t$ 个元素 $-M^{-t}$，因此相对误差平方满足
 \[
- G_{ij}\in M\Z,\qquad
- \frac{\|L\|_F^2}{\|I_r\|_F^2}
- =\frac1r\sum_{t=1}^{r-1}(r-t)M^{-2t}
- \le \frac{1}{M^2-1}.
+  \frac{\|L\|_F^2}{\|I_r\|_F^2}
+  =\frac{1}{r}\sum_{t=1}^{r-1}(r-t)M^{-2t}
+  <\sum_{t=1}^{\infty} M^{-2t}
+  =\frac{1}{M^2-1}.
 \]
-这里第 $t$ 条上对角线有 $r-t$ 个相同的元素。令 $q$ 增大，相对误差趋于零，整除指数也随之增大。但右上角系数 $M^{1-r}$ 要求 $b\ge q(r-1)$。因此不能仅凭这两类误差的大小推断 $Z$ 的秩接近 $r$。
+令 $q\to\infty$，整除指数 $q$ 任意增大而相对范数误差趋于零，但 $Z$ 的秩始终仅为 $1$。原因在于右上角元素 $Z_{0,r-1}=M^{1-r}=2^{-q(r-1)}$ 迫使分母参数满足 $b\ge q(r-1)$。这表明，只有当 $b$ 与 $q$ 之比受控时，才可能从双误差分解推出近似张量的秩下界。
 \end{exmp}
 
-\section{共享指标之积的有效系数数目}
-设 $Y=\bigotimes_{\nu=1}^s D_{I_\nu}(d_\nu)$。每个共享指标独立选择一个取值，确定唯一一个非零系数。不同选择给出不同的基下标组，故
+\section{共享指标之积的范数与系数总数}
+在后文把逐项最大范数 $\|\cdot\|_\infty$ 换算为相对 Frobenius 范数误差时，必须严格区分共享指标之积的非零系数数目与全部系数总数。
+
+设 $Y=\bigotimes_{\nu=1}^s D_{I_\nu}(d_\nu)$ 是有限点集 $S$ 上的共享指标之积（$\varnothing\ne I_\nu\subseteq S$，$d_\nu\ge 1$）。在标准基下，每个共享指标 $D_{I_\nu}(d_\nu)$ 恰有 $d_\nu$ 个系数等于 $1$、其余全为 $0$，故 $\|D_{I_\nu}(d_\nu)\|_F^2=d_\nu$；与此同时，它在 $I_\nu$ 的每个顶点上各配置一个 $d_\nu$ 维空间（在其余顶点 $S\setminus I_\nu$ 上配置一维占位空间 $\C$），故占据的系数总数为 $d_\nu^{|I_\nu|}$。由 Frobenius 范数的乘法公式以及张量积空间维数的乘积规则，立刻得到
 \[
- \|Y\|_F^2=\prod_{\nu=1}^s d_\nu,\qquad
- D_Y=\prod_{\nu=1}^s d_\nu^{|I_\nu|}.
+  \|Y\|_F^2=\prod_{\nu=1}^s d_\nu,\qquad
+  D_Y=\prod_{\nu=1}^s d_\nu^{|I_\nu|}.
 \]
-第二式中的 $D_Y$ 计算全部系数，包括取值为零的系数，因为一个取值数为 $d_\nu$ 的指标在 $|I_\nu|$ 个顶点各有一个维数为 $d_\nu$ 的空间。对于 $Y^{\otimes n}$，两个数分别变成 $\|Y\|_F^{2n}$ 与 $D_Y^n$。这一区别在逐项误差与相对范数误差的换算中不可忽略。
+其中 $\|Y\|_F^2$ 恰好统计 $Y$ 的非零系数（即值为 $1$ 的系数）个数，而 $D_Y=\prod_{P\in S}\dim V_P$ 统计 $Y$ 所在张量空间中包括零系数在内的全部系数总数。对 $n$ 次张量幂 $Y^{\otimes n}$，这两个量分别变为 $\|Y\|_F^{2n}$ 与 $D_Y^n$；当存在多点共享指标（$|I_\nu|\ge 2$）且 $d_\nu\ge 2$ 时，$D_Y^n$ 随 $n$ 的指数增长率严格高于 $\|Y\|_F^{2n}$。
 
 \problems
 \begin{tasks}
-\item 设 $Y=D_{ABC}(2)\otimes D_{AB}(3)$。求三个顶点的局部维数、$D_Y$ 及 $\|Y\|_F$。若 $\|L\|_\infty\le 1/12$，仅用系数总数可得怎样的相对范数上界？
-\item 在例~\ref{ex:large-den} 中取 $r=3$，写出 $Z,G,L$，并求使 $\|L\|_F/\sqrt3\le1/10$ 的最小正整数 $q$。
+\item 设 $Y=D_{ABC}(2)\otimes D_{AB}(3)$。求三个顶点 $A,B,C$ 处局部向量空间的维数、系数总数 $D_Y$ 以及 $\|Y\|_F$。若误差张量 $L$ 满足 $\|L\|_\infty\le 1/12$，仅用系数总数 $D_Y$ 可给出怎样的相对 Frobenius 范数上界？
+\item 在例~\ref{ex:large-den} 中取 $r=3$，写出具体的矩阵 $Z,G,L$，并求使 $\|L\|_F/\sqrt3\le 1/10$ 成立的最小正整数 $q$。
 \end{tasks}

@@ -1,87 +1,147 @@
 \chapter{模比较与模谱点}
-\section{逐项精度与映射高度}
-第六章的渐近限制在每次张量幂上都要求精确相等。若要容许误差，还需保证接连实施两次限制后，内层的近似仍有意义。例如将 $2^{-n}$ 乘以 $2^{2n}$，所得数已不趋于零。反过来，将可被 $2^n$ 整除的整数乘以 $2^{-2n}$，结果甚至未必是整数。以下条件分别控制映射系数的绝对值和分母。
+\section{逐项精度、映射高度与模比较}
+第六章的渐近限制 $\asres$ 要求每次张量幂都满足精确限制。若要将双误差近似纳入张量的比较关系，并且使新关系依然具备传递性（即接连实施两次近似限制后，复合映射仍给出有效的双误差近似），就必须同时控制限制映射的系数大小与分母。原因很直接：把绝对值为 $2^{-n}$ 的误差乘以系数 $2^{2n}$，结果变为 $2^n$ 而不再趋于零；反过来，把能被 $2^n$ 整除的整数乘以分母为 $2^{2n}$ 的系数，结果变为 $2^{-n}$ 而不再是整数。因此，本节用“高度”同时度量二进有理数的绝对值与分母。
 
-本章在指定基下考察系数属于 $\dyad$ 的张量。把向量的坐标限制在 $\Q$ 中，矩阵乘法与按顶点作张量积的规则不变。称二进有理数 $x$ 的\key{高度至多为 $h$}，若 $|x|\le 2^h$，且 $x$ 写成既约分数后的正分母也不超过 $2^h$。例如 $-5/8$ 与 $8$ 的最小非负整数高度均为 $3$。以下记 $a_n=O(b_n)$ 表示存在常数 $C$，使充分大的 $n$ 均有 $|a_n|\le C b_n$，其中 $b_n>0$。
+本章在固定有限点集 $S$（$|S|\ge 2$）与选定标准基下，改在有限维\key{有理向量空间}（即向量坐标限定在有理数域 $\Q$ 中，张量限制所用的各顶点线性映射均取有理矩阵；矩阵乘法、按顶点作张量积以及张量直和的规则不变）中讨论张量，并先考察系数属于二进有理数集合 $\dyad$ 的张量。对二进有理数 $x\in\dyad$ 与实数 $h\ge 0$，称 $x$ 的\key{高度至多为 $h$}，若 $|x|\le 2^h$，且当 $x\ne 0$ 时将其写成既约分数后的正分母也不超过 $2^h$（特别地，零的高度至多为任意 $h\ge 0$）。例如，$-5/8$ 的绝对值不超过 $2^3$、既约分母为 $8=2^3$，而整数 $8$ 的绝对值为 $2^3$、分母为 $1\le 2^3$，因此二者的最小非负整数高度均为 $3$。下文对正数列 $b_n>0$，记 $a_n=O(b_n)$ 表示存在与 $n$ 无关的常数 $C>0$，使对所有充分大的 $n$ 均有 $|a_n|\le C b_n$。
 
 \begin{defn}[模比较，原论文定义 5.1]\label{def:mod}
-设 $S$ 为至少含两个点的有限集，$X,Y$ 为其上的二进有理张量。若对任意实数 $\eta>0$ 和任意正整数 $c$，所有充分大的正整数 $n$ 均存在正整数 $m_n\le2^{\eta n}$ 与一族二进有理矩阵 $M_{P,n}$，使得
+设 $S$ 为至少含两个点的有限集，$X,Y$ 为 $S$ 上固定标准基下的二进有理张量。若对任意实数 $\eta>0$ 和任意正整数 $c$，存在与 $n$ 无关的常数 $C>0$（可依赖 $X,Y,c,\eta$），使得对所有充分大的正整数 $n$，均存在正整数 $m_n\le 2^{\eta n}$ 与一族二进有理矩阵 $M_{P,n}$（$P\in S$）满足
 \[
- \begin{aligned}
- X^{\otimes n}&=P_n+G_n+L_n,\\
- P_n&=\left(\bigotimes_{P\in S}M_{P,n}\right)
-       \bigl((Y^{\otimes n})^{\oplus m_n}\bigr),\\
- (G_n)_{\mathbf i}&\in 2^{cn}\Z,\qquad
- \|L_n\|_\infty\le2^{-cn},
- \end{aligned}
+  \begin{aligned}
+    X^{\otimes n}&=P_n+G_n+L_n,\\
+    P_n&=\left(\bigotimes_{P\in S}M_{P,n}\right)
+          \bigl((Y^{\otimes n})^{\oplus m_n}\bigr),\\
+    (G_n)_{\mathbf i}&\in 2^{cn}\Z,\qquad
+    \|L_n\|_\infty\le 2^{-cn},
+  \end{aligned}
 \]
-且各矩阵元素的高度至多为 $Cn$，则记 $X\mres Y$。常数 $C$ 可依赖 $X,Y,c,\eta$，但与 $n$ 无关。
+且每个矩阵 $M_{P,n}$ 的全部元素高度均至多为 $Cn$，则记作 $X\mres Y$，称为 $X$ 在\mbox{\key{模比较}}意义下不超过 $Y$。
 \end{defn}
 
-若 $Y$ 在点 $P$ 处的空间为 $V_P$，$X$ 在该点的空间为 $U_P$，则 $M_{P,n}$ 的定义域是 $(V_P^{\otimes n})^{\oplus m_n}$，值域是 $U_P^{\otimes n}$。每次改变精度 $c$，均可重新选择映射。定义~\ref{def:two} 所要求的一次分解并不自动产生这些映射，尤其不能从 $\epsilon_n\to0$ 推出任意给定的指数精度。
+若 $Y$ 在顶点 $P$ 处的向量空间为 $V_P$、$X$ 在该点的向量空间为 $U_P$，则上述线性映射 $M_{P,n}$ 的定义域为 $(V_P^{\otimes n})^{\oplus m_n}$、值域为 $U_P^{\otimes n}$。需要强调两点：其一，每当改变精度速率 $c$ 或直和指数 $\eta$，均允许重新选择映射族 $M_{P,n}$ 与高度常数 $C$；其二，定义~\ref{def:two} 对单个 $n$（乃至使 $\epsilon_n\to 0$ 的一列分解）所作的双误差近似，并不能自动推出 $X\mres Y$，因为定义~\ref{def:mod} 要求对\emph{任意预先给定的}指数精度速率 $c$ 都成立。
 
-\section{两次近似的复合}
-\begin{prop}\label{pr:mod-trans}
-若 $X\mres Y$ 且 $Y\mres Z$，则 $X\mres Z$。
+\section{模比较的传递性}
+由于精度速率 $c$ 可以任意提高，在复合两次模比较时，只要先把内层近似的精度选得足以吸收外层映射造成的放大与分母损失，就能保证传递性成立。
+
+\begin{prop}[模比较的传递性]\label{pr:mod-trans}
+设 $X,Y,Z$ 为同一多点有限集 $S$ 上的二进有理张量。若 $X\mres Y$ 且 $Y\mres Z$，则 $X\mres Z$。
 \end{prop}
 \begin{proof}
-任取 $\eta>0$ 与正整数 $c$。先对 $X\mres Y$ 取参数 $\eta/2,c+1$，记其直和重数为 $m$，乘积映射为 $M$。对与 $Y^{\otimes n}$ 同形的数组 $A$，记
+任取 $\eta>0$ 与正整数 $c$。先对外层关系 $X\mres Y$ 取参数 $\eta/2$ 与 $c+1$，记相应的直和重数为 $m=m_n\le 2^{\eta n/2}$、乘积线性映射为 $M=\bigotimes_{P\in S}M_{P,n}$（各矩阵元素高度至多为 $C_1 n$），则对充分大的 $n$ 有
 \[
- F_n(A)=M(A^{\oplus m}).
+  X^{\otimes n}=M\bigl((Y^{\otimes n})^{\oplus m}\bigr)+G_n+L_n,
+  \qquad (G_n)_{\mathbf i}\in 2^{(c+1)n}\Z,
+  \qquad \|L_n\|_\infty\le 2^{-(c+1)n}.
 \]
-将同一 $A$ 放入 $m$ 个不相交的块是线性操作，故 $F_n$ 线性。若 $Y$ 的系数总数为 $D$，则每个输出系数至多是 $mD^n$ 项之和。每项乘数是 $|S|$ 个矩阵元素的乘积，其绝对值至多为 $2^{|S|Cn}$，分母整除 $2^{|S|\lceil Cn\rceil}$。二进分母的公分母可取其中最大的一个。因此存在固定正整数 $K$，使
+对任意与 $Y^{\otimes n}$ 同形的张量 $A$，定义算子
 \[
- \|F_n(A)\|_\infty\le2^{Kn}\|A\|_\infty,\qquad
- A_{\mathbf i}\in2^t\Z\ \Longrightarrow\
- F_n(A)_{\mathbf j}\in2^{t-Kn}\Z
+  F_n(A)=M(A^{\oplus m}).
 \]
-对所有坐标成立，第二式中 $t$ 为任意整数。
+在直和空间 $(V_P^{\otimes n})^{\oplus m}$ 中，用成对下标 $(a,\mathbf j_P)$（$a\in\{1,\ldots,m\}$ 表示所在直和块，$\mathbf j_P$ 表示 $V_P^{\otimes n}$ 的标准基下标）标记标准基；张量 $A^{\oplus m}$ 仅在所有顶点取同一个块号 $a$ 的位置上非零且等于 $A_{\mathbf j}$（这里 $\mathbf j=(\mathbf j_P)_{P\in S}$）。因此，按坐标展开乘积映射 $M$，输出张量 $F_n(A)$ 在下标 $\mathbf i=(\mathbf i_P)_{P\in S}$ 处的系数为
+\[
+  F_n(A)_{\mathbf i}
+  =\sum_{a=1}^m\sum_{\mathbf j}
+   \left(\prod_{P\in S}(M_{P,n})_{\mathbf i_P,\,(a,\mathbf j_P)}\right)A_{\mathbf j}.
+\]
+由此一眼可见 $F_n$ 关于 $A$ 是线性的。
 
-现在对 $Y\mres Z$ 取参数 $\eta/2,c+1+K$，将所得分解 $Y^{\otimes n}=P'_n+G'_n+L'_n$ 代入前一次近似。新的两项误差为 $G_n+F_n(G'_n)$ 与 $L_n+F_n(L'_n)$。前者逐项属于 $2^{(c+1)n}\Z$，后者逐项绝对值至多为 $2\cdot2^{-(c+1)n}\le2^{-cn}$。
+下面由该坐标公式直接估计 $F_n$ 对逐项最大范数和整除指数的影响。记 $D=D_Y$ 为 $Y$ 的系数总数，则 $\mathbf j$ 共有 $D^n$ 种取值，上式右端共有 $mD^n$ 项。由高度界 $C_1 n$，每项括号中 $|S|$ 个矩阵元素之积的绝对值至多为 $2^{|S|C_1 n}$，分母整除 $2^{|S|\lceil C_1 n\rceil}$；由于若干个 $2$ 的幂分母的公分母就是其中最大的一个，所有项的组合系数之共同分母也整除 $2^{|S|\lceil C_1 n\rceil}$。选取不依赖 $n$ 的正整数
+\[
+  K\ge\max\bigl\{\eta/2+\log D+|S|C_1,\;|S|(C_1+1)\bigr\}.
+\]
+因 $mD^n\cdot 2^{|S|C_1 n}\le 2^{(\eta/2+\log D+|S|C_1)n}\le 2^{Kn}$ 且 $|S|\lceil C_1 n\rceil\le |S|(C_1+1)n\le Kn$，对一切同形张量 $A$ 和任意整数 $t$ 均有
+\[
+  \|F_n(A)\|_\infty\le 2^{Kn}\|A\|_\infty,\qquad
+  A_{\mathbf j}\in 2^t\Z\ \Longrightarrow\
+  F_n(A)_{\mathbf i}\in 2^{t-Kn}\Z .
+\]
 
-最后，在外层每个块内施加一次内层映射，再与外层矩阵相乘，得到从 $Z^{\otimes n}$ 的至多 $2^{\eta n/2}2^{\eta n/2}$ 份直和出发的限制。新矩阵的每个元素都是至多 $2^{O(n)}$ 项之和，各项绝对值与共同分母均至多为 $2^{O(n)}$，故高度仍为 $O(n)$。两个参数已固定，取 $n$ 大到同时满足两次比较即可。
+现在对内层关系 $Y\mres Z$ 取参数 $\eta/2$ 与 $c+1+K$，记其直和重数为 $m'=m'_n\le 2^{\eta n/2}$、乘积映射为 $M'=\bigotimes_{P\in S}M'_{P,n}$（各矩阵元素高度至多为 $C_2 n$），对充分大的 $n$ 有 $Y^{\otimes n}=P'_n+G'_n+L'_n$，其中 $P'_n=M'\bigl((Z^{\otimes n})^{\oplus m'}\bigr)$，$(G'_n)_{\mathbf j}\in 2^{(c+1+K)n}\Z$ 且 $\|L'_n\|_\infty\le 2^{-(c+1+K)n}$。把该分解代入 $F_n(Y^{\otimes n})$ 并利用 $F_n$ 的线性性，得
+\[
+  X^{\otimes n}=F_n(P'_n)+\bigl(G_n+F_n(G'_n)\bigr)+\bigl(L_n+F_n(L'_n)\bigr).
+\]
+核验两项新误差：第一项 $G_n+F_n(G'_n)$ 逐项属于 $2^{(c+1)n}\Z+2^{(c+1+K)n-Kn}\Z=2^{(c+1)n}\Z\subseteq 2^{cn}\Z$；第二项满足
+\[
+  \|L_n+F_n(L'_n)\|_\infty
+  \le 2^{-(c+1)n}+2^{Kn}\cdot 2^{-(c+1+K)n}
+  =2\cdot 2^{-(c+1)n}\le 2^{-cn} .
+\]
+
+最后检查主项 $F_n(P'_n)$ 的映射结构与高度。将 $mm'$ 份直和 $(Z^{\otimes n})^{\oplus (mm')}$ 按每组 $m'$ 份分成 $m$ 组，视作 $\bigl((Z^{\otimes n})^{\oplus m'}\bigr)^{\oplus m}$。在每个顶点 $P\in S$，构造对角线上排布 $m$ 个相同子块 $M'_{P,n}$、其余位置为零的块对角矩阵 $(M'_{P,n})^{\oplus m}=\operatorname{diag}(M'_{P,n},\ldots,M'_{P,n})$：将其按顶点作张量积并作用在 $\bigl((Z^{\otimes n})^{\oplus m'}\bigr)^{\oplus m}$ 上，每组各自得到 $P'_n$，整体恰给出 $(P'_n)^{\oplus m}$。再左乘外层矩阵 $M_{P,n}$，令复合矩阵 $\widetilde M_{P,n}=M_{P,n}(M'_{P,n})^{\oplus m}$，便有
+\[
+  F_n(P'_n)=M\bigl((P'_n)^{\oplus m}\bigr)
+  =\left(\bigotimes_{P\in S}\widetilde M_{P,n}\right)\bigl((Z^{\otimes n})^{\oplus (mm')}\bigr).
+\]
+这里总直和重数满足 $mm'\le 2^{\eta n/2}\cdot 2^{\eta n/2}=2^{\eta n}$。记 $d_P=\dim V_P\ge 1$；因为块对角矩阵 $(M'_{P,n})^{\oplus m}$ 的每一列只在单个维数为 $d_P^n$ 的块内非零，所以 $\widetilde M_{P,n}$ 的每个元素都是 $d_P^n$ 个乘积之和，每项绝对值至多为 $2^{(C_1+C_2)n}$、共同分母整除 $2^{\lceil C_1 n\rceil+\lceil C_2 n\rceil}\le 2^{(C_1+C_2+2)n}$。于是每个元素的绝对值至多为 $d_P^n\,2^{(C_1+C_2)n}=2^{(\log d_P+C_1+C_2)n}$，取常数 $C=\max_{P\in S}\log d_P+C_1+C_2+2$（与 $n$ 无关），所有复合矩阵元素的高度均至多为 $Cn$。最后取 $n$ 充分大至同时满足外层与内层比较，即证 $X\mres Z$。
 \end{proof}
 
-\begin{exmp}[固定精度的局限]
-设 $F_n(A)=2^{-2n}A$，$G'_n=2^n I$。若只在内层要求 $c=1$，则 $F_n(G'_n)=2^{-n}I$ 不再满足原整除条件。若内层改取 $G'_n\in2^{3n}\Z$（逐项），则外层仍保有指数 $n$ 的整除性。证明中先选外层、再选内层的次序正是由这一损失决定的。
+\begin{exmp}[固定精度无法保证传递性]
+设外层映射为 $F_n(A)=2^{-2n}A$，内层整除误差为 $G'_n=2^n I$。若内层只满足固定速率 $c=1$，则经外层映射后变为 $F_n(G'_n)=2^{-n}I$，甚至不再是整数矩阵；若将内层精度提高到速率 $c=3$（即 $G'_n$ 逐项属于 $2^{3n}\Z$），则 $F_n(G'_n)$ 仍保有指数 $n$ 的整除性。命题~\ref{pr:mod-trans} 的证明必须先固定外层以确定损失常数 $K$、再选取内层速率 $c+1+K$，正是出于这一原因。
 \end{exmp}
 
-\section{割秩与模谱比较}
-\begin{prop}\label{pr:mod-rank}
-若 $X\mres Y$，则任一非平凡割的割秩均满足 $r_\cut(X)\le r_\cut(Y)$。
+\section{割秩单调性与模谱点}
+与普通渐近限制类似，模比较也保持每一个非平凡割的割秩单调不减。证明仍然沿用第十章“用奇偶性给出行列式下界、用列长积给出行列式上界”的思路，但此处不要求目标 $X$ 是共享指标之积，而是直接从 $X$ 的展平矩阵中截取一个满秩可逆子矩阵。
+
+\begin{prop}[模比较下的割秩单调性]\label{pr:mod-rank}
+设 $X,Y$ 为多点有限集 $S$ 上的二进有理张量。若 $X\mres Y$，则对 $S$ 的任意非平凡割 $\cut$，均有 $r_\cut(X)\le r_\cut(Y)$。
 \end{prop}
 \begin{proof}
-记 $r=r_\cut(X)$，$s=r_\cut(Y)$。假设 $r>s$，取 $\eta>0$ 使 $2^\eta s<r$。从 $X$ 的展平矩阵中取一个可逆 $r$ 阶子矩阵 $A$。按同一组行列下标取 $n$ 次幂所得的子矩阵为 $A^{\otimes n}$。对模比较的等式作相同截取，下标 $0$ 表示截取后的矩阵，故
+记 $r=r_\cut(X)$、$s=r_\cut(Y)$。反设 $r>s$（特别地 $r\ge 1$），任选实数 $\eta>0$ 使 $2^\eta s<r$。从 $X$ 沿割 $\cut$ 的展平矩阵 $X^{[\cut]}$ 中选取行标子集 $I$ 与列标子集 $J$，使截出的 $r\times r$ 子矩阵 $A$ 可逆。回忆第三章，$X^{\otimes n}$ 沿割 $\cut$ 的展平矩阵（经行列重排后）恰为 $n$ 重矩阵 Kronecker 积 $(X^{[\cut]})^{\otimes n}$；在其中仅保留由 $I$ 中元素组成的全部 $n$ 元行标组与由 $J$ 中元素组成的全部 $n$ 元列标组，所截出的 $r^n\times r^n$ 子矩阵恰为 $n$ 重 Kronecker 积 $A^{\otimes n}$。
+
+对定义~\ref{def:mod} 中 $X^{\otimes n}=P_n+G_n+L_n$ 的展平矩阵作相同位置截取（下标 $0$ 表示截出的 $r^n\times r^n$ 子矩阵）。由矩阵 Kronecker 积的乘法规则 $(M_1\otimes M_2)(N_1\otimes N_2)=(M_1N_1)\otimes(M_2N_2)$ 可知 $(A^{-1})^{\otimes n}A^{\otimes n}=I_{r^n}$，因此两端左乘 $(A^{-1})^{\otimes n}$ 得
 \[
- I_{r^n}=(A^{-1})^{\otimes n}(P_{n,0}+G_{n,0}+L_{n,0}).
+  I_{r^n}=(A^{-1})^{\otimes n}(P_{n,0}+G_{n,0}+L_{n,0}).
 \]
-此处 $A^{-1}$ 的分母未必是二的幂。取正整数 $u$ 使 $U=uA^{-1}$ 为整数矩阵，将上式乘以 $u^n$，得到
+由于 $A$ 为有理可逆矩阵，$A^{-1}$ 也是有理矩阵，但其分母未必是 $2$ 的幂。取正整数 $u$ 使 $U=uA^{-1}$ 为整数矩阵，并将 $u$ 的 $2$ 因子全部提出，写作 $u=2^v u'$（其中 $v\ge 0$ 为整数，$u'$ 为奇数）。上式两端同乘 $u^n$ 并移项，定义
 \[
- B=u^n I_{r^n}-U^{\otimes n}G_{n,0}
+  B=u^n I_{r^n}-U^{\otimes n}G_{n,0}
    =U^{\otimes n}P_{n,0}+U^{\otimes n}L_{n,0}.
 \]
-写 $u=2^v u'$，其中 $u'$ 为奇数。选 $c>v$，则 $2^{-vn}B$ 是模二同余于单位矩阵的整数矩阵，所以 $B$ 为非奇异整数矩阵，$|\det B|\ge1$。
+在定义~\ref{def:mod} 中选取满足
+\[
+  c>\max\bigl\{v,\;1+\log(r\|U\|_F)\bigr\}
+\]
+的固定正整数 $c$（注意 $U$ 为非零整数矩阵，故 $\|U\|_F\ge 1$）。考察矩阵 $2^{-vn}B=(u')^n I_{r^n}-2^{-vn}U^{\otimes n}G_{n,0}$：因 $u'$ 为奇数，$(u')^n$ 亦为奇数；又因 $c>v$，$(G_{n,0})_{ij}\in 2^{cn}\Z$ 保证 $2^{-vn}G_{n,0}$ 逐项属于 $2^{(c-v)n}\Z\subseteq 2\Z$，而 $U^{\otimes n}$ 为整数矩阵，故 $2^{-vn}B$ 是模 $2$ 同余于 $I_{r^n}$ 的整数矩阵。由此知 $\det(2^{-vn}B)$ 为奇数（非零整数），从而
+\[
+  |\det B|=2^{vn r^n}\bigl|\det(2^{-vn}B)\bigr|\ge 1 .
+\]
 
-设 $d=r^n$，$p=\rank(U^{\otimes n}P_{n,0})\le 2^{\eta n}s^n$。这里截取子矩阵与左乘均不增加秩，故 $p\le r_\cut(P_n)\le m_ns^n$。有理矩阵的非零子式在实数域上仍非零，因此改在实数域上计算不改变秩。在上述乘积矩阵的核内取 $d-p$ 个标准正交向量，补成 $\R^d$ 的标准正交基。以这些列向量组成正交矩阵 $V$，则 $|\det(BV)|=|\det B|$。对单位向量 $z$，由逐行使用 Cauchy 不等式可知 $\|Mz\|\le\|M\|_F$。又 $\|MN\|_F\le\|M\|_F\|N\|_F$，故在这些核向量上
+下面给出 $|\det B|$ 的上界以导出矛盾。记 $d=r^n$，$p=\rank(U^{\otimes n}P_{n,0})$。由于截取子矩阵与左乘矩阵均不增加秩，且由第五章例~\ref{ex:cut-point}（割秩作为谱点满足限制单调性、直和可加性与张量积可乘性）有 $r_\cut(P_n)\le m_n r_\cut(Y)^n=m_n s^n$，故
 \[
- \|Bz\|\le\|U\|_F^n r^n 2^{-cn}\le2^{-n},
+  p\le r_\cut(P_n)\le m_n s^n\le 2^{\eta n}s^n .
 \]
-最后一步只需预先再要求 $c\ge1+\log(r\|U\|_F)$。其余 $p$ 个向量上的像长至多为 $2^{Kn}$，因为固定 $c$ 后，由映射高度、$Y$ 的固定系数及指数规模的求和可知 $\|P_{n,0}\|_F\le 2^{O(n)}$。按命题~\ref{pr:minor-upper} 中的列长积估计，
+有理矩阵在 $\Q$ 上与在 $\R$ 上具有相同的非零子式，因而在实向量空间 $\R^d$ 中考察矩阵 $U^{\otimes n}P_{n,0}$ 时其秩仍为 $p$，核空间维数为 $d-p$。在 $\ker(U^{\otimes n}P_{n,0})\subset\R^d$ 中取一组标准正交基，再扩充为 $\R^d$ 的标准正交基，以这 $d$ 个列向量组成 $d$ 阶正交矩阵 $V$，则 $|\det(BV)|=|\det B|$。
+
+先用 Cauchy 不等式核验两条初等范数估计：对任意实矩阵 $M$ 与单位列向量 $z$，第 $i$ 个分量满足 $|(Mz)_i|^2\le(\sum_j M_{ij}^2)\|z\|^2=\sum_j M_{ij}^2$，对 $i$ 求和得 $\|Mz\|\le\|M\|_F$；把该式逐列应用于另一矩阵 $N$ 的各列并求平方和，即得 $\|MN\|_F\le\|M\|_F\|N\|_F$。据此估计 $BV$ 全部 $d$ 个列向量 $Bz$ 的长度：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item 对取自核空间的前 $d-p$ 个单位向量 $z$，有 $Bz=U^{\otimes n}L_{n,0}z$。因 $L_{n,0}$ 是 $r^n\times r^n$ 矩阵（共 $r^{2n}$ 个元素），有 $\|L_{n,0}\|_F\le r^n\|L_{n,0}\|_\infty\le r^n 2^{-cn}$，结合 $c\ge 1+\log(r\|U\|_F)$ 得
+  \[
+    \|Bz\|\le\|U^{\otimes n}\|_F\|L_{n,0}\|_F
+    \le\|U\|_F^n\,r^n\,2^{-cn}
+    =\bigl(r\|U\|_F\,2^{-c}\bigr)^n\le 2^{-n}.
+  \]
+  \item 对其余 $p$ 个单位向量 $z$，参数 $c$ 与 $\eta$ 均已固定。按命题~\ref{pr:mod-trans} 证明中对算子 $F_n$ 的估计，存在仅依赖 $X,Y,c,\eta$ 的常数 $K_0>0$ 使 $\|P_n\|_\infty\le 2^{K_0 n}\|Y^{\otimes n}\|_\infty=2^{K_0 n}\|Y\|_\infty^n$，故 $\|P_{n,0}\|_F\le r^n\|P_n\|_\infty\le\bigl(r\,2^{K_0}\max(1,\|Y\|_\infty)\bigr)^n$。于是存在与 $n$ 无关的常数 $K>0$，使这 $p$ 个向量均满足
+  \[
+    \|Bz\|\le\|U^{\otimes n}\|_F\|P_{n,0}\|_F+\|U^{\otimes n}\|_F\|L_{n,0}\|_F\le 2^{Kn}.
+  \]
+\end{itemize}
+对矩阵 $BV$ 应用命题~\ref{pr:minor-upper} 中的 Hadamard 列长积不等式，得
 \[
- 1\le|\det B|\le2^{Knp-n(d-p)}.
+  1\le|\det B|=|\det(BV)|\le(2^{Kn})^p(2^{-n})^{d-p}=2^{n\bigl((K+1)p-d\bigr)}.
 \]
-但 $p/d\le(2^\eta s/r)^n\to0$，右端最终小于 $1$，矛盾。
+然而 $p/d\le(2^\eta s/r)^n\to 0$（当 $n\to\infty$），因此当 $n$ 充分大时 $(K+1)p/d<1$，上式右端严格小于 $1$，矛盾。故必有 $r\le s$。
 \end{proof}
 
-原论文引理~5.2 还证明，模比较与直和、张量积相容，包含有理系数的精确限制，并可借助清除分母把关系推广到有理张量。具体地，取正整数 $a,b$ 使 $aX,bY$ 有整系数，规定 $X\mres Y$ 当且仅当 $aX\mres bY$。更换分母所得的两个代表互为有理限制，故此规定与选择无关。以下引用该引理的这些结论。
+原论文引理~5.2 进一步证明，模比较 $\mres$ 与直和、张量积均相容，包含全部有理系数的精确限制，并且可以借助清除分母把该关系从二进有理张量推广到任意有理张量：对任意有理张量 $X,Y$，任取正整数 $a,b$ 使 $aX$ 与 $bY$ 均具有整系数，规定 $X\mres Y$ 当且仅当 $aX\mres bY$（若换用另一组正整数 $a',b'$，在一个顶点上乘以有理数 $a'/a$、其余顶点取恒等映射即得 $a'X$ 与 $aX$ 互为精确有理限制，由引理~5.2 与传递性可知该规定与 $a,b$ 的选取无关）。以下引用该引理的这些性质。
 
 \begin{defn}[模谱点]
-在有理向量空间上使用第五章的谱点公理，并要求 $X\mres Y$ 时 $\varphi(X)\le\varphi(Y)$，所得的谱点称为模谱点。
+设 $S$ 为至少含两个点的有限集。定义在 $S$ 上全体有理张量（等价类）上的非负实值函数 $\varphi$，若满足 $\varphi(0)=0$、$\varphi(\oneS)=1$，对有理张量的直和可加、对张量积可乘（即在有理向量空间上满足第五章定义~\ref{def:point} 的谱点公理），并且对模比较保持单调（即 $X\mres Y$ 时必有 $\varphi(X)\le\varphi(Y)$），则称 $\varphi$ 为 $S$ 上的\key{模谱点}。
 \end{defn}
-命题~\ref{pr:mod-rank} 说明每个非平凡割的割秩都是模谱点。原论文引理~5.3 证明，对至少含两个点的固定点集上的有理张量 $X,Y$，有 $X\mres Y$ 当且仅当上述不等式对所有模谱点成立。此处引用这一比较定理。它与第六章的谱刻画所用的比较关系和谱点集合均有区别。
+
+命题~\ref{pr:mod-rank} 说明，每一个非平凡割的割秩 $r_\cut$ 都是模谱点。此外，原论文引理~5.3 证明了与第六章定理~\ref{thm:comparison} 对应的模谱比较定理：对固定多点集 $S$ 上的任意有理张量 $X,Y$，成立 $X\mres Y$ 当且仅当对 $S$ 上的每一个模谱点 $\varphi$ 均有 $\varphi(X)\le\varphi(Y)$。本讲义直接引用这一刻画（第四篇将用它把正方形的距离条件转化为二值线的近似替换）。注意，此处与第六章的渐近谱刻画相比，不仅标量域改为 $\Q$、比较关系由精确渐近限制 $\asres$ 换为双误差模比较 $\mres$，所考察的谱点集合也相应地缩小为模谱点全体。
 
 \problems
 \begin{tasks}
-\item 设 $F_n(x)=2^{2n}x$。分别计算 $F_n$ 对逐项误差上界和整除指数的影响，并说明内层精度取 $c+2$ 为何足够。
-\item 设 $S$ 只有两点，$X,Y$ 为有理矩阵。证明 $X\mres Y$ 当且仅当 $\rank X\le\rank Y$。
+\item 设外层线性映射为 $F_n(x)=2^{2n}x$。分别计算 $F_n$ 对逐项最大误差上界与整除指数的影响，并说明在证明传递性时为何将内层精度取为 $c+2$ 就足够（不计外层误差的合并系数）。
+\item 设点集 $S$ 仅含两个点，$X,Y$ 为其上的有理矩阵。证明 $X\mres Y$ 当且仅当 $\rank X\le\rank Y$。
 \end{tasks}
