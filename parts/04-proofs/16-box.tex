@@ -1,124 +1,241 @@
 \chapter{两次截断与平面双误差不等式}
-\section{固定重数的排列数}
-设 $t$ 个位置分别填入 $Z,L,G$ 三个符号，出现次数为 $m_Z,m_L,m_G$，记 $p_i=m_i/t$。定义比例向量 $p$ 的\key{熵}
+\section{固定重数的排列数与精细估计}
+设将三个符号 $Z,L,G$ 填入 $t$ 个排成一列的位置，要求它们分别恰好出现 $m_Z,m_L,m_G$ 次（$m_Z+m_L+m_G=t$），记各符号所占比例为 $p_i=m_i/t$（$i=Z,L,G$），构成比例向量 $p=(p_Z,p_L,p_G)$。定义比例向量 $p$ 的\key{熵}为
 \[
- \ent(p)=-\sum_{i=Z,L,G}p_i\log p_i,\qquad 0\log0=0.
+  \ent(p)=-\sum_{i=Z,L,G}p_i\log p_i,
 \]
-零点的规定取自右极限。将 $(p_Z+p_L+p_G)^t=1$ 展开，具有指定重数的 $M$ 个乘积合计为 $M\prod_{i:m_i>0}p_i^{m_i}$，不超过 $1$。取对数得 $\log M\le t\ent(p)$。函数 $-x\log x$ 在 $x>0$ 的二阶导数为 $-1/(x\ln2)$，故在 $[0,1]$ 上为凹函数。因而若若干比例向量的平均为 $\bar p$，则其熵的平均至多为 $\ent(\bar p)$。将三个分量轮换后取平均，便得 $\ent(p)\le\ent(1/3,1/3,1/3)=\log3$。
+并按右极限 $\lim_{x\to 0^+}x\log x=0$ 约定 $0\log 0=0$。记具有指定重数 $(m_Z,m_L,m_G)$ 的不同排列总数为 $M$。将恒等式 $(p_Z+p_L+p_G)^t=1$ 按多项式展开，各项均非负，其中具有指定重数的 $M$ 个乘积之和恰为 $M\prod_{i:m_i>0}p_i^{m_i}\le 1$；两端取以 $2$ 为底的对数得 $\log M+\sum_{i:m_i>0}m_i\log p_i\le 0$，代入 $m_i=tp_i$ 并移项，立得排列数上界
+\[
+  \log M\le t\ent(p).
+\]
+此外，一元函数 $f(x)=-x\log x$ 在 $x>0$ 处的二阶导数为 $f''(x)=-1/(x\ln 2)<0$，故 $f$ 在 $[0,1]$ 上是凹函数。因此熵 $\ent(p)$ 对比例向量 $p$ 满足凹性：若若干比例向量的算术平均为 $\bar p$，则它们熵的算术平均至多为 $\ent(\bar p)$。特别地，把 $(p_Z,p_L,p_G)$ 的三个分量作三次轮换后取平均，平均向量为 $(1/3,1/3,1/3)$，从而对任意比例向量均有 $\ent(p)\le\ent(1/3,1/3,1/3)=\log 3$。
+
+借助熵函数，可以将第十二章的定理~\ref{thm:two} 加强为以下更为精细的平面双误差不等式。
 
 \begin{thm}[平面上的精细估计，原论文定理 8.1 的二进情形]\label{thm:fine}
-沿用定理~\ref{thm:two} 的假设与记号，写 $w=w(Y)$，
-$K_U=\max(0,\price(U)-w)$，规定 $K_0=0$。则
+沿用第十二章定理~\ref{thm:two} 的全部假设与记号（特别地，$Y$ 为有限点集 $S\subset\R^2$ 上的共享指标之积，$Y=Z+G+L$ 满足定义~\ref{def:two}，$\alpha=\log(1+3\epsilon)$，$\beta=b/(b+q)$，$\theta=1-\alpha-\beta>0$）。记 $w=w(Y)$，并对任意与 $Y$ 同形的张量 $U$ 定义 $K_U=\max\bigl(0,\price(U)-w\bigr)$（约定 $K_0=0$）。则成立
 \begin{equation}\label{eq:fine}
- \theta(w-\price(Z))\le
- \alpha K_L+\beta K_G+\Delta(S)\ent(\theta,\alpha,\beta).
+  \theta\bigl(w-\price(Z)\bigr)
+  \le\alpha K_L+\beta K_G+\Delta(S)\ent(\theta,\alpha,\beta).
 \end{equation}
 \end{thm}
 
-先假设每个共享指标都至少涉及两点且至少取两个值。以下各节给出证明。反设式~\eqref{eq:fine} 不成立，则 $d=w-\price(Z)>0$，由 $\epsilon<1$ 知 $Z\ne0$。选取
-\[
- \ell>\alpha,\qquad u>\beta,\qquad \ell+u<1 .
-\]
-稍后将使 $\ell,u$ 分别充分接近 $\alpha,\beta$。对 $Z,L,G$ 的非零项取式~\eqref{eq:probe} 中共同的 $W$，对 $J=D_S(2)$ 另取 $W_0$，误差均为 $\delta>0$。在上一章的网络中使用
-\[
- Y_*=Y\otimes W\otimes W_0^{\otimes2},\qquad
- w_*=w+w(W)+2w(W_0).
-\]
-每份只展开 $Y$，所附的线在各项中保持不变。
+我们先假定 $Y$ 中的每一个共享指标 $D_{I_\nu}(d_\nu)$ 都至少涉及两个顶点（$|I_\nu|\ge 2$）且至少取两个值（$d_\nu\ge 2$），在第~\ref{sec:singleton}~节再处理其余退化情形。以下各节采用反证法证明式~\eqref{eq:fine}。
 
-\section{带符号置换与范数误差}
-先展开 $Y=(Y-L)+L$。在每个槽位独立地等可能选取带符号置换，配对的两端也分别选取。记 $\mathbb E$ 为对这些有限选择取算术平均。选定后，同一槽位在各展开项中使用同一映射。固定一个允许的方向，按上一章的次序将每张表写成由输入到输出的矩阵 $V$。每个中心的每份 $Y_*$ 或其替换项均作为一张完整的表，输入是全部 $(\nu,x_\nu)$ 的联合下标，输出是其余槽位。输入维数为 $\prod_\nu d_\nu=\|Y_*\|_F^2$，无须将 $L$ 分解为各指标上的张量积。由投影次序，前面各步未使用本表的置换。对任一表，设其列数为 $d_{\rm in}$，变换后的矩阵为 $\widetilde V$。以星号表示共轭转置，有
+反设式~\eqref{eq:fine} 不成立。由于右端非负且 $\theta>0$，左端必严格为正，故 $d=w-\price(Z)>0$。又 $\theta>0$ 推出 $\alpha<1$，即 $\epsilon<1/3<1$，由第九章可知 $Z\ne 0$。因 $\alpha+\beta=1-\theta<1$，可以选取两个实数截断阈值 $\ell,u$ 满足
 \[
- \mathbb E(\widetilde V^*\widetilde V)
-       =\frac{\|V\|_F^2}{d_{\rm in}}I .
+  \ell>\alpha,\qquad u>\beta,\qquad \ell+u<1
 \]
-事实上，输出端置换与符号保持内积。两个不同输入组至少有一个分量不同，在该分量上将其中一个基向量的符号反转，内积随之反号，故非对角元的平均为零。各输入组可由逐槽位置换互相转化，对角元平均相同，其和为 $\|V\|_F^2$。
+（稍后将使 $\ell,u$ 分别充分接近 $\alpha,\beta$）。任取待定的小正数 $\delta>0$，两次应用第十五章的辅助线引理~\eqref{eq:probe}：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item 对 $Z,L,G$ 中的所有非零张量，将各自所得辅助线取张量积，得到一组共同的二值线张量积 $W$，使每个 $A\in\{Z,L,G\}$ 在一切不增距像上均满足 $H(A)+H(W)\le\price(A)+w(W)+\delta$（若 $L=0$ 或 $G=0$，左端为 $-\infty$，不等式自动成立）；
+  \item 记 $D_0=D_S(2)$ 为 $S$ 上的二值共享指标（注意到 $\price(D_0)=\Delta(S)$），另取一组二值线张量积 $W_0$，使一切不增距像上均有 $H(D_0)+H(W_0)\le\Delta(S)+w(W_0)+\delta$（这是为了避免在一般不增距像上，$H(D_0)$ 仅能由生成树长度控制而超出 $\Delta(S)$）。
+\end{itemize}
+将目标张量扩充为共享指标之积
+\[
+  Y_*=Y\otimes W\otimes W_0^{\otimes 2},
+  \qquad w_*=w(Y_*)=w+w(W)+2w(W_0),
+\]
+记 $Y_*$ 所涉及的全部互异平面点（包含 $S$ 以及辅助线 $W,W_0$ 引入的辅助点）的总数为 $r$，并将 $Y_*$ 代入第十五章的格点盒网络（含 $t=R^3$ 个独立格点盒，共 $n=tR^r=RN$ 份 $Y_*$）。在展开每一份 $Y_*$ 时，只对因子 $Y$ 施加分解 $Y=(Y-L)+L$ 或 $Y=Z+G+L$，所附加的辅助线 $W\otimes W_0^{\otimes 2}$ 在所有展开项中均保持原样不变。
 
-若前面各步得到矩阵 $U$，下一步还保留若干未作用的槽位，则将上式与这些槽位的恒等矩阵作张量积。固定 $U$ 后对下一步取平均，逐列计算得
-\[
- \mathbb E\|(\widetilde V\otimes I)U\|_F^2
-       =\frac{\|V\|_F^2}{d_{\rm in}}\|U\|_F^2 .
-\]
-同余表与原来的 $Y_*$ 对每个输入恰有一次补全，故此比值为 $1$。由范数乘法公式，换成 $Y-L$ 或 $L$ 并保留附加线后，比值分别至多为 $(1+\epsilon)^2$ 与 $\epsilon^2$。
+\section{随机带符号置换与范数误差的第一次截断}
+如果在格点盒网络中直接展开 $Y=(Y-L)+L$ 并逐项估计收缩后的范数，不同输入之间的交叉项可能在多步乘法中彼此叠加放大。为了消除交叉项的干扰，我们对网络中每张表的每一个槽位独立地施加随机带符号置换，使交叉项在平均意义下完全抵消，从而把连续收缩的 Frobenius 范数平方化为各步比值的精确乘积。
 
-从输入组上的 $2^A$ 阶单位矩阵开始，逐步取平均。含 $j$ 份 $L$ 的任一指定项 $U_j$ 满足
-\[
- \mathbb E\|U_j\|_F\le(\mathbb E\|U_j\|_F^2)^{1/2}
- \le 2^{A/2}(1+\epsilon)^{n-j}\epsilon^j .
-\]
-第一步用了有限和的 Cauchy 不等式。记 $j>\ell n$ 的所有项之和为 $L'$，用 $1\le2^{j-\ell n}$ 得
-\[
- \begin{aligned}
- \mathbb E\|L'\|_F
- &\le2^{A/2-\ell n}\sum_{j=0}^n\binom nj(1+\epsilon)^{n-j}(2\epsilon)^j\\
- &=2^{A/2-(\ell-\alpha)n}.
- \end{aligned}
-\]
-至少有一种选择不超过这个平均上界。固定这样的选择。由 $A=O(N)$、$n=RN$，充分大的 $R$ 使 $\|L'\|_\infty\le2^{-(\ell-\alpha)n/2}$。虽然这里只沿一个方向计算范数，上一章的唯一补全性质对每个允许的方向仍成立。
+先在全部 $n$ 份 $Y_*$ 中展开 $Y=(Y-L)+L$。对网络中每张表（包括每张同余表和每份 $Y_*$），在其各个槽位上独立且等可能地选取一个带符号置换线性映射 $e_i\mapsto s_i e_{\tau(i)}$（对维数为 $d$ 的槽位，置换 $\tau$ 有 $d!$ 种、符号组有 $2^d$ 种，共 $2^d d!$ 种等可能选择），并将各槽位映射的张量积作用在该张量上；即使两个槽位将要配对收缩，也对配对的两端分别独立选取，从而使每张表的输入端变换独立于此前所有表的变换。全部槽位的所有可能选择构成一个有限集，记 $\mathbb E$ 表示对这组有限选择取等权算术平均。一旦选定一组置换，同一槽位在展开式的各个项中均使用这同一个带符号置换，故收缩的多重线性性完全保持。
 
-\section{整除指数与保留项}
-在剩下的项中展开 $Y-L=Z+G$。含 $k$ 份 $G$ 的每个系数乘积均属于 $2^{kq-(n-k)b}\Z$，因为 $Z,L$ 的分母均整除 $2^b$，同余表与带符号置换均为整系数。当 $k>un$ 时，
-\[
- kq-(n-k)b>n\bigl(uq-(1-u)b\bigr)>0 ,
-\]
-最后一步等价于 $u>\beta$。记这些项之和为 $G'$，其余项之和为 $B'$。边界张量满足 $B=B'+G'+L'$。取
-\[
- \lambda_N=R\min\{(\ell-\alpha)/2,\,uq-(1-u)b\}.
-\]
-则 $\lambda_N\to\infty$，两项误差均达到定理~\ref{thm:flux} 的精度。又 $2^{bn}L'$ 有整系数，且 $N=R^{r+2}$，故 $\log(2+bn)=O(\log N)=o(N)$。
+为了计算 Frobenius 范数，任选一个第十五章允许的单位方向 $g$。在每个独立格点盒内，把格点 $y$ 处的第 $\nu$ 类同余表排在格点 $y-e_{x_\nu}$ 的正前方，并按 $\Phi(\cdot)\cdot g$ 递减排列所有格点；由此对每个格点中心 $o$，送入 $o$ 的全部同余表都在 $o$ 之前完成，接收 $o$ 输出的全部同余表都在 $o$ 之后。按这一无环次序依次执行整张网络的收缩时，每一张同余表，以及每个格点中心 $o$ 处的一整份 $Y_*$（或其替换项 $(Y-L)\otimes W\otimes W_0^{\otimes 2}$、$L\otimes W\otimes W_0^{\otimes 2}$），都各自视为一个从其输入槽位映向其输出槽位的线性映射（矩阵）$V$。特别地，对格点中心 $o$ 处的整份张量，将其所有 $(\nu,x_\nu)$ 槽位的联合下标作为输入（输入维数为 $d_{\rm in}=\prod_\nu d_\nu=\|Y_*\|_F^2$），将其余全部槽位的联合下标作为输出——由于把整份 $Y_*$ 作为单个矩阵整体处理，因此无须要求 $L$ 按各个共享指标分解为张量积。
 
-\section{同一格点上的求和代价}
-先固定每个格点中心 $o$ 的 $t$ 份张量中三种符号的重数。在进行任何配对以前，可分别在每个中心对所有排列求和，再将所得各和收缩。因为收缩对各因子分别线性，展开这些和恰好逐项恢复指定重数下的所有项。
-
-先按缩小前的距离计算。固定一个不增距像，记本中心的比例为 $p$。由式~\eqref{eq:probe}，任一排列连同 $t$ 份 $W$ 的值至多为
+对任意一步的表矩阵 $V$（列数为 $d_{\rm in}$），记在输入与输出各槽位施加独立随机带符号置换后的矩阵为 $\widetilde V=P_{\rm out}V P_{\rm in}$（这里 $P_{\rm out}$ 为输出端各槽位带符号置换矩阵的张量积，$P_{\rm in}$ 为输入端各槽位带符号置换矩阵之张量积的转置；因单个槽位的带符号置换集合对转置封闭，$P_{\rm in},P_{\rm out}$ 均是服从独立均匀分布的实正交矩阵）。以星号表示矩阵的共轭转置（对实矩阵即普通转置），以 $\Tr(\cdot)$ 表示方阵的迹（主对角元素之和），我们证明恒等式
 \[
- t\bigl(w+w(W)-p_Zd+p_LK_L+p_GK_G+\delta\bigr).
+  \mathbb E\bigl(\widetilde V^*\widetilde V\bigr)=\frac{\|V\|_F^2}{d_{\rm in}}\,I_{d_{\rm in}}.
 \]
-带符号置换可逆，故不影响各项的谱值。附加线在各排列中相同，可提到求和号外。对原槽位的 $M$ 个排列求和，由式~\eqref{eq:spectral-sum}，附加值至多为 $H(J)\log M$。若若干点重合，先在像点处分组，$J$ 在同一点重复的基向量 $e_i^{\otimes a}$ 可与 $e_i$ 互相线性映射，故仍给出相同的附加值。若只有一个像点，附加值为零。
+事实上，输出端实正交矩阵 $P_{\rm out}$ 满足 $P_{\rm out}^*P_{\rm out}=I$，故 $\widetilde V^*\widetilde V=P_{\rm in}^*(V^*V)P_{\rm in}$ 只依赖输入端各槽位的带符号置换。对任意两个不同的输入下标组 $\mathbf a\ne\mathbf b$，设它们在第 $s$ 个输入槽位上分别取不同下标 $a_s\ne b_s$；仅翻转该槽位上对应 $a_s$ 的那一个基向量的符号、保持 $b_s$ 及其他基向量不变（这是全部带符号置换集合上的一个一一对应），则列向量 $P_{\rm in}e_{\mathbf a}$ 反号而 $P_{\rm in}e_{\mathbf b}$ 不变，于是 $\widetilde V^*\widetilde V$ 的 $(\mathbf a,\mathbf b)$ 元素反号，因此所有非对角元的算术平均均为零。对角元方面，逐槽位施加置换可以把任意输入下标组映为另一任意输入下标组，故全部 $d_{\rm in}$ 个对角元的平均完全相同；又因为 $\Tr(\widetilde V^*\widetilde V)=\|\widetilde V\|_F^2=\|V\|_F^2$ 在任意带符号置换下不变，每个对角元的平均必等于 $\|V\|_F^2/d_{\rm in}$。
 
-令 $v=(\log M)/t\le\ent(p)<2$。将这笔附加值与 $2t$ 份 $W_0$ 一起估计，除以 $t$ 得
+沿 $\Phi(o)\cdot g$ 递减的无环次序逐步执行收缩时，每张表的输入槽位均来自此前已经生成的中间槽位或最初的边界输入 $I_g$，输出则成为新的中间槽位或最终的边界输出；对每对已配对槽位施加映射 $e_i\otimes e_j\mapsto\delta_{ij}$，恰好对应把当前表的矩阵乘在前一步所得矩阵的左侧。设此前各步的收缩已经给出了一个矩阵 $U$（将 $2^A$ 维边界输入空间映向当前步骤结束后仍保留的中间与输出槽位），下一步的表矩阵 $\widetilde V$ 仅作用在其中一部分槽位上，其余槽位保持恒等映射，故下一步整体左乘矩阵 $\widetilde V\otimes I$。由于按无环次序每张表仅经过一次，本步的随机带符号置换完全独立于 $U$。固定 $U$ 后对本步取平均，对 $U$ 的每一列向量 $u$ 有
 \[
- \begin{aligned}
- vH(J)+2H(W_0)
- &=v(H(J)+H(W_0))+(2-v)H(W_0)\\
- &\le 2w(W_0)+\ent(p)(\Delta(S)+\delta).
- \end{aligned}
+  \mathbb E\bigl\|(\widetilde V\otimes I)u\bigr\|^2
+  =u^*\,\mathbb E\bigl((\widetilde V^*\widetilde V)\otimes I\bigr)\,u
+  =\frac{\|V\|_F^2}{d_{\rm in}}\,\|u\|^2,
 \]
-这就说明添入两份 $W_0$ 已经足够。
+对 $U$ 的全部列求和，再对此前各步的带符号置换取算术平均，即得递推公式
+\[
+  \mathbb E\bigl\|(\widetilde V\otimes I)U\bigr\|_F^2
+  =\frac{\|V\|_F^2}{d_{\rm in}}\,\mathbb E\|U\|_F^2 .
+\]
+现在逐类计算比值 $\|V\|_F^2/d_{\rm in}$：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item 对每张同余表以及原来的 $Y_*$，每个输入下标组恰有唯一一个非零输出（系数为 $1$），故 $\|V\|_F^2=d_{\rm in}$，比值恰为 $1$；
+  \item 当某份 $Y_*$ 中的 $Y$ 替换为 $Y-L$（保留 $W\otimes W_0^{\otimes 2}$）时，由 Frobenius 范数的乘法公式与三角不等式，
+  \[
+    \frac{\|V\|_F^2}{d_{\rm in}}
+    =\frac{\|Y-L\|_F^2\,\|W\otimes W_0^{\otimes 2}\|_F^2}{\|Y\|_F^2\,\|W\otimes W_0^{\otimes 2}\|_F^2}
+    =\frac{\|Y-L\|_F^2}{\|Y\|_F^2}
+    \le(1+\epsilon)^2 ;
+  \]
+  \item 同理，当 $Y$ 替换为 $L$ 时，比值满足 $\|V\|_F^2/d_{\rm in}=\|L\|_F^2/\|Y\|_F^2\le\epsilon^2$。
+\end{itemize}
 
-记各中心的平均比例仍为 $p$。对所有中心求和，利用熵的凹性，再按实际距离除以 $R$。因 $n/R=N$，上一章的收缩上界给出指定重数下的统一上界
+从边界输入上的 $2^A$ 阶单位矩阵出发（由第十五章知 $2^A=\prod_{j\in I_g}d_j$ 是正整数，该单位矩阵的 Frobenius 范数平方为 $2^A$），沿上述无环次序逐步相乘并取平均。对展开式中任意一个指定的单项 $U_j$（其中恰有 $j$ 份取 $L$，其余 $n-j$ 份取 $Y-L$），由有限和的 Cauchy 不等式 $\mathbb E\|U_j\|_F\le(\mathbb E\|U_j\|_F^2)^{1/2}$ 得到
+\[
+  \mathbb E\|U_j\|_F\le 2^{A/2}(1+\epsilon)^{n-j}\epsilon^j .
+\]
+执行\key{第一次截断}：把所有满足 $j>\ell n$ 的展开项之和记为 $L'$。对每个这样的 $j$ 均有 $1<2^{j-\ell n}$；结合范数的三角不等式、二项式定理以及 $\alpha=\log(1+3\epsilon)$，得
+\[
+  \begin{aligned}
+    \mathbb E\|L'\|_F
+    &\le\sum_{j>\ell n}\binom{n}{j}2^{A/2}(1+\epsilon)^{n-j}\epsilon^j\\
+    &\le 2^{A/2-\ell n}\sum_{j=0}^n\binom{n}{j}(1+\epsilon)^{n-j}(2\epsilon)^j\\
+    &=2^{A/2-\ell n}(1+3\epsilon)^n
+     =2^{A/2-(\ell-\alpha)n}.
+  \end{aligned}
+\]
+既然这一有限算术平均不超过 $2^{A/2-(\ell-\alpha)n}$，就必存在至少一组带符号置换的选择使 $\|L'\|_F\le 2^{A/2-(\ell-\alpha)n}$。从此固定这一组带符号置换。由第十五章可知 $A=O(N)$ 而 $n=RN$，且 $\ell-\alpha>0$，故当 $R$ 充分大时有 $A/2\le(\ell-\alpha)n/2$，从而
+\[
+  \|L'\|_\infty\le\|L'\|_F\le 2^{-(\ell-\alpha)n/2}.
+\]
+需要强调的是，虽然此处只选定了一个方向 $g$ 来估算 $\|L'\|_F$，但由第十五章第四节可知，固定这组带符号置换后，边界张量 $B$ 在\emph{每一个}允许方向上仍保持 $\{0,1,-1\}$ 系数与唯一的确定指标补全性质。
+
+\section{整除指数与第二次截断}
+在第一次截断后留下的所有项（满足 $j\le\ell n$）中，将每一份 $Y-L$ 进一步展开为 $Y-L=Z+G$。于是留下的总和变为各份分别取 $Z,G,L$ 所得项之和。考察其中一个含 $k$ 份 $G$ 与 $n-k$ 份 $Z$ 或 $L$ 的单项：由于 $G$ 逐项属于 $2^q\Z$，$Z$ 与 $L=Y-Z-G$ 均逐项属于 $2^{-b}\Z$，而所有辅助线、同余表及带符号置换均为整系数，因此收缩求和中的每一个乘积项都属于 $2^{kq-(n-k)b}\Z$。
+
+执行\key{第二次截断}：将其中满足 $k>un$ 的所有项之和记为 $G'$，将其余同时满足 $j\le\ell n$ 且 $k\le un$ 的保留项之和记为 $B'$。由此得到边界张量的分解 $B=B'+G'+L'$。当 $k>un$ 时，由 $q+b>0$ 及 $u>\beta=b/(b+q)$ 可知
+\[
+  kq-(n-k)b=k(q+b)-nb>n\bigl(u(q+b)-b\bigr)=n\bigl(uq-(1-u)b\bigr)>0.
+\]
+令
+\[
+  \lambda_N=R\min\bigl\{(\ell-\alpha)/2,\;uq-(1-u)b\bigr\}.
+\]
+因 $n=RN$，于是 $\|L'\|_\infty\le 2^{-\lambda_N N}$；同时整数 $kq-(n-k)b$ 严格大于 $\lambda_N N$，故必不小于 $\lceil\lambda_N N\rceil$，从而 $G'_{\mathbf i}\in 2^{\lceil\lambda_N N\rceil}\Z$。当 $R\to\infty$ 时显然有 $\lambda_N\to\infty$。另外，因 $Z,L$ 均逐项属于 $2^{-b}\Z$ 且 $G$ 为整系数，故 $Y-L=Z+G$ 与 $L$ 均逐项属于 $2^{-b}\Z$，将全部 $n$ 份各乘以 $2^b$ 即消去一切分母，从而 $2^{bn}L'$ 为整数张量；取 $h_N=bn$，结合 $N=R^{r+2}$ 与 $n=R^{r+3}$ 可知
+\[
+  \log(2+h_N)=\log(2+bR^{r+3})=O(\log R)=O(\log N)=o(N).
+\]
+这就验证了定理~\ref{thm:flux} 对两类误差及分母的全部条件。
+
+\section{同一格点中心上的求和代价}
+接下来为保留项之和 $B'$ 建立统一上界。在 $t=R^3$ 个独立格点盒中，对应同一个格点中心 $o\in[R]^r$ 处共有 $t$ 份张量（每个格点盒各贡献一份）。先为每个格点中心 $o\in[R]^r$ 分别固定这 $t$ 份张量中 $Z,L,G$ 三种符号的重数三元组 $\mathbf m(o)=(m_Z(o),m_L(o),m_G(o))$，记对应的比例向量为 $p(o)=\mathbf m(o)/t$，并把所有实现这一重数分布的保留项之和记为 $B'_{\mathbf m}$。
+
+关键的代数观察在于：张量网络的收缩对各个因子分别线性；因此在执行任何配对收缩之前，可以先在每一个格点中心 $o$ 处，把该中心这 $t$ 份张量在固定重数 $\mathbf m(o)$ 下的全部 $M_o$ 种排列预先相加，再将各个中心所得的和连同所有同余表一起收缩。将收缩按多重线性性展开，恰好逐项恢复 $B'_{\mathbf m}$。
+
+我们先在按 $1/R$ 缩小\emph{之前}的原始几何位置上，估计单个格点中心 $o$ 处上述和的统一上界。注意到在全部 $t$ 个独立格点盒中，对应同一个格点中心 $o$ 的 $t$ 份张量位于完全相同的平面点集上，且每份已施加的固定带符号置换之张量积构成可逆乘积映射，不改变谱值。任取一个从该中心所涉点集到普通复谱空间的不增距映射 $f$，简记 $p=p(o)$、$M=M_o$。对重数 $(m_Z,m_L,m_G)$ 的每一种排列 $\omega$，记这 $t$ 份分别取自 $Z,L,G$ 的张量（不含辅助线，全部槽位仅位于点集 $S$ 上）的张量积为 $T_\omega$，它们都定义在同一点集 $S$ 上且属于同一个张量积空间。在全部 $M$ 种排列中，所附加的辅助线 $W^{\otimes t}\otimes W_0^{\otimes 2t}$ 完全相同，因而可以提到求和号之外，使中心 $o$ 处的和写为 $\bigl(\sum_\omega T_\omega\bigr)\otimes W^{\otimes t}\otimes W_0^{\otimes 2t}$。
+
+先估计在像点集 $U=f(S)$ 上对这 $M$ 个张量 $T_\omega$ 求和所产生的附加谱值：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item 若 $|U|\ge 2$，则 $H_U=a_U\log\varphi_U$，其中 $a_U=H_U(D_U(2))$。由第五章的求和估计~\eqref{eq:spectral-sum}，对 $M$ 项求和至多使谱值增加 $H_U(D_U(2))\log M$。考虑安置在像点集 $f(S)$ 上的 $D_0=D_S(2)$：若像点 $u\in U$ 恰好有 $a\ge 1$ 个原像点属于 $S$，则 $D_0$ 在 $u$ 处携带的基向量为 $e_i^{\otimes a}$（$i=0,1$）。在每个 $u\in U$ 处，线性映射 $e_i^{\otimes a}\mapsto e_i$（其余混合基向量映为零）将 $D_0$ 限制为 $D_U(2)$，而线性映射 $e_i\mapsto e_i^{\otimes a}$ 又将 $D_U(2)$ 限制回 $D_0$；故 $D_0$ 与 $D_U(2)$ 在 $U$ 上互为限制，从而 $H_U(D_U(2))=H(D_0)$。
+  \item 若 $|U|=1$，即 $S$ 的全部顶点映到同一个像点，则单点上的非零张量谱值恒为零，此时 $H(D_0)=0$，上述附加值上界 $H(D_0)\log M=0$ 依然成立。
+\end{itemize}
+由此，结合谱泛函的张量积可加性，中心 $o$ 处的总谱值满足（若总和为零，左端为 $-\infty$，不等式平凡成立）
+\[
+  \begin{aligned}
+    &H\biggl(\Bigl(\sum_\omega T_\omega\Bigr)\otimes W^{\otimes t}\otimes W_0^{\otimes 2t}\biggr)\\
+    &\qquad=H\Bigl(\sum_\omega T_\omega\Bigr)+tH(W)+2tH(W_0)\\
+    &\qquad\le\max_\omega\bigl(H(T_\omega)+tH(W)\bigr)+H(D_0)\log M+2tH(W_0).
+  \end{aligned}
+\]
+右端第一项中，对任一固定排列 $\omega$，由式~\eqref{eq:probe} 与可加性得
+\[
+  \begin{aligned}
+    H(T_\omega)+tH(W)
+    &\le m_Z(w-d)+m_L(w+K_L)+m_G(w+K_G)+t\bigl(w(W)+\delta\bigr)\\
+    &=t\bigl(w+w(W)-p_Zd+p_LK_L+p_GK_G+\delta\bigr).
+  \end{aligned}
+\]
+右端后两项合在一起估计：令 $v=(\log M)/t$，由本章第一节可知 $0\le v\le\ent(p)\le\log 3<2$。正因为 $2-v>0$，结合 $H(D_0)+H(W_0)\le\Delta(S)+w(W_0)+\delta$ 与 $H(W_0)\le w(W_0)$，两边同除以 $t$ 得
+\[
+  \begin{aligned}
+    vH(D_0)+2H(W_0)
+    &=v\bigl(H(D_0)+H(W_0)\bigr)+(2-v)H(W_0)\\
+    &\le v\bigl(\Delta(S)+w(W_0)+\delta\bigr)+(2-v)w(W_0)\\
+    &=2w(W_0)+v\bigl(\Delta(S)+\delta\bigr)\\
+    &\le 2w(W_0)+\Delta(S)\ent(p)+2\delta .
+  \end{aligned}
+\]
+这说明每份张量添入两份 $W_0$ 恰好足以吸收全部排列的求和代价（之所以取两份而非一份，正是因为三元熵 $\ent(p)$ 最大可达 $\log 3>1$）。把此界乘以 $t$ 后与前一项相加，中心 $o$ 处未缩放前的统一上界至多为
+\[
+  t\bigl(w_*-p_Z(o)d+p_L(o)K_L+p_G(o)K_G+\Delta(S)\ent(p(o))+3\delta\bigr).
+\]
+
+记全部 $R^r$ 个格点中心比例向量的算术平均（即全部 $n$ 份张量中 $Z,L,G$ 的总比例）仍为 $p=(p_Z,p_L,p_G)$。对全部 $R^r$ 个中心求和并应用熵的凹性，再因实际格点位置缩小了 $1/R$ 倍而将总上界除以 $R$。结合第十五章的同点收缩统一上界可加性（同余表贡献为零）以及 $tR^r/R=n/R=N$，即得固定重数分布 $\mathbf m$ 下 $B'_{\mathbf m}$ 的统一上界：
 \begin{equation}\label{eq:fractions}
- N\bigl(w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)\ent(p)+3\delta\bigr).
+  N\bigl(w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)\ent(p)+3\delta\bigr).
 \end{equation}
 
-\section{截断比例与固定边界点集}
-保留项满足 $p_L\le \ell$、$p_G\le u$。令 $x=p_L,y=p_G,z=1-x-y$。函数
+\section{截断比例的单调性与固定边界网点}
+保留项 $B'$ 中的每一个重数分布 $\mathbf m$ 均满足总比例 $p_L\le\ell$ 与 $p_G\le u$，因而 $p_Z=1-p_L-p_G\ge 1-\ell-u>0$。为了把式~\eqref{eq:fractions} 统一压到严格低于 $Nw_*$，在区域 $\{(x,y):x\ge 0,\,y\ge 0,\,x+y<1\}$ 上记 $z=1-x-y$，考察函数
 \[
- \frac{xK_L+yK_G+\Delta(S)\ent(z,x,y)}{z}
+  \Psi(x,y)=\frac{xK_L+yK_G+\Delta(S)\ent(z,x,y)}{z}.
 \]
-对 $x,y$ 分别单调不减。分子中前两项的结论由非负性即得。对熵项，固定 $y$，在内部求导得
+我们验证 $\Psi(x,y)$ 对 $x$ 与 $y$ 分别单调不减。由于 $K_L,K_G\ge 0$，固定 $y$ 增大 $x$ 时，分子 $xK_L+yK_G$ 不减而正分母 $z=1-x-y$ 减小，故第一部分单调不减。对熵项，在区域内部固定 $y$ 关于 $x$ 求偏导，注意到 $\partial z/\partial x=-1$ 及 $\frac{d}{dt}(-t\log t)=-\log t-1/\ln 2$，得 $\frac{\partial}{\partial x}\ent(z,x,y)=\log(z/x)$；再由商的求导法则得
 \[
- z^2\frac{\partial}{\partial x}\frac{\ent(z,x,y)}z
-   =z\log(z/x)+\ent(z,x,y)
-   =-(1-y)\log x-y\log y\ge0.
+  \begin{aligned}
+    z^2\frac{\partial}{\partial x}\frac{\ent(z,x,y)}{z}
+    &=z\log\frac{z}{x}+\ent(z,x,y)\\
+    &=-(z+x)\log x-y\log y=-(1-y)\log x-y\log y\ge 0.
+  \end{aligned}
 \]
-另一个偏导同理，边界由连续性得到。由反设，此比值在 $(\alpha,\beta)$ 处严格小于 $d$。因此可先选稍大的 $\ell,u$ 保持严格不等式。又 $z\ge1-\ell-u>0$，再选充分小的 $\delta>0$，式~\eqref{eq:fractions} 便不超过 $N(w_*-\eta)$，其中 $0<\eta<w_*$ 与 $R$ 无关。至此固定所有辅助线，再令 $R$ 增大。
+同理关于 $y$ 的偏导也非负，边界情形由连续性即得。
 
-由于 $o/R$ 各分量在 $[0,1]$ 内，全部边界点均在一个固定有界区域中。选固定有限方格网，使每个边界点到最近网点的距离至多为 $\rho$。将槽位移到该网点，系数及确定指标均不变。由式~\eqref{eq:transport} 与不增距延拓，统一上界增加至多 $\rho\sum_j r_j$。通量变化的绝对值至多为 $\pi\rho\sum_jr_j$，这里 $\pi$ 表示圆周率。由边界比特数估计，可预先取 $\rho$ 使两者均不超过 $\eta N/4$。
-
-最后对所有中心的重数组合求和。组合数不超过 $(t+1)^{3R^r}$。在固定网点集上取一棵生成树，其总长为常数 $C$。任一不增距像上，二值共享指标的谱值至多为 $C$，故求和的附加值至多为
+由式~\eqref{eq:fine} 不成立的反设可知 $\Psi(\alpha,\beta)<d$。由 $\Psi$ 的连续性，先选取稍大于 $\alpha,\beta$ 的截断阈值 $\ell,u$（满足 $\ell+u<1$），使严格不等式 $\Psi(\ell,u)<d$ 依然成立。于是对任意满足 $p_L\le\ell$、$p_G\le u$ 的比例向量 $p$，由单调性有 $\Psi(p_L,p_G)\le\Psi(\ell,u)<d$，进而
 \[
- 3CR^r\log(t+1)=o(N).
+  p_Zd-p_LK_L-p_GK_G-\Delta(S)\ent(p)
+  =p_Z\bigl(d-\Psi(p_L,p_G)\bigr)
+  \ge(1-\ell-u)\bigl(d-\Psi(\ell,u)\bigr)>0.
 \]
-于是 $B'$ 的统一上界至多为 $N(w_*-3\eta/4)+o(N)$，而移动后 $B$ 的通量至少为 $N(w_*-\eta/4)$。这与定理~\ref{thm:flux} 矛盾。
+再选取充分小的 $\delta>0$，使 $\eta=(1-\ell-u)(d-\Psi(\ell,u))-3\delta>0$（显然 $\eta<d\le w_*$）。此时每个保留重数分布 $\mathbf m$ 对应的式~\eqref{eq:fractions} 均不超过 $N(w_*-\eta)$，且常数 $\eta$ 完全不依赖参数 $R$。至此彻底固定 $\ell,u,\delta$ 以及辅助线 $W,W_0$，接下来令 $R\to\infty$。
 
-\section{单点指标与整系数同余}
-取值数为一的指标可直接删去。若某些指标仅在一个点出现，将它们的下标同时固定，即用对应的坐标泛函取切片。$Y$ 的各片相同，故各片相对误差的平方的平均等于 $\epsilon^2$。至少有一片的相对误差不超过 $\epsilon$。取此片，分母与整除条件仍成立，$w$ 不变，$\price(Z),\price(L),\price(G)$ 均不增。将式~\eqref{eq:fine} 除以 $\theta$，由刚证明的比值单调性，恢复原误差与原上界后不等式仍成立。若没有多点共享指标，则 $w=0$，由 $Z\ne0$ 直接得结论。这就完成了定理~\ref{thm:fine} 的证明。
+现在解决边界位置随 $R$ 变化的问题，以套用定理~\ref{thm:flux}。因为每个格点中心满足 $o/R\in[0,1]^r$，所有边界格点 $y=o+e_x$ 的缩放向量 $y/R=o/R+e_x/R$ 的各分量均落在 $[0,2]$ 内，故其像 $\Phi(y)/R$ 全部落在平面上某个不依赖 $R$ 的固定有界区域中。预先取一个足够细密的固定有限方格网点集 $G_0\subset\R^2$，使该有界区域内任意一点到最近网点的欧氏距离均不超过 $\rho$（$\rho>0$ 待定，不依赖 $R$）。将 $B$ 与各 $B'_{\mathbf m}$ 的每个边界槽位都移到离它最近的网点（并列时按固定规则取定）。这一移动不改变张量的系数，也不改变任何方向上的确定指标集 $I_g$。考察它对统一上界与边界通量的影响：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item \emph{统一上界}：给定网点集 $G_0$ 上的任意不增距映射，先将像空间扩充为完备测地谱空间（保持原谱值不变），再用广义 Kirszbraun 延拓将其不增距地延拓到原边界点集；于是每个被移动槽位在像空间中的移动距离至多为 $\rho$，由第八章的槽位搬运估计~\eqref{eq:transport}，每个 $B'_{\mathbf m}$ 的统一上界至多增加 $\rho\sum_j r_j$。
+  \item \emph{边界通量}：每个边界槽位 $j$ 的坐标变化向量的长度至多为 $\rho$，故 $(x'_j-x_j)\cdot g$ 的绝对值不超过 $\rho$；对 $\phi\in[0,2\pi)$ 关于 $d\sigma(g)=d\phi/2$ 积分（注意到 $\int_0^{2\pi}\frac{d\phi}{2}=\pi$，其中 $\pi$ 为圆周率），整个边界通量 $F_B$ 的变化绝对值至多为 $\pi\rho\sum_j r_j$。
+\end{itemize}
+由于第十五章已经证明总边界比特数 $\sum_j r_j=O(N)$（隐含常数与 $R$ 无关），我们可以预先把网格精度 $\rho>0$ 选得充分小，使 $\rho\sum_j r_j$ 与 $\pi\rho\sum_j r_j$ 均不超过 $\eta N/4$。
 
-由第十二章的统一维数界，$K_L,K_G\le\diam(S)\log D_Y$。再用 $\ent(p)\le\log3$，即得定理~\ref{thm:two}。特别地，若整数张量 $Z$ 与 $Y$ 逐项模二同余，取 $b=0,q=1,L=0$，则 $\alpha=\beta=0$，熵也为零，故 $\price(Z)\ge w(Y)$。如果一开始就将熵换成 $\log3$，便不能得到这个无损失的结论。
+最后，在固定网点集 $G_0$ 上把全部保留的重数分布 $\mathbf m$ 求和以恢复 $B'$。每个格点中心的三个重数 $(m_Z,m_L,m_G)$ 各有至多 $t+1$ 种取值，故全部 $R^r$ 个中心的重数组合总数至多为 $(t+1)^{3R^r}$。在固定有限点集 $G_0$ 上任取一棵生成树，记其欧氏总边长为常数 $C$（与 $R$ 无关）。在 $G_0$ 的任意不增距像上，生成树各边长均不增加，故共享指标 $D_{G_0}(2)$ 的谱值至多为 $C$。再次应用式~\eqref{eq:spectral-sum}，对全部至多 $(t+1)^{3R^r}$ 个 $B'_{\mathbf m}$ 求和所增加的统一上界至多为
+\[
+  C\log\bigl((t+1)^{3R^r}\bigr)=3CR^r\log(t+1).
+\]
+代入 $t=R^3$ 与 $N=R^{r+2}$，得 $3CR^r\log(R^3+1)/N=3CR^{-2}\log(R^3+1)\to 0$，即这笔额外代价仅为 $o(N)$。
+
+合并上述两项估计：移动到固定网点集 $G_0$ 后，近似张量 $B'$ 的统一上界至多为
+\[
+  N(w_*-\eta)+\frac{\eta}{4}N+o(N)=N\left(w_*-\frac{3\eta}{4}\right)+o(N),
+\]
+而由式~\eqref{eq:flux-box}，目标边界张量 $B$ 移动后的边界通量至少为 $N(w_*-\eta/4)$。当 $R$（从而 $N$）充分大时，这与边界通量引理（定理~\ref{thm:flux}）的结论 $M\ge F_B-o(N)$ 矛盾。这就证明了每个共享指标均满足 $|I_\nu|\ge 2$ 且 $d_\nu\ge 2$ 时的式~\eqref{eq:fine}。
+
+\section{单点指标的化归与整系数同余推论}\label{sec:singleton}
+现在补全定理~\ref{thm:fine} 的退化情形。若 $Y$ 中含有维数 $d_\nu=1$ 的共享指标，它在所涉各点仅贡献一维空间 $\C$（基向量 $1$）且对 $w(Y)$ 贡献为零，直接删去不改变张量本身及任何参数。
+
+若 $Y$ 中含有仅涉及单个顶点的共享指标（即 $|I_\nu|=1$），把所有这些单点指标的联合下标记为 $\mathbf k$，设 $\mathbf k$ 共有 $K_{\rm s}$ 种取值。固定其中任意一组取值 $\mathbf k_0$，在每个顶点处构造乘积线性映射：对该点所含各单点指标的槽位空间取映入一维空间 $\C$ 的坐标线性映射 $e_j\mapsto\delta_{j,j_0}$（其中 $j_0$ 为 $\mathbf k_0$ 在该槽位上的分量），对多点指标的槽位空间取恒等映射；将这些局部映射按顶点作张量积并作用在原张量上，所得张量称为沿 $\mathbf k_0$ 取出的\key{切片}，记分解的对应切片为
+\[
+  Y^{(\mathbf k_0)}=Z^{(\mathbf k_0)}+G^{(\mathbf k_0)}+L^{(\mathbf k_0)}.
+\]
+因为每个单点共享指标 $D_{\{P\}}(d_\nu)=\sum_{j=0}^{d_\nu-1}e_j^{(P)}$ 的所有系数均为 $1$，所以 $Y$ 的全部 $K_{\rm s}$ 个切片彼此完全相同，都等于由其余多点共享指标构成的乘积张量 $Y_{\rm m}$，且 $\|Y\|_F^2=K_{\rm s}\|Y_{\rm m}\|_F^2$。将 $L$ 的 Frobenius 范数平方按 $\mathbf k$ 分组求和，有
+\[
+  \sum_{\mathbf k}\|L^{(\mathbf k)}\|_F^2
+  =\|L\|_F^2\le\epsilon^2\|Y\|_F^2
+  =\epsilon^2 K_{\rm s}\|Y_{\rm m}\|_F^2.
+\]
+可见这 $K_{\rm s}$ 个切片上相对误差平方的算术平均不超过 $\epsilon^2$，从而至少存在一个切片 $\mathbf k_0$ 满足相对误差 $\epsilon_0=\|L^{(\mathbf k_0)}\|_F/\|Y^{(\mathbf k_0)}\|_F\le\epsilon$。
+
+对这一切片 $\mathbf k_0$，分母界 $b$ 与整除指数 $q$ 显然保持不变；单点共享指标的平面宽度 $\Delta(\{P\})=0$，故 $w(Y^{(\mathbf k_0)})=w(Y)=w$；又因为取切片是一次张量限制，故 $\price(Z^{(\mathbf k_0)})\le\price(Z)$、$\price(L^{(\mathbf k_0)})\le\price(L)$、$\price(G^{(\mathbf k_0)})\le\price(G)$，从而 $K_{L^{(\mathbf k_0)}}\le K_L$ 且 $K_{G^{(\mathbf k_0)}}\le K_G$。若 $Y$ 根本不含多点共享指标，则 $w=0$，而 $\epsilon<1$ 保证 $Z\ne 0$ 从而 $\price(Z)\ge 0$，式~\eqref{eq:fine} 左端非正、右端非负，直接成立。若 $Y$ 至少含一个多点共享指标，记这些多点共享指标所涉及的顶点之并为 $S'\subseteq S$。由第八章平面相容谱泛函族的相容性，在 $S\setminus S'$ 处删去一维占位不改变 $w$ 与 $\price$，且凸包半周长满足 $\Delta(S')\le\Delta(S)$。对定义在 $S'$ 上的切片 $\mathbf k_0$ 应用已证情形（记 $\alpha_0=\log(1+3\epsilon_0)\le\alpha$、$\theta_0=1-\alpha_0-\beta\ge\theta>0$），并借助上节证明的比值单调性，得到
+\[
+  \begin{aligned}
+    w-\price(Z)
+    &\le w-\price\bigl(Z^{(\mathbf k_0)}\bigr)
+     \le\frac{\alpha_0 K_{L^{(\mathbf k_0)}}+\beta K_{G^{(\mathbf k_0)}}+\Delta(S')\ent(\theta_0,\alpha_0,\beta)}{\theta_0}\\
+    &\le\frac{\alpha K_L+\beta K_G+\Delta(S)\ent(\theta,\alpha,\beta)}{\theta}.
+  \end{aligned}
+\]
+两端同乘 $\theta>0$ 即恢复原张量 $Y$ 的式~\eqref{eq:fine}。定理~\ref{thm:fine} 至此全部证毕。
+
+最后，由第十二章的统一维数界可知，对任意与 $Y$ 同形的非零张量 $U$ 均有 $\price(U)\le\diam(S)\log D_Y$，故 $K_L,K_G\le\diam(S)\log D_Y$（零张量同样满足）；再结合本章第一节的熵上界 $\ent(\theta,\alpha,\beta)\le\log 3$，定理~\ref{thm:fine} 立即推出第十二章的定理~\ref{thm:two}。作为特别重要的特例，如果整数张量 $Z$ 与 $Y$ 逐项模 $2$ 同余，则可取 $b=0$、$q=1$、$L=0$（即 $\epsilon=0$），此时 $\alpha=0$、$\beta=0$、$\theta=1$ 且 $\ent(1,0,0)=0$，定理~\ref{thm:fine} 直接给出无任何常数损失的下界
+\[
+  \price(Z)\ge w(Y).
+\]
+反之，如果一开始就用粗糙的常数 $\log 3$ 替代熵项，便会多出 $\Delta(S)\log 3$ 的损失，无法得到这一精确结论。
 
 \problems
 \begin{tasks}
-\item 对 $\epsilon=1/15$、$q=4$、$b=1$，验证 $\ell=1/3,u=1/4$ 可用，求第二次截断保证的整除指数下界。
-\item 将 $t=R^3$ 改为 $t=R^a$，其中 $a$ 为非负整数。为使重数组合数的上述对数上界为 $o(N)$，最小的 $a$ 是多少？
+\item 对 $\epsilon=1/15$、$q=4$、$b=1$，验证截断阈值 $\ell=1/3$ 与 $u=1/4$ 满足本章条件，并求第二次截断所保证的整除指数下界。
+\item 将第十五章格点盒网络中的独立格点盒数 $t=R^3$ 改为 $t=R^a$，其中 $a$ 为非负整数。为了使重数组合数所带来的对数上界 $3CR^r\log(t+1)$ 仍满足 $o(N)$（这里 $N=tR^{r-1}$），求最小的整数 $a$。
 \end{tasks}
