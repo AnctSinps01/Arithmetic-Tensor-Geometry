@@ -1,54 +1,79 @@
 \chapter{矩阵乘积的切片与谱值证书}
 \section{端点矩阵与指定下标的投影}
-在欧氏平面取两点 $O=(0,0),T=(1,0)$，另取互异的 $P_1,\ldots,P_r$，均不同于两个端点。依次按 $O,P_1,\ldots,P_r,T$ 排列槽位。设第 $j$ 个中间点的空间为 $\C^{d_j}$，$d_j\ge2$。两个端点各取一组由 $(h,\mathbf x)$ 编号的基，$h$ 有 $d_0\ge1$ 种取值，$\mathbf x=(x_1,\ldots,x_r)$，$0\le x_j<d_j$。目标是
+在欧氏平面 $\R^2$ 中取两个固定端点 $O=(0,0)$ 与 $T=(1,0)$，再取 $r\ge 1$ 个互不相同且不同于 $O,T$ 的中间输出点 $P_1,\ldots,P_r$。以下张量始终按 $O,P_1,\ldots,P_r,T$ 的固定顺序排列槽位。设每个中间点 $P_j$ 处的向量空间为 $\C^{d_j}$（$d_j\ge 2$）；在两个端点 $O,T$ 处各自配置维数为 $d_0\prod_{j=1}^r d_j$ 的向量空间（$d_0\ge 1$），并以联合下标 $(h,\mathbf x)$ 编号标准基，其中 $0\le h<d_0$、$\mathbf x=(x_1,\ldots,x_r)$ 且 $0\le x_j<d_j$。目标张量定义为共享指标之积
 \[
- X=D_{OT}(d_0)\otimes\bigotimes_{j=1}^r D_{\{O,P_j,T\}}(d_j).
+  X=D_{OT}(d_0)\otimes\bigotimes_{j=1}^r D_{\{O,P_j,T\}}(d_j).
 \]
-固定中间点的下标为 $\mathbf y$，以 $T$ 的下标为行、$O$ 的下标为列，余下的系数组成矩阵 $X_{\mathbf y}$。由共享指标的定义，
+将全部中间点 $P_1,\ldots,P_r$ 的下标固定为一组给定取值 $\mathbf y=(y_1,\ldots,y_r)$ 后，把余下两个端点处的系数以 $T$ 的下标为行、以 $O$ 的下标为列排成矩阵，称为 $X$ 在 $\mathbf y$ 处的\key{切片}，记作 $X_{\mathbf y}$。由共享指标的定义，系数非零当且仅当 $O,T$ 两端取相同的 $(h,\mathbf x)$ 且每个 $x_j=y_j$，因此
 \begin{equation}\label{eq:matrix-slice}
- X_{\mathbf y}e_{h,\mathbf x}=\mathbf 1_{\{\mathbf x=\mathbf y\}}e_{h,\mathbf x}.
+  X_{\mathbf y}e_{h,\mathbf x}=\mathbf 1_{\{\mathbf x=\mathbf y\}}e_{h,\mathbf x},
 \end{equation}
+即 $X_{\mathbf y}$ 是把基向量 $e_{h,\mathbf y}$ 映为自身、其余基向量映为零的正交投影矩阵。
 
-现取有乘积基的有限维复空间 $U$，即给出 $U=U_1\otimes\cdots\otimes U_s$ 以及各因子的基。对每个 $j$ 指定一个维数为 $d_j$ 的因子，令 $\Pi_j(y)$ 在基向量上保留指定分量为 $y$ 的向量，其余映到零，再线性延拓。不同步骤可以使用同一个因子。设 $L_{\rm in}$ 从 $O$ 处的空间映入 $U$，$L_{\rm out}$ 从 $U$ 映到 $T$ 处的空间，各 $M_j:U\to U$。定义同形张量 $V$ 的切片为
+下面用一串矩阵的乘积与投影来构造同形张量 $V$ 的切片。取一个赋予乘积基的有限维复向量空间 $U=U_1\otimes\cdots\otimes U_{\ell_0}$（每个因子空间 $U_\ell$ 均配有标准基，总基由各因子基下标的元组编号）。对每个输出编号 $j\in\{1,\ldots,r\}$，指定一个维数恰好为 $d_j$ 的因子 $U_{\ell_j}$（允许不同的输出编号 $j$ 重复指定同一因子）；对 $0\le y<d_j$，定义线性投影映射 $\Pi_j(y):U\to U$，它在乘积基向量上保留第 $\ell_j$ 个分量为 $y$ 的基向量、将第 $\ell_j$ 个分量不等于 $y$ 的基向量映为零，再按线性性延拓至整个 $U$。
+
+给定线性映射 $L_{\rm in}$（从 $O$ 处的端点空间映入 $U$）、$L_{\rm out}$（从 $U$ 映到 $T$ 处的端点空间）以及矩阵 $M_1,\ldots,M_r:U\to U$，规定张量 $V$ 在每个 $\mathbf y=(y_1,\ldots,y_r)$ 处的切片矩阵为
 \begin{equation}\label{eq:slices}
- V_{\mathbf y}=L_{\rm out}\Pi_r(y_r)M_r\cdots
-                    \Pi_1(y_1)M_1 L_{\rm in}.
+  V_{\mathbf y}=L_{\rm out}\Pi_r(y_r)M_r\cdots\Pi_1(y_1)M_1 L_{\rm in}.
 \end{equation}
-全部切片规定了每一个系数，因而唯一确定 $V$。若 $U$ 以 $(h,\mathbf x)$ 为基，各次投影分别指定 $x_j$，其余矩阵均为恒等矩阵，就得到式~\eqref{eq:matrix-slice}。
+由于全部切片矩阵的元素恰好一一列出张量 $V$ 在标准基下的所有系数，式~\eqref{eq:slices} 唯一确定了张量 $V$。特别地，若直接取 $U$ 为以 $(h,\mathbf x)$ 编号的端点空间，取 $L_{\rm in},L_{\rm out}$ 与各 $M_j$ 均为恒等映射，并令 $\Pi_j(y)$ 保留第 $j$ 个输出分量为 $y$ 的基向量、其余映为零，则式~\eqref{eq:slices} 恰好恢复目标切片式~\eqref{eq:matrix-slice}（此时 $V=X$）。
 
-\section{逐段用线实现矩阵乘积}
-记 $N=\log\dim U$。依次连接 $O,P_1,\ldots,P_r,T$，在每段使用维数为 $\dim U$ 的线。端点的限制映射分别将线的基向量映成 $L_{\rm in}$ 的对应行和 $L_{\rm out}$ 的对应列，这里把行的坐标按列排列，不取复共轭。在 $P_j$ 处规定
+\section{逐段折线上的线张量积实现}
+记 $N=\log\dim U$，即 $\dim U=2^N$。沿折线依次连接 $O,P_1,\ldots,P_r,T$，在每一段（即 $OP_1$、各 $P_jP_{j+1}$ 以及 $P_rT$）上各配置一条维数为 $\dim U$ 的线，构成线张量积
 \[
-  e_a\otimes e_b\longmapsto
-        \sum_{y=0}^{d_j-1}(\Pi_j(y)M_j)_{ba} e_y ,
+  W=D_{OP_1}(\dim U)\otimes\left(\bigotimes_{j=1}^{r-1}D_{P_jP_{j+1}}(\dim U)\right)\otimes D_{P_rT}(\dim U)
 \]
-其中 $a,b$ 分别是前段和后段的线下标。将全部线下标求和，固定 $\mathbf y$ 后矩阵元恰按式~\eqref{eq:slices} 相乘。因此有
+（当 $r=1$ 时中间张量积为空，仅含 $OP_1$ 与 $P_1T$ 两条线）。
+用 $a_0,a_1,\ldots,a_r$ 依次编号这 $r+1$ 条线的标准基下标（每个下标遍历 $U$ 的乘积基），用 $o$ 与 $t$ 分别编号 $O$ 与 $T$ 处的端点基下标。在各个顶点施加如下线性映射（均按标准基定义再线性延拓，不取复共轭）：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item 在端点 $O$ 处，将 $a_0$ 号线的基向量映为 $e_{a_0}\mapsto\sum_o (L_{\rm in})_{a_0,o}e_o^{(O)}$（即把矩阵 $L_{\rm in}$ 的第 $a_0$ 行按列坐标输出）；
+  \item 在每个中间点 $P_j$（$1\le j\le r$）处，将前后两条线的基向量张量积映为
+  \[
+    e_{a_{j-1}}\otimes e_{a_j}\longmapsto
+    \sum_{y_j=0}^{d_j-1}\bigl(\Pi_j(y_j)M_j\bigr)_{a_j,a_{j-1}}e_{y_j}^{(P_j)};
+  \]
+  \item 在端点 $T$ 处，将 $a_r$ 号线的基向量映为 $e_{a_r}\mapsto\sum_t (L_{\rm out})_{t,a_r}e_t^{(T)}$（即输出矩阵 $L_{\rm out}$ 的第 $a_r$ 列）。
+\end{itemize}
+对这组乘积映射作用在 $W$ 上的结果按标准基展开，固定 $\mathbf y=(y_1,\ldots,y_r)$ 及端点下标 $t,o$ 后，对应系数恰好是
 \[
- \price(V)\le N\left(|OP_1|+\sum_{j=1}^{r-1}|P_jP_{j+1}|+|P_rT|\right).
+  \sum_{a_0,\ldots,a_r}
+  (L_{\rm out})_{t,a_r}
+  \bigl(\Pi_r(y_r)M_r\bigr)_{a_r,a_{r-1}}\cdots
+  \bigl(\Pi_1(y_1)M_1\bigr)_{a_1,a_0}
+  (L_{\rm in})_{a_0,o}
+  =(V_{\mathbf y})_{t,o}.
 \]
-用所有矩阵元作参数，每个坐标次数至多为 $r+2$，系数绝对值之和至多为 $2^{(r+1)N}$。当 $r,N$ 有多项式上界且给定参数满足定义~\ref{def:certificate} 的大小限制时，上式便给出证书。
+因此该张量限制精确实现 $V$。由限制单调性与线张量积的成本公式，立刻得到谱值上界
+\[
+  \price(V)\le N\left(|OP_1|+\sum_{j=1}^{r-1}|P_jP_{j+1}|+|P_rT|\right).
+\]
+若把端点矩阵 $L_{\rm in},L_{\rm out}$ 及各 $M_j$ 的全部矩阵元当作独立变量，上述展开式说明 $V$ 的每个输出坐标都是这些变量的整系数多项式：每个乘积项含 $r+2$ 个矩阵元（故总次数至多为 $r+2$），求和遍及 $a_0,\ldots,a_r$ 共 $(\dim U)^{r+1}=2^{(r+1)N}$ 组下标（故系数绝对值之和至多为 $2^{(r+1)N}$）。当 $r$ 与 $N$ 均有多项式上界、且给定矩阵元参数满足定义~\ref{def:certificate} 的大小限制时，这一逐段折线表示就自动给出 $V$ 的多项式证书。
 
-\begin{exmp}[一个秩一矩阵]
-取 $r=1,d_0=1,d_1=2,U=\C^2$，端点矩阵均为恒等。若 $M_1=uv^{\mathsf T}$，则 $V_y=e_y e_y^{\mathsf T}uv^{\mathsf T}$，所以
+\begin{exmp}[秩一矩阵带来的更紧证书]
+取 $r=1$、$d_0=1$、$d_1=2$、$U=\C^2$，端点矩阵 $L_{\rm in},L_{\rm out}$ 均取恒等矩阵，而 $M_1=uv^{\mathsf T}$（其中 $u=(u_0,u_1)^{\mathsf T}$、$v=(v_0,v_1)^{\mathsf T}$ 为复列向量）。对每个 $y\in\{0,1\}$，切片为 $V_y=e_ye_y^{\mathsf T}uv^{\mathsf T}=u_y e_y v^{\mathsf T}$，按 $O,P_1,T$ 的顺序写成张量即
 \[
- V=v^{(O)}\otimes\sum_{y=0}^1u_y e_y^{(P_1)}\otimes e_y^{(T)} .
+  V=v^{(O)}\otimes\sum_{y=0}^1 u_y\,e_y^{(P_1)}\otimes e_y^{(T)}.
 \]
-只需一条 $P_1T$ 线，在 $P_1$ 处取 $e_y\mapsto u_ye_y$，在 $O$ 处取 $1\mapsto v$ 即可。若三点构成单位等边三角形，则逐段连接给出的上界是 $2$，这一表示给出的上界是 $1$，而目标值为 $3/2$。改用 $u,v$ 作参数，便可在所有参数取值下保持较小的上界。
+可见只需单条二值线 $D_{P_1T}(2)$，在 $O$ 处施加 $1\mapsto v$、在 $P_1$ 处施加 $e_y\mapsto u_y e_y$、在 $T$ 处取恒等映射，即可精确限制出 $V$。当 $O,P_1,T$ 构成单位等边三角形时，目标值 $\price(X)=3/2$，上一节的逐段折线表示给出的上界为 $|OP_1|+|P_1T|=2$；而改用向量 $u,v$ 的坐标作参数后，上述单线表示给出的证书上界仅为 $|P_1T|=1$，严格低于目标值 $3/2$。
 \end{exmp}
 
 \section{偏离端点连线的几何代价}
-取 $P=(x,\eta(1-x))$，$0<x<1$。由两点距离公式，
+当中间输出点 $P$ 离开线段 $OT$ 时，共享指标 $D_{\{O,P,T\}}(2)$ 的凸包半周长 $\Delta(\{O,P,T\})$ 将严格大于 $1$。下面计算其微小纵向偏移带来的二阶增量。
+
+取点 $P=(x,\eta(1-x))$，其中 $0<x<1$、$\eta$ 为小实数。由两点间欧氏距离公式，$|OT|=1$，$|OP|=\sqrt{x^2+\eta^2(1-x)^2}=x\sqrt{1+\eta^2(1-x)^2/x^2}$，$|PT|=(1-x)\sqrt{1+\eta^2}$，故
 \[
- \Delta(\{O,P,T\})=
- \frac{1+\sqrt{x^2+\eta^2(1-x)^2}+(1-x)\sqrt{1+\eta^2}}2 .
+  \Delta(\{O,P,T\})
+  =\frac{1+x\sqrt{1+\eta^2(1-x)^2/x^2}+(1-x)\sqrt{1+\eta^2}}{2}.
 \]
-在 $\eta=0$ 处作 Taylor 展开，若 $x$ 限制在 $(0,1)$ 的一个固定闭子区间内，则
+当 $x$ 限制在 $(0,1)$ 的某个固定闭子区间内时，对 $\sqrt{1+u}=1+u/2+O(u^2)$ 作二阶 Taylor 展开得
 \[
- \Delta(\{O,P,T\})=1+\frac{\eta^2}{4}
-      \left(\frac{(1-x)^2}{x}+1-x\right)+O(\eta^4)
- =1+\frac{1-x}{4x}\eta^2+O(\eta^4).
+  \begin{aligned}
+    \Delta(\{O,P,T\})
+    &=1+\frac{\eta^2}{4}\left(\frac{(1-x)^2}{x}+(1-x)\right)+O(\eta^4)\\
+    &=1+\frac{1-x}{4x}\,\eta^2+O(\eta^4),
+  \end{aligned}
 \]
-于是同一个二值指标在 $x=1/3$ 与 $x=2/3$ 处所增加的首项分别为 $\eta^2/2$ 与 $\eta^2/8$。当输出点有两组时，哪一组能使用哪些矩阵下标会影响成本。
+其中余项 $O(\eta^4)$ 对该闭子区间内的 $x$ 一致有效。特别地，在 $x=1/3$ 处首项增量为 $\frac{2/3}{4/3}\eta^2=\eta^2/2$，而在 $x=2/3$ 处首项增量仅为 $\frac{1/3}{8/3}\eta^2=\eta^2/8$，两者相差四倍。正因为不同位置偏离线段 $OT$ 的几何代价不同，当输出点分成两组且各步矩阵对两组下标的访问受到限制时，便有可能构造出成本严格低于 $w(X)$ 的路径实现。
 
 \begin{center}
 \begin{tikzpicture}[x=9cm,y=4cm]
@@ -63,44 +88,58 @@
 \node[pt,label=above:$P_A$] at (A) {};
 \node[pt,label=above:$P_B$] at (B) {};
 \end{tikzpicture}
-\figtext{两组输出点的起始位置。为便于辨认，图中放大了纵向偏移。}
+\figtext{两组输出点在直线 $y=\eta(1-x)$ 上的起始位置 $P_A,P_B$（为便于辨认，图中夸大了纵向偏移 $\eta$）。}
 \end{center}
 
-\section{两阶段矩阵乘积的判据}
-以下陈述原论文引理~17.1（第 86--87 页）的条件与结论，引用其证明。令 $s=J^\varepsilon$，$\varepsilon>0$ 固定，取 $\eta^2=s^{-50}/N$，$N\ge1$。输出点按横坐标递增的次序位于 $y=\eta(1-x)$ 上，依次分为 A、B 两组，允许某组为空。两组的横坐标分别在从 $1/3,2/3$ 开始、长为 $s^{-3}$ 的区间内。相邻点之间及到区间端点的横向间隔至少为 $s^{-9}$。设 $r\le s^5$，记 $b_A,b_B$ 为各组 $\log d_j$ 之和，且
+\section{两阶段矩阵乘积的谱值判据}
+以下完整陈述原论文引理~17.1（第 86--87 页）的假设与结论，并直接引用其证明。仍令正整数 $J\to\infty$，固定 $\varepsilon>0$ 并记 $s=J^\varepsilon$；取 $N\ge 1$ 及 $\eta>0$ 使 $\eta^2=s^{-50}/N$。
+
+\medskip
+\noindent\key{几何位置与输出分组}\quad
+共有 $r\le s^5$ 个中间输出点 $P_1,\ldots,P_r$，按横坐标递增顺序排布在直线 $y=\eta(1-x)$ 上，依次划分为 A 组与 B 组（允许其中某一组为空）。A 组各点的横坐标落在区间 $[1/3,\,1/3+s^{-3}]$ 内，B 组各点的横坐标落在 $[2/3,\,2/3+s^{-3}]$ 内；同一组内相邻两点之间，以及各点到所在区间两端点之间的横向距离均至少为 $s^{-9}$。分别记 A、B 两组输出比特数之和为 $b_A,b_B$（即各自 $\log d_j$ 之和），并要求端点比特数满足
 \[
- N-s^{-60}\le\log d_0+b_A+b_B\le N .
+  N-s^{-60}\le\log d_0+b_A+b_B\le N .
 \]
 
-将 $U$ 的乘积基分成五组下标 $C,D,E,F$ 和辅助下标。记其维数的对数分别为 $n_C,n_D,n_E,n_F,n_{\rm aux}$。其中 $E,F$ 各由若干整数余数组成，每一分量的加法按指定正整数取模，分量总数为 $m$。所有输出投影均作用在辅助因子上，辅助因子中还可有一个与投影所用因子不同的下标 $k$，没有时规定它只有一个取值。
+\medskip
+\noindent\key{空间分解与分块依赖规则}\quad
+将空间 $U$ 的乘积基划分为五组下标：两组控制下标 $C,D$、两组随动下标 $E,F$ 以及一组辅助下标，分别记五组维数的对数为 $n_C,n_D,n_E,n_F,n_{\rm aux}$（其和等于 $N$）。其中 $E$ 与 $F$ 各由若干个整数剩余类群的直积构成（每一分量按各自指定的正整数取模作加法），$E,F$ 的分量总数记为 $m$。所有输出投影 $\Pi_j(y)$ 均作用在辅助下标的某个因子上；辅助下标中还允许单独指定一个不参与任何输出投影的槽位下标 $k$（若无此下标，约定 $k$ 仅取一个值）。
 
-设每个 $M_j=R_j+B_j$。矩阵 $R_j$ 保持 $C,D,E,F$ 四组下标不变，即不同四元组之间的矩阵块为零。在固定四元组内，$R_j$ 对辅助空间的作用受如下限制。
-\begin{enumerate}[label=(\arabic*)]
-\item 在 A 组，$k$ 保持不变。相应的矩阵块只能依赖于
-\[
- k,\qquad E+\mu(k,C),\qquad F+\nu(k,C,D),
-\]
-其中 $\mu,\nu$ 为全组共用的固定函数，取值分别与 $E,F$ 同形。
-\item 在 B 组，矩阵块只可依赖 $C,E$，可改变 $k$。
+假设每个矩阵 $M_j$ 都可分解为 $M_j=R_j+B_j$，其中：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt,topsep=2pt]
+  \item $R_j$ 保持 $C,D,E,F$ 四组下标各自不变（即不同 $(C,D,E,F)$ 四元组之间的矩阵块全为零），并且在每个固定四元组上对辅助空间的作用满足：
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+    \item 若输出 $j$ 属于 A 组，$R_j$ 保持 $k$ 不变，且在固定 $k$ 的矩阵块上只依赖三个组合值
+    \[
+      k,\qquad E+\mu(k,C),\qquad F+\nu(k,C,D),
+    \]
+    其中 $\mu,\nu$ 为整个 A 组共用的固定函数，取值分别落在与 $E,F$ 相同的剩余类群中；
+    \item 若输出 $j$ 属于 B 组，$R_j$ 允许改变 $k$，但相应的矩阵块只依赖 $(C,E)$（不依赖 $D$ 与 $F$）。
+  \end{itemize}
+  不同步骤 $j$ 的矩阵块本身允许互不相同。
+  \item 修正矩阵 $B_j$ 不受上述分块限制，但满足相对秩上界 $\rank B_j/2^N\le s^{-3000}$（此处矩阵秩在施加投影 $\Pi_j$ 之前计算）。
 \end{enumerate}
-各步的矩阵块可以不同。修正矩阵 $B_j$ 不受上述分块限制，但须满足 $\rank B_j/2^N\le s^{-3000}$。这里的秩在施行 $\Pi_j$ 之前计算。要求矩阵步数与各维数的对数有多项式上界，各端点矩阵及 $M_j,R_j,B_j$ 的算子范数的 $\log^+$ 至多为 $2^{C_0J^{a_0}}$，其中 $C_0,a_0$ 为固定正常数。$C,D$ 的取值数和 $E,F$ 各分量的模数的所有素因子均须有多项式上界。
 
-\begin{thm}[原论文引理 17.1]\label{thm:phase}
-对每个固定的 $M\ge1$，存在只依赖于 $M$ 的 $c>0$。在上述条件下，若
+\medskip
+\noindent\key{规模、范数与素因子限制}\quad
+要求步骤数 $r$ 与各维数的对数（$N,n_C,n_D,n_E,n_F,n_{\rm aux}$）均有多项式上界；在上述指定乘积基下，各端点矩阵 $L_{\rm in},L_{\rm out}$ 以及每个 $M_j,R_j,B_j$ 的欧氏算子范数 $\|A\|_{\rm op}=\max_{\|x\|_2=1}\|Ax\|_2$ 的 $\log^+$ 均不超过 $2^{C_0 J^{a_0}}$（$C_0,a_0$ 为固定正常数）；$C,D$ 的取值总数的所有素因子，以及 $E,F$ 各分量模数的所有素因子，均有多项式上界。
+
+\begin{thm}[两阶段矩阵乘积的谱值判据，原论文引理 17.1]\label{thm:phase}
+对每个固定常数 $M\ge 1$，存在仅依赖 $M$ 的常数 $c>0$，使得在上述全部条件下，若还满足
 \[
- \begin{gathered}
- n_{\rm aux}\le N/s^2,\quad n_D\ge N/s,\quad n_F\le M n_D,\quad
- (1+m)\log J=o(n_D),\\
- b_A\ge n_E+n_F-c n_D,\qquad b_A+b_B\ge N-c n_D ,
- \end{gathered}
+  \begin{gathered}
+    n_{\rm aux}\le\frac{N}{s^2},\qquad n_D\ge\frac{N}{s},\qquad n_F\le Mn_D,\qquad
+    (1+m)\log J=o(n_D),\\
+    b_A\ge n_E+n_F-cn_D,\qquad b_A+b_B\ge N-cn_D,
+  \end{gathered}
 \]
-则充分大的 $J$ 下，$V$ 有上界为 $w(X)-s^{-52}$ 的多项式证书。若只有 B 组且 $E,F$ 均为空，则任意固定 $0<c<1$ 均可。
+则对所有充分大的 $J$，由式~\eqref{eq:slices} 定义的张量 $V$ 都具有上界为 $w(X)-s^{-52}$ 的多项式证书。特别地，若仅存在 B 组（A 组为空）且 $E,F$ 均为空，则任意固定常数 $0<c<1$ 均适用。此外，原论文引理~17.1 证明给出的证书次数、系数与参数界常数，以及充分大的 $J$ 的起点，仅依赖上述 $\varepsilon,M$ 与规模、相对秩、算子范数及素因子的统一上界，而不依赖各矩阵元的具体取值。
 \end{thm}
 
-使用这一判据时，全部切片必须来自同一组矩阵及同一种基的选择。若对每个 $\mathbf y$ 各自分解矩阵 $V_{\mathbf y}$，便不能保证所有切片的系数由同一个满足条件的多项式族给出。下一章将把该判据与有限处转移结合。
+应用定理~\ref{thm:phase} 时必须留意：全部切片矩阵 $V_{\mathbf y}$ 必须来自\emph{同一组}矩阵 $M_j,R_j,B_j$ 以及\emph{同一种}乘积基划分。若针对不同的输出下标 $\mathbf y$ 分别重新分解 $V_{\mathbf y}$，就无法保证所有切片的系数由同一个满足证书条件的整系数多项式族给出。下一章将把定理~\ref{thm:phase} 与第二十二章的有限处转移定理结合，构造出具体的高精度逼近障碍。
 
 \problems
 \begin{tasks}
-\item 在秩一矩阵的例子中，若 $v\ne0$ 且两个 $u_y$ 都非零，证明 $\price(V)=|P_1T|$。
-\item 令 $s=J$、$N=J^3$，只设 B 组，共 $N$ 个二值输出，$d_0=1$。取 $n_D=N-1,n_{\rm aux}=1$，其余均为零。验证定理~\ref{thm:phase} 的各个数值条件，并给出一组允许的横坐标。
+\item 在第二节的秩一矩阵例子中，若复向量 $v\ne 0$ 且两个复数 $u_0,u_1$ 均非零，证明 $\price(V)=|P_1T|$。
+\item 令 $s=J$、$N=J^3$，仅设 B 组，包含 $N$ 个二值输出（即 $r=N$、$d_j=2$），并取 $d_0=1$。取基划分 $n_D=N-1$、$n_{\rm aux}=1$，其余 $n_C=n_E=n_F=0$。逐项验证定理~\ref{thm:phase} 的全部数值条件，并给出一组满足间隔要求的输出点横坐标 $x_1,\ldots,x_N$。
 \end{tasks}

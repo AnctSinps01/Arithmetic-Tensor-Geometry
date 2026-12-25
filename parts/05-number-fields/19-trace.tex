@@ -1,18 +1,25 @@
 \chapter{同时逼近与域迹的整数性}
-\section{实区间与同余条件}
-在 $\R$ 中要求 $x$ 接近给定实数，同时在 $\Q_p$ 中要求它接近给定的 $p$ 进数。第十八章的乘积公式限制了非零差值能有多小。本章从另一方向考察，多大的区间能够保证找到一个同时满足要求的数。
+\section{实区间与同余条件的覆盖}
+第十八章的乘积公式从\emph{下界}方向指出：一个非零有理数不可能同时在所有处都任意小。本章转向相反的\emph{存在性}问题：给定实轴上的区间与若干有限素数处的同余条件，区间需要达到多宽才能保证其中必然存在满足全部条件的整数或数域元素。
 
-\begin{prop}\label{pr:cover-q}
-取有限个不同素数 $p$，对每个 $p$ 指定 $z_p\in\Z_p$ 与正整数 $m_p$。令 $D=\prod_p p^{m_p}$。对任意实数 $y$，存在整数 $a$ 满足
+\begin{prop}[有理整数的同时逼近]\label{pr:cover-q}
+取有限个互不相同的素数 $p$，对每个 $p$ 指定一个 $p$ 进整数 $z_p\in\Z_p$ 与正整数 $m_p$，令 $D=\prod_p p^{m_p}$。则对任意实数 $y\in\R$，都存在整数 $a\in\Z$ 同时满足
 \[
- |a-y|_\infty\le D/2,\qquad |a-z_p|_p\le p^{-m_p}\quad\text{对每个指定的 }p.
+  |a-y|_\infty\le\frac{D}{2},\qquad
+  |a-z_p|_p\le p^{-m_p}\quad\text{对每个指定的}\,p.
 \]
 \end{prop}
 \begin{proof}
-先取 $z_p$ 模 $p^{m_p}$ 的整数代表 $a_p$。置 $D_p=D/p^{m_p}$，因 $D_p$ 与 $p$ 互素，存在整数 $u_p$ 使 $D_pu_p\equiv1\pmod{p^{m_p}}$。于是 $a_0=\sum_p a_pD_pu_p$ 满足全部同余式。每个解与 $a_0$ 的差能被每个 $p^{m_p}$ 整除，故解集恰为 $a_0+D\Z$。取最接近 $(y-a_0)/D$ 的整数 $k$，令 $a=a_0+Dk$ 即可。
+由第十八章第二节，对每个指定的素数 $p$，均存在整数 $a_p$ 满足 $|a_p-z_p|_p\le p^{-m_p}$。记 $D_p=D/p^{m_p}$；由于 $D_p$ 是其余素数幂的乘积，与 $p^{m_p}$ 互素，由辗转相除法存在整数 $u_p$ 使 $D_pu_p\equiv 1\pmod{p^{m_p}}$。令
+\[
+  a_0=\sum_p a_pD_pu_p .
+\]
+对任意指定的素数 $p$，和式中其余素数 $q\ne p$ 对应的项均含有因子 $p^{m_p}$，故 $a_0\equiv a_pD_pu_p\equiv a_p\pmod{p^{m_p}}$，即 $|a_0-a_p|_p\le p^{-m_p}$。由强三角不等式得 $|a_0-z_p|_p\le\max(|a_0-a_p|_p,|a_p-z_p|_p)\le p^{-m_p}$。
+
+若整数 $a$ 也满足上述全部 $p$ 进不等式，则对每个 $p$ 均有 $|a-a_0|_p\le p^{-m_p}$，即 $p^{m_p}\mid(a-a_0)$；由诸 $p^{m_p}$ 两两互素知 $D\mid(a-a_0)$。反之，任意 $a\in a_0+D\Z$ 均满足 $|a-a_0|_p\le p^{-m_p}$，由强三角不等式知其满足全部 $p$ 进条件。因此全部整数解恰构成公差为 $D$ 的等差数列 $a_0+D\Z$。取最接近实数 $(y-a_0)/D$ 的整数 $k$（使 $|(y-a_0)/D-k|\le 1/2$），令 $a=a_0+Dk$，即得 $|a-y|_\infty\le D/2$。
 \end{proof}
 
-例如 $a\equiv1\pmod4$、$a\equiv2\pmod3$ 的解为 $5+12\Z$。若 $y=18$，取 $a=17$。同余条件越强，实轴上相邻解的距离越大。
+例如，要求 $a\equiv 1\pmod 4$ 且 $a\equiv 2\pmod 3$，对应 $D=12$，解集为 $5+12\Z$；给定 $y=18$ 时，取 $a=17$ 满足 $|17-18|=1\le 6$。可见，有限处施加的同余条件越强（$D$ 越大），实轴上相邻整数解的间距 $D$ 也随之拉大。
 
 \begin{center}
 \begin{tikzpicture}[x=.31cm]
@@ -22,70 +29,99 @@
 \draw[cutline] (18,0)--(18,1) node[above] {$y=18$};
 \foreach \x in {11,23}\draw[sea] (\x,.28)--(\x,.56) node[above] {$\x$};
 \end{tikzpicture}
-\figtext{实轴上的同余解。区间 $[11,23]$ 内的每个数与解 $17$ 的距离都不超过 $6$。}
+\figtext{实轴上同余方程组 $a\equiv 1\pmod 4$、$a\equiv 2\pmod 3$ 的整数解（公差 $D=12$）。区间 $[11,23]$ 内的每个实数与解 $17$ 的距离均不超过 $6$。}
 \end{center}
 
-若允许分母是 $p$ 的幂，则对实数 $y$ 与正整数 $M$，取最接近 $p^M y$ 的整数 $a$，就有
+如果反过来允许分母出现素数 $p$ 的幂，则在无穷处反而可以获得更高的逼近精度：对任意实数 $y$ 与正整数 $M$，取最接近 $p^M y$ 的整数 $a$，就有
 \[
- |a/p^M-y|_\infty\le p^{-M}/2,\qquad |a/p^M|_p\le p^M .
+  \left|\frac{a}{p^M}-y\right|_\infty\le\frac{p^{-M}}{2},\qquad
+  \left|\frac{a}{p^M}\right|_p\le p^M .
 \]
-这说明在一个有限处放宽上界，可以提高无穷处的精度。
+这正是乘积公式的另一面：在某个有限处放宽上界，便能换取无穷处精度的提高。
 
-\section{有理数在各处的同时取值}
-将实数与每个素数处的一个数合起来，得到一个数组
+\section{阿代尔与对角嵌入}
+为了把无穷处与全部有限处上的逼近条件统一放在同一个坐标框架下，把一个实数与每个素数处的一个 $p$ 进数组合为一个无穷数组
 \[
- z=(z_\infty,z_2,z_3,z_5,\ldots),\qquad z_\infty\in\R,\quad z_p\in\Q_p.
+  z=(z_\infty,z_2,z_3,z_5,\ldots),\qquad z_\infty\in\R,\quad z_p\in\Q_p .
 \]
-若除有限多个素数外均有 $z_p\in\Z_p$，称这个数组为有理数域的一个\key{阿代尔}。一个有理数 $x$ 在每一处都有自然的像，故可对应到数组 $(x,x,x,\ldots)$。因为只有分母的素因子会使 $|x|_p>1$，这一数组确实满足条件。称这样的数组为对角嵌入的像。
+如果除了有限多个素数外其余全部素数均满足 $z_p\in\Z_p$（即 $|z_p|_p\le 1$），则称这样的数组 $z$ 为有理数域的一个\key{阿代尔}。每个有理数 $x\in\Q$ 在 $\R$ 与每个 $\Q_p$ 中都有自然像，因此对应于常数数组 $(x,x,x,\ldots)$；由于只有 $x$ 的既约分母的有限个素因子会使 $|x|_p>1$，这一数组必然是阿代尔。称映射 $x\mapsto(x,x,x,\ldots)$ 为有理数域的\key{对角嵌入}。
 
-对角嵌入将同时逼近写成各分量上的一组条件。一般的阿代尔可以在不同处分开选值，待求的 $x$ 却必须在所有处取同一个有理数。例如若要求 $|x|_p\le1$ 对所有素数成立，则 $x$ 只能是整数。若还要求
+在这一记法下，同时逼近问题就是要求找出一个位于对角嵌入像中的点 $(x,x,x,\ldots)$，使其落入各处指定的闭球内（在处 $v$ 中，以 $y_v$ 为中心、半径为 $\rho_v$ 的闭球指集合 $\{w:|w-y_v|_v\le\rho_v\}$）。一般的阿代尔可以在不同处独立选取分量，但对角嵌入要求在所有处取同一个有理数 $x$。特别地，若对所有素数 $p$ 均要求 $|x|_p\le 1$，则 $x$ 的分母不含任何素因子，只能是整数；若再附加条件
 \[
- |x-1|_2\le 1/4,\qquad |x-2|_3\le1/3,\qquad |x-18|_\infty\le1,
+  |x-1|_2\le\frac14,\qquad |x-2|_3\le\frac13,\qquad |x-18|_\infty\le 1,
 \]
-便回到上一节的计算，唯一解为 $17$。若把最后一个半径减为 $1/2$，解集即为空。这个例子也说明为何要在没有特别指定的有限处保留整性条件。
+便回到上一节的同余方程组，唯一解为 $x=17$；若把无穷处半径收紧为 $1/2$，解集则变为空集。这个例子说明，在没有特别放宽的有限处保留整性条件 $|x|_p\le 1$ 是必要的——否则允许任意分母后，有理数在实轴上稠密，总能落入任意小区间。
 
-\section{两个实嵌入下的矩形}
-在 $\Q(\sqrt2)$ 中，给定整数 $q\ge0$ 与实数 $0<\delta\le1$。我们要求 $\xi\in 2^q\Z[\sqrt2]$，且 $|\xi-1|\le\delta$。第一个条件保证取迹时的整除性，第二个条件使乘以 $\xi$ 不致过多改变第一个嵌入处的值。还需知道为此付出的代价，即 $|\xi'|$ 可以多大。
+\section{实二次域中的乘数构造}
+现在转到实二次域 $K=\Q(\sqrt2)$。为了借助域迹把 $\Z[\sqrt2]$ 上的张量转化为被 $2^q$ 整除的整数张量，同时尽量不扰动第一个嵌入处的值，需要构造一个满足下述三个要求的乘数 $\xi\in\Q(\sqrt2)$：
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item 整除条件 $\xi\in 2^q\Z[\sqrt2]$（其中 $q\ge 0$ 为整数），以保证取迹后各项被 $2^q$ 整除；
+  \item 逼近条件 $|\xi-1|\le\delta$（其中 $0<\delta\le 1$），使乘以 $\xi$ 几乎不改变第一个嵌入处的张量；
+  \item 尽量限制共轭 $|\xi'|$ 的增长幅度，以控制第二个嵌入处所付出的大小代价。
+\end{enumerate}
 
 \begin{prop}[二次域中的乘数]\label{pr:mult}
-存在这样的 $\xi$，且 $|\xi'|\le 6\cdot 2^{2q}/\delta$。
+对任意整数 $q\ge 0$ 与实数 $0<\delta\le 1$，存在 $\xi\in 2^q\Z[\sqrt2]$ 同时满足
+\[
+  |\xi-1|\le\delta,\qquad |\xi'|\le 6\cdot\frac{2^{2q}}{\delta}.
+\]
 \end{prop}
 \begin{proof}
-记 $a=\sqrt2-1$，取最小非负整数 $n$ 使 $s=2^qa^n\le\delta/2$。由最小性 $s>a\delta/2$。先在实数范围内解 $s(u+v\sqrt2)=1$、$s'(u-v\sqrt2)=0$，得到 $u=1/(2s)$、$v=1/(2\sqrt2\,s)$。将 $u,v$ 分别取最近整数 $k,l$，令 $\xi=s(k+l\sqrt2)$。两项取整误差均不超过 $1/2$，又 $|s'|=2^{2q}/s$，故
+记单位 $a=\sqrt2-1\in(0,1)$，其共轭为 $a'=-\sqrt2-1=-1/a$。因 $2^q\ge 1>\delta/2$ 且 $a^n\to 0$，存在最小的正整数 $n\ge 1$ 使 $s=2^q a^n\le\delta/2$。由 $n$ 的最小性，$2^q a^{n-1}>\delta/2$，故 $s>a\delta/2$。又 $s'=2^q(a')^n=2^q(-1/a)^n$，所以
 \[
- |\xi-1|\le\frac{1+\sqrt2}{2}s<\delta,\qquad
- |\xi'|\le\frac{1+\sqrt2}{2}|s'|
- <\frac{1+\sqrt2}{a}\frac{2^{2q}}\delta .
+  |s'|=2^q a^{-n}=\frac{2^{2q}}{2^q a^n}=\frac{2^{2q}}{s}.
 \]
-因 $(1+\sqrt2)/a=3+2\sqrt2<6$，得到所需上界。
-\end{proof}
-\section{取迹所得的张量分解}
-对 $\Z[\sqrt2]$ 上的张量 $T$ 与正整数 $t$，取命题~\ref{pr:mult} 的 $\xi$，逐项取迹，得到
-\[
- G=\Tr(\xi T^{\otimes t})
-   =\xi T^{\otimes t}+\xi'(T')^{\otimes t}.
-\]
-取迹作用在每一个乘积系数上。一般不能把它移入张量幂，因为域迹只保证加法与有理数倍的线性。由 $\xi\in2^q\Z[\sqrt2]$ 知 $G$ 各项均能被 $2^q$ 整除。对同形的整数张量 $X$，移项得
-\begin{equation}\label{eq:trace-expand}
- X^{\otimes t}=-\xi'(T')^{\otimes t}+G+
-                   (X^{\otimes t}-\xi T^{\otimes t}).
-\end{equation}
-若 $T$ 接近 $X$，最后的括号可以用逐个替换因子的方法估计。具体地，
-\[
- X^{\otimes t}-T^{\otimes t}
- =\sum_{i=1}^t T^{\otimes(i-1)}\otimes(X-T)\otimes X^{\otimes(t-i)} .
-\]
-这里零次幂表示各点的一维占位。将每个差拆开后，相邻两项相消，故上式成立。由范数乘法公式，若 $M=\max(\|X\|_F,\|T\|_F)$，则
-\[
- \|X^{\otimes t}-\xi T^{\otimes t}\|_F
- \le t M^{t-1}\|X-T\|_F+\delta M^t .
-\]
-这样便得到所需的整除项与范数误差，但首项的系数未必是二进有理数。下一章将证明，若这一项由适当的多项式给出，就能同时控制分母与谱值。
 
-\lead{一般数域的情形}原论文引理~16.3 用各处的球来表述同时逼近，其中球指形如 $|x-y_v|_v\le2^{r_v}$ 的集合。有限处的半径须为该处某个非零元素的绝对值，且除有限多个处外均取以零为中心的闭单位球。该引理给出的充分条件为 $\sum_vd_vr_v\ge C_K$，其中 $C_K$ 仅依赖数域。上面两个命题分别给出了本书将用的两种直接构造。
+在实数范围内解线性方程组 $s(u+v\sqrt2)=1$ 与 $s'(u-v\sqrt2)=0$：由后式得 $u=v\sqrt2$，代入前式得 $2su=1$，即 $u=1/(2s)$、$v=1/(2\sqrt2\,s)$。分别取最接近 $u,v$ 的整数 $k,l\in\Z$（使 $|k-u|\le 1/2$ 且 $|l-v|\le 1/2$），令
+\[
+  \xi=s(k+l\sqrt2).
+\]
+因为 $s=2^q a^n\in 2^q\Z[\sqrt2]$ 且 $k+l\sqrt2\in\Z[\sqrt2]$，显然有 $\xi\in 2^q\Z[\sqrt2]$。利用 $1=s(u+v\sqrt2)$ 与 $0=s'(u-v\sqrt2)$ 分别估计两个嵌入处的误差：
+\[
+  |\xi-1|=s\bigl|(k-u)+(l-v)\sqrt2\bigr|
+  \le\frac{1+\sqrt2}{2}\,s
+  \le\frac{1+\sqrt2}{4}\,\delta<\delta ,
+\]
+以及
+\[
+  |\xi'|=|s'|\bigl|(k-u)-(l-v)\sqrt2\bigr|
+  \le\frac{1+\sqrt2}{2}\,|s'|
+  =\frac{1+\sqrt2}{2}\cdot\frac{2^{2q}}{s}
+  <\frac{1+\sqrt2}{a}\cdot\frac{2^{2q}}{\delta}.
+\]
+计算得 $(1+\sqrt2)/a=(1+\sqrt2)^2=3+2\sqrt2<6$，即证得 $|\xi'|\le 6\cdot 2^{2q}/\delta$。
+\end{proof}
+
+\section{取迹所得的张量分解}
+设 $T$ 是固定标准基下坐标均属于 $\Z[\sqrt2]$ 的张量，$t\ge 1$ 为正整数。取命题~\ref{pr:mult} 构造的乘数 $\xi\in 2^q\Z[\sqrt2]$，对张量幂 $\xi T^{\otimes t}$ 逐项取域迹，得到
+\[
+  G=\Tr(\xi T^{\otimes t})=\xi T^{\otimes t}+\xi'(T')^{\otimes t}
+\]
+（由第十七章，共轭嵌入与标量乘法、张量积均可交换，故每个系数的共轭恰好给出 $\xi'(T')^{\otimes t}$）。
+注意，这里必须先作 $t$ 次张量幂再逐项取域迹，而不能把域迹移入张量幂内部——因为域迹仅满足 $\Q$-线性性，一般不保持乘法。由于 $T^{\otimes t}$ 的每个系数均属于 $\Z[\sqrt2]$ 而 $\xi\in 2^q\Z[\sqrt2]$，乘积 $\xi T^{\otimes t}$ 的每个系数都形如 $2^q(c+d\sqrt2)$（$c,d\in\Z$），取域迹后为 $2^{q+1}c\in 2^q\Z$，故 $G$ 是逐项被 $2^q$ 整除的整数张量。
+
+对任意与 $T$ 同形的整数张量 $X$，将上式移项改写为
+\begin{equation}\label{eq:trace-expand}
+  X^{\otimes t}=-\xi'(T')^{\otimes t}+G+\bigl(X^{\otimes t}-\xi T^{\otimes t}\bigr).
+\end{equation}
+当第一个嵌入下的 $T$ 接近目标 $X$ 时，末尾一项的 Frobenius 范数可以通过“先拆出 $1-\xi$、再逐个替换因子”的方法精确控制。具体地，写 $X^{\otimes t}-\xi T^{\otimes t}=(X^{\otimes t}-T^{\otimes t})+(1-\xi)T^{\otimes t}$，并利用伸缩恒等式
+\[
+  X^{\otimes t}-T^{\otimes t}
+  =\sum_{i=1}^t T^{\otimes(i-1)}\otimes(X-T)\otimes X^{\otimes(t-i)}
+\]
+（约定零次张量幂表示各点的一维占位；将和式中每个 $X-T$ 拆成两项后，相邻正负项两两相消，仅余首项 $X^{\otimes t}$ 与末项 $-T^{\otimes t}$）。记 $M=\max(\|X\|_F,\|T\|_F)$，结合三角不等式、Frobenius 范数乘法公式与 $|1-\xi|\le\delta$，得
+\[
+  \|X^{\otimes t}-\xi T^{\otimes t}\|_F
+  \le\|X^{\otimes t}-T^{\otimes t}\|_F+|1-\xi|\,\|T\|_F^t
+  \le tM^{t-1}\|X-T\|_F+\delta M^t .
+\]
+
+至此，式~\eqref{eq:trace-expand} 已经具备了双误差分解所需的整除误差 $G$ 与受控的范数误差，但主项 $-\xi'(T')^{\otimes t}$ 的系数通常为无理数（在一般数域的复嵌入下甚至是复数），未必是分母受控的二进有理数。下一章将引入多项式证书，证明如何在保持谱值上界的同时将这一主项化归为分母受控的二进有理张量。
+
+\lead{一般数域的情形}原论文引理~16.3 在一般数域 $K$ 上用各处的闭球表述上述同时逼近：在每个处 $v$ 给定球 $|x-y_v|_v\le 2^{r_v}$（要求有限处的半径 $2^{r_v}$ 等于该处某个非零元素的绝对值，且除有限多个有限处外均取以零为中心的闭单位球 $|x|_v\le 1$），只要加权对数半径之和满足 $\sum_v d_v r_v\ge C_K$（其中常数 $C_K$ 仅依赖数域 $K$），就必存在 $x\in K$ 同时落入全部闭球。命题~\ref{pr:cover-q} 与命题~\ref{pr:mult} 分别给出了本书第六篇所用的两种初等直接构造。
 
 \problems
 \begin{tasks}
-\item 求满足 $a\equiv3\pmod8$、$a\equiv4\pmod9$ 且最接近 $100$ 的整数。
-\item 令 $x=1+\sqrt2$，比较 $\Tr(x^2)$ 与 $\Tr(x)^2$。若 $T$ 只有一个系数 $x$，解释式~\eqref{eq:trace-expand} 中为何应在取幂之后取迹。
+\item 求同时满足 $a\equiv 3\pmod 8$ 与 $a\equiv 4\pmod 9$ 且最接近 $100$ 的整数 $a$。
+\item 令 $x=1+\sqrt2$，分别计算 $\Tr(x^2)$ 与 $\Tr(x)^2$。若张量 $T$ 仅含单个系数 $x$，据此说明式~\eqref{eq:trace-expand} 中为何必须在取张量幂之后再取域迹。
 \end{tasks}
