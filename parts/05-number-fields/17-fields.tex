@@ -18,7 +18,7 @@
   \sigma(xy)=\sigma(x)\sigma(y),\qquad
   \sigma(1)=1,
 \]
-则称 $\sigma$ 为数域 $K$ 的一个\key{嵌入}。由 $\sigma(1)=1$ 与加减法封闭性，$\sigma$ 固定每个整数；再由乘法与除法封闭性，$\sigma$ 固定每个有理数 $q\in\Q$。以 $K=\Q(\sqrt2)$ 为例，任何嵌入都必满足 $\sigma(\sqrt2)^2=\sigma(2)=2$，故 $\sigma(\sqrt2)$ 只能取 $\sqrt2$ 或 $-\sqrt2$。直接验证可知两个映射 $a+b\sqrt2\mapsto a+b\sqrt2$ 与 $a+b\sqrt2\mapsto a-b\sqrt2$ 均保持加法、乘法与 $1$ 且均为单射，因此 $\Q(\sqrt2)$ 恰有两个嵌入。下文记 $x=a+b\sqrt2$ 的共轭像为 $x'=a-b\sqrt2$，称为 $x$ 的\key{共轭}。
+则称 $\sigma$ 为数域 $K$ 的一个\key{嵌入}。由 $\sigma(1)=1$ 及 $\sigma$ 保持加法（从而保持 $0$ 与相反数），$\sigma$ 固定每个整数；再由 $\sigma$ 保持乘法（从而保持非零元的倒数），$\sigma$ 固定每个有理数 $q\in\Q$。以 $K=\Q(\sqrt2)$ 为例，任何嵌入都必满足 $\sigma(\sqrt2)^2=\sigma(2)=2$，故 $\sigma(\sqrt2)$ 只能取 $\sqrt2$ 或 $-\sqrt2$。直接验证可知两个映射 $a+b\sqrt2\mapsto a+b\sqrt2$ 与 $a+b\sqrt2\mapsto a-b\sqrt2$ 均保持加法、乘法与 $1$ 且均为单射，因此 $\Q(\sqrt2)$ 恰有两个嵌入。下文记 $x=a+b\sqrt2$ 的共轭像为 $x'=a-b\sqrt2$，称为 $x$ 的\key{共轭}。
 
 对于固定标准基下坐标均属于 $K$ 的张量 $T$，记 $\sigma(T)$ 为把嵌入 $\sigma$ 逐项作用于 $T$ 的每个系数后所得的复张量（当 $K=\Q(\sqrt2)$ 时简记共轭像为 $T'$）。由于 $\sigma$ 保持加法与乘法，当参与运算的张量与线性映射在选定标准基下的系数均属于 $K$ 并同时施加同一嵌入 $\sigma$ 时，矩阵乘法、张量积、张量限制与行列式运算均可与 $\sigma$ 交换。特别地，矩阵的任意子式在嵌入后恰好等于原子式的像，且非零元仍映为非零元（因 $\sigma$ 为单射且 $\sigma(0)=0$），因此\emph{精确矩阵秩}在任何嵌入下都保持不变；但是，矩阵与低秩矩阵的\emph{近似距离}却高度依赖嵌入后各项的绝对值大小，正如篇首的 $U_n$ 与 $U'_n$ 所示。
 

@@ -18,7 +18,7 @@
 进一步检查等价类上的代数运算法则：
 \begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
 \item \textbf{交换律与结合律}：在各顶点施加可逆线性映射 $(v,u)\mapsto(u,v)$ 可互换 $X\oplus Y$ 与 $Y\oplus X$，施加 $v\otimes u\mapsto u\otimes v$ 可互换 $X\otimes Y$ 与 $Y\otimes X$；结合律同理可由各点上的自然可逆重排映射实现。
-\item \textbf{分配律}：另取张量 $Z\in\bigotimes_{P\in S}W_P$，由各顶点上的自然线性同构 $V_P\otimes(U_P\oplus W_P)\cong (V_P\otimes U_P)\oplus(V_P\otimes W_P)$，立得 $X\otimes(Y\oplus Z)\sim (X\otimes Y)\oplus(X\otimes Z)$。
+\item \textbf{分配律}：另取张量 $Z\in\bigotimes_{P\in S}W_P$，由各顶点上的自然线性同构 $V_P\otimes(U_P\oplus W_P)\cong (V_P\otimes U_P)\oplus(V_P\otimes W_P)$（$v\otimes(u,w)\mapsto(v\otimes u,\,v\otimes w)$），立得 $X\otimes(Y\oplus Z)\sim (X\otimes Y)\oplus(X\otimes Z)$。
 \item \textbf{加法与乘法单位元}：任意两个张量空间中的零张量都可通过各点取零映射互相限制，因而所有零张量构成同一个等价类，记作 $0$。对任意 $X\in\bigotimes_{P\in S}V_P$，在各顶点通过嵌入 $v\mapsto(v,0)$ 可将 $X$ 映为 $X\oplus 0$（故 $X\oplus 0\preceq X$），通过投影 $(v,u)\mapsto v$ 可由 $X\oplus 0$ 恢复 $X$（故 $X\preceq X\oplus 0$），因此 $X\oplus 0\sim X$，$0$ 是直和的加法单位元。由零张量在任一组基下的系数均为零，还可得 $0\otimes X\sim0$。乘法单位元则是在每个点均取一维空间 $\C$ 与基向量 $1$ 的张量 $\oneS=D_S(1)$：利用互逆映射 $1\otimes v\mapsto v$ 与 $v\mapsto 1\otimes v$ 立得 $\oneS\otimes X\sim X$。
 \end{itemize}
 像非负整数 $\mathbb{Z}_{\ge 0}$ 一样，这种带有满足交换律、结合律、分配律及单位元的加法（$\oplus$）与乘法（$\otimes$），但不要求存在加法逆元（直和不能相减抵消）的代数结构，称为\key{交换半环}。为书写简明，下文仍用张量本身表示其等价类。
@@ -30,10 +30,10 @@
 \]
 事实上，设 $X\in\bigotimes_{P\in S}V_P$。在每个顶点 $P\in S$ 处，$D_S(m)\otimes X$ 的向量空间为 $\C^m\otimes V_P$，而 $X^{\oplus m}$ 的向量空间为 $m$ 重直和 $V_P^{\oplus m}=\underbrace{V_P\oplus\cdots\oplus V_P}_{m}$。定义可逆线性映射 $\Phi_P:\C^m\otimes V_P\to V_P^{\oplus m}$ 为
 \[
-  \Phi_P(e_j\otimes v)=(0,\ldots,0,\underbrace{v}_{\text{第 }j\text{ 块}},0,\ldots,0)
+  \Phi_P(e_j\otimes v)=(0,\ldots,0,\underbrace{v}_{\text{下标 }j\text{ 块}},0,\ldots,0)
   \qquad(j=0,\ldots,m-1).
 \]
-由于 $D_S(m)=\sum_{j=0}^{m-1}\bigotimes_{P\in S}e_j^{(P)}$ 的第 $j$ 项在所有顶点都取相同的下标 $j$，将乘积映射 $\bigotimes_{P\in S}\Phi_P$ 作用在 $D_S(m)\otimes X$ 上时，第 $j$ 项恰好落入每个顶点的第 $j$ 个直和块，拼成第 $j$ 份 $X$，从而得到 $X^{\oplus m}$。因各 $\Phi_P$ 均可逆，故 $D_S(m)\otimes X\sim X^{\oplus m}$。
+由于 $D_S(m)=\sum_{j=0}^{m-1}\bigotimes_{P\in S}e_j^{(P)}$ 的第 $j$ 项在所有顶点都取相同的下标 $j$，将乘积映射 $\bigotimes_{P\in S}\Phi_P$ 作用在 $D_S(m)\otimes X$ 上时，第 $j$ 项恰好落入每个顶点的下标 $j$ 对应的直和块，拼成第 $j$ 份 $X$，从而得到 $X^{\oplus m}$。因各 $\Phi_P$ 均可逆，故 $D_S(m)\otimes X\sim X^{\oplus m}$。
 
 注意这里必须要求指标 $j$ 由全部顶点 $S$ 共享：若仅由真子集 $I\subsetneq S$ 共享，则在 $P\notin I$ 处空间并未乘以 $\C^m$，无法把该点拆成 $m$ 个互不相交的直和块。
 \end{exmp}
@@ -48,7 +48,7 @@
   \varphi(X\oplus Y)&=\varphi(X)+\varphi(Y),\\
   \varphi(X\otimes Y)&=\varphi(X)\varphi(Y),
 \end{align*}
-则称 $\varphi$ 为 $S$ 上的一个\key{谱点}（即保持限制单调性的半环同态）。全体谱点构成的集合记为 $\specS$，称为 $S$ 上张量的\key{渐近谱}。
+则称 $\varphi$ 为 $S$ 上的一个\key{谱点}（即保持加法、乘法、单位元且保持限制单调性的映射，代数上称为半环同态）。全体谱点构成的集合记为 $\specS$，称为 $S$ 上张量的\key{渐近谱}。
 \end{defn}
 
 \begin{exmp}[非平凡割给出的谱点]\label{ex:cut-point}
@@ -116,7 +116,7 @@
   \log\varphi\left(\sum_{j=1}^m T_j\right)
     \le\max_{1\le j\le m}\log\varphi(T_j)+\log m,
 \]
-附加项 $\log m$ 与各顶点局部空间的维数完全无关。关键在于，上述估计自始至终固定同一个谱点 $\varphi$；而在第四章末尾的割秩积分 $J$ 中，不同的割对应着不同的谱点，先逐割取对数再积分便破坏了这一统一上界。
+附加项 $\log m$ 与各顶点向量空间的维数完全无关。关键在于，上述估计自始至终固定同一个谱点 $\varphi$；而在第四章末尾的割秩积分 $J$ 中，不同的割对应着不同的谱点，先逐割取对数再积分便破坏了这一统一上界。
 
 \problems
 \begin{tasks}

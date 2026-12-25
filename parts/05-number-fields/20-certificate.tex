@@ -76,9 +76,9 @@
 
 \emph{第一步：取实部并统计多项式规模。}由于 $X^{\otimes t}$ 与 $G$ 均为实系数张量，逐项取实部得 $X^{\otimes t}=\operatorname{Re}Z+G+\operatorname{Re}L$，且 $\|\operatorname{Re}L\|_F\le\|L\|_F$。因每个证书多项式 $\Phi_{ji}$ 具有整系数，$\overline{\Phi_{ji}(z^{(ji)})}=\Phi_{ji}(\overline{z^{(ji)}})$；将 $c_j/2$ 及其共轭 $\overline{c_j}/2$ 也视作附加变量，便由 $\operatorname{Re}Z=(Z+\overline Z)/2$ 把 $\operatorname{Re}Z$ 写为至多 $2m$ 个张量积之和，且仍为整系数多项式。
 
-记所有证书共用的总次数与系数对数绝对值之和的多项式上界为 $C_1 J^{a_1}$（$C_1,a_1>0$ 与 $B$ 无关）。每个 $t$ 重张量积（再乘标量变量）的次数相加、系数绝对值之和相乘，再将至多 $2m$ 项相加仅在对数上增加 $\log(2m)$。故 $\operatorname{Re}Z$ 各坐标多项式的总次数至多为 $d=1+\lfloor t C_1 J^{a_1}\rfloor$、系数绝对值之和至多为 $2^h$（$h=t C_1 J^{a_1}+\log(2m)$）。结合 $\log m$ 的假设，可见 $d,h$ 关于 $J,t$ 有多项式上界，且 $\log d\le\log(1+t)+O(\log J)$ 中的隐含常数与 $B$ 无关。
+记所有证书共用的总次数与系数绝对值之和的对数的多项式上界为 $C_1 J^{a_1}$（$C_1,a_1>0$ 与 $B$ 无关）。每个 $t$ 重张量积（再乘标量变量）的次数相加、系数绝对值之和相乘，再将至多 $2m$ 项相加仅在对数上增加 $\log(2m)$。故 $\operatorname{Re}Z$ 各坐标多项式的总次数至多为 $d=1+\lfloor t C_1 J^{a_1}\rfloor$、系数绝对值之和至多为 $2^h$（$h=t C_1 J^{a_1}+\log(2m)$）。结合 $\log m$ 的假设，可见 $d,h$ 关于 $J,t$ 有多项式上界，且 $\log d\le\log(1+t)+O(\log J)$ 中的隐含常数与 $B$ 无关。
 
-\emph{第二步：参数的高精度二进取舍。}记全部参数（含 $c_j/2$ 及其共轭）绝对值的 $\log^+$ 的共同上界为 $M\ge 1$，由假设 $M\le(1+t)^C 2^{CJ^a}$。取定与 $B$ 无关的常数 $c=a+2$，令 $s=\lceil 2^{J^{a+2}}\rceil$。对任意固定的 $B$（$t=J^B$ 为 $J$ 的多项式），因 $(1+J^B)^C 2^{CJ^a}<2^{J^{a+1}}$ 在 $J$ 充分大时成立，而 $d,h,\frac{t}{2}\log D_X$ 仅为 $J$ 的多项式，故充分大的 $J$ 满足
+\emph{第二步：参数的高精度二进取舍。}记全部参数（含 $c_j/2$ 及其共轭）绝对值的 $\log^+$ 的共同上界为 $M\ge 1$，由假设 $M\le(1+t)^C 2^{CJ^a}$。令 $s=\lceil 2^{J^{a+2}}\rceil$（指数 $a+2$ 与 $B$ 无关）。对任意固定的 $B$（$t=J^B$ 为 $J$ 的多项式），因 $(1+J^B)^C 2^{CJ^a}<2^{J^{a+1}}$ 在 $J$ 充分大时成立，而 $d,h,\frac{t}{2}\log D_X$ 仅为 $J$ 的多项式，故充分大的 $J$ 满足
 \[
   d(M+1)+h+\frac{t}{2}\log D_X+\log d+1<\frac{s}{2}.
 \]

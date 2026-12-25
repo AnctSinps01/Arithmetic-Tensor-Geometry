@@ -7,7 +7,7 @@
   L_{\theta,t}=\{P\in S:\langle P,u_\theta\rangle\le t\},\qquad
   R_{\theta,t}=\{P\in S:\langle P,u_\theta\rangle>t\},
 \]
-记所得的割为 $\cut_{\theta,t}=L_{\theta,t}\mid R_{\theta,t}$。当 $t$ 落在所有投影值的范围之外时，两侧中必有一侧为空（即平凡割），此时未将任何顶点分开、不提供有效约束；对此我们约定，任意非零张量在平凡割上的割秩为 $1$，从而其对数割秩为 $0$，在积分中不产生贡献。
+记所得的割为 $\cut_{\theta,t}=L_{\theta,t}\mid R_{\theta,t}$。当 $t<\min_{P\in S}\langle P,u_\theta\rangle$ 或 $t\ge\max_{P\in S}\langle P,u_\theta\rangle$ 时，两侧中必有一侧为空（即平凡割），此时未将任何顶点分开、不提供有效约束；对此我们约定，任意非零张量在平凡割上的割秩为 $1$，从而其对数割秩为 $0$，在积分中不产生贡献。
 
 \begin{center}
 \begin{tikzpicture}[scale=.94]

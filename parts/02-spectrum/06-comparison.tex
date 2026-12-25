@@ -74,7 +74,7 @@
 \]
 其中用到了第一章习题~1.2（$D_S(2)^{\otimes\ell}\sim D_S(2^\ell)$）与例~\ref{ex:copies}。由此可得 $b_{k\ell}\le C_k 2^\ell$。
 
-对一般的正整数 $n$，作带余除法 $n=k\ell+r$（$0\le r<k$），利用 $b_{p+q}\le b_p b_q$ 得
+对任意 $n\ge k$，作带余除法 $n=k\ell+r$（$\ell\ge 1$，$0\le r<k$），利用 $b_{p+q}\le b_p b_q$ 得
 \[
   b_n\le b_{k\ell}\,b_r\le C_k 2^\ell\max_{0\le j<k}b_j.
 \]
@@ -83,7 +83,7 @@
   0\le\frac{\log b_n}{n}
     \le\frac{1}{k}+\frac{\log\bigl(C_k\max_{0\le j<k}b_j\bigr)}{n}.
 \]
-先固定 $k$ 并令 $n\to\infty$，右端第二项趋于零，故 $\limsup_{n\to\infty}(\log b_n)/n\le 1/k$。由于 $k\ge 1$ 任意，再令 $k\to\infty$ 即得 $\lim_{n\to\infty}(\log b_n)/n=0$。取 $m_n=b_n$，即证 $X\asres Y$。
+先固定 $k$ 并令 $n\to\infty$，右端第二项趋于零，故 $\limsup_{n\to\infty}(\log b_n)/n\le 1/k$（这里上极限 $\limsup_{n\to\infty}x_n=\lim_{N\to\infty}\sup_{n\ge N}x_n$ 与下极限 $\liminf_{n\to\infty}x_n=\lim_{N\to\infty}\inf_{n\ge N}x_n$ 分别表示数列尾部上界与下界的极限，两者相等当且仅当通常极限存在）。由于 $k\ge 1$ 任意，再令 $k\to\infty$ 即得 $\lim_{n\to\infty}(\log b_n)/n=0$。取 $m_n=b_n$，即证 $X\asres Y$。
 \end{proof}
 
 \section{渐近秩与渐近次秩}
@@ -93,7 +93,7 @@
   \qquad
   \widetilde Q(T)=\lim_{n\to\infty}Q(T^{\otimes n})^{1/n}.
 \]
-先确认这两个极限均存在。若 $X$ 与 $Y$ 分别可写成 $R(X)$ 项与 $R(Y)$ 项简单张量之和，将两式相乘即得 $X\otimes Y$ 的 $R(X)R(Y)$ 项简单张量分解，故 $R(X\otimes Y)\le R(X)R(Y)$。同理，若 $D_S(q_1)\preceq X$ 且 $D_S(q_2)\preceq Y$，作张量积得 $D_S(q_1 q_2)\sim D_S(q_1)\otimes D_S(q_2)\preceq X\otimes Y$，故 $Q(X\otimes Y)\ge Q(X)Q(Y)$。取对数后，$\{\log R(T^{\otimes n})\}$ 是非负次可加数列，由第二章的 Fekete 引理知 $\lim_{n\to\infty}\frac1n\log R(T^{\otimes n})$ 存在；对次秩而言，由命题~\ref{pr:rank-bounds} 知 $1\le Q(T^{\otimes n})\le R(T^{\otimes n})\le R(T)^n$，于是数列 $a_n=n\log R(T)-\log Q(T^{\otimes n})$ 非负且次可加，再次应用 Fekete 引理立知 $\lim_{n\to\infty}\frac1n\log Q(T^{\otimes n})$ 亦存在。
+先确认这两个极限均存在。若 $X$ 与 $Y$ 分别可写成 $R(X)$ 项与 $R(Y)$ 项简单张量之和，将两式相乘即得 $X\otimes Y$ 的 $R(X)R(Y)$ 项简单张量分解，故 $R(X\otimes Y)\le R(X)R(Y)$。同理，若 $D_S(q_1)\preceq X$ 且 $D_S(q_2)\preceq Y$，作张量积得 $D_S(q_1 q_2)\sim D_S(q_1)\otimes D_S(q_2)\preceq X\otimes Y$（在各点对下标对 $(j_1,j_2)$ 作一致双射重标），故 $Q(X\otimes Y)\ge Q(X)Q(Y)$。取对数后，$\{\log R(T^{\otimes n})\}$ 是非负次可加数列，由第二章的 Fekete 引理知 $\lim_{n\to\infty}\frac1n\log R(T^{\otimes n})$ 存在；对次秩而言，由命题~\ref{pr:rank-bounds} 知 $1\le Q(T^{\otimes n})\le R(T^{\otimes n})\le R(T)^n$，于是数列 $a_n=n\log R(T)-\log Q(T^{\otimes n})$ 非负且次可加，再次应用 Fekete 引理立知 $\lim_{n\to\infty}\frac1n\log Q(T^{\otimes n})$ 亦存在。
 
 \begin{prop}[渐近秩的上确界公式]\label{pr:asym-rank}
 对任意非零张量 $T$，有
@@ -104,7 +104,7 @@
 \begin{proof}
 记右端为 $\rho$。对任意 $\varphi\in\specS$ 与 $n\ge 1$，由命题~\ref{pr:rank-bounds} 得 $\varphi(T)^n=\varphi(T^{\otimes n})\le R(T^{\otimes n})$，两端开 $n$ 次方根并令 $n\to\infty$，即得 $\varphi(T)\le\widetilde R(T)$，取上确界有 $\rho\le\widetilde R(T)$。
 
-反过来，由命题~\ref{pr:rank-bounds} 知 $\rho\ge 1$。固定正整数 $k$，令 $a_k=\lfloor\rho^k\rfloor+1$，则对每个谱点 $\varphi\in\specS$ 均有严格不等式
+反过来，由命题~\ref{pr:rank-bounds} 知 $1\le\rho\le R(T)<\infty$。固定正整数 $k$，令 $a_k=\lfloor\rho^k\rfloor+1$，则对每个谱点 $\varphi\in\specS$ 均有严格不等式
 \[
   \varphi(T^{\otimes k})=\varphi(T)^k\le\rho^k<a_k=\varphi(D_S(a_k)).
 \]
@@ -120,7 +120,7 @@
 
 对于渐近次秩，命题~\ref{pr:rank-bounds} 同样直接给出上界 $\widetilde Q(T)\le\inf_{\varphi\in\specS}\varphi(T)$。证明反向不等式时，定理~\ref{thm:strict} 会在输入端引入一个额外的直和重数 $C_k$；只要 $T$ 自身至少能提取出一个二值共享指标（即 $Q(T)\ge 2$），就可以用固定份数的 $T$ 把这份额外重数吸收掉。下面的命题足以应对第七章的三角形张量。
 
-\begin{prop}[具有非平凡对角限制的张量]\label{pr:asym-subrank}
+\begin{prop}[渐近次秩的下确界公式]\label{pr:asym-subrank}
 若非零张量 $T$ 满足 $Q(T)\ge 2$，则
 \[
   \widetilde Q(T)=\inf_{\varphi\in\specS}\varphi(T).

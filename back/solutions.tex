@@ -14,7 +14,7 @@
 
 \lead{2.2}在 $A,B$ 处取恒等映射 $I_d$，在 $C$ 处取线性形式 $M_C:\C^d\to\C$ 满足 $M_C(e_j)=1$（对所有 $j=0,\ldots,d-1$），作用在 $D_{ABC}(d)$ 上即得 $\sum_{j=0}^{d-1}e_j\otimes e_j\otimes 1=D_{AB}(d)$，故 $D_{AB}(d)\preceq D_{ABC}(d)$。反过来，在 $D_{AB}(d)$ 中，点 $C$ 处仅有一维平凡空间 $\C$（基向量记为 $v=1$），因此经任意局部线性映射 $M_A,M_B,M_C$ 后，输出必为 $(\sum_{j=0}^{d-1} M_A e_j\otimes M_B e_j)\otimes M_C v$。将点 $C$ 排为行标、$(A,B)$ 排为列标写成矩阵，输出矩阵的每一列都是 $M_C v$ 的标量倍，秩至多为 $1$；而目标 $D_{ABC}(d)$ 对应的矩阵包含 $d$ 个线性无关的标准基向量 $e_0,\ldots,e_{d-1}$ 作为列，秩为 $d>1$，故当 $d>1$ 时 $D_{ABC}(d)\preceq D_{AB}(d)$ 不成立。
 
-\lead{2.3}若 $T=(\bigotimes_{P\in S}M_P)X$ 且 $X=(\bigotimes_{P\in S}N_P)Y$，则由张量积映射的复合规则有 $T=\bigl(\bigotimes_{P\in S}(M_P N_P)\bigr)Y$，故 $T\preceq Y$，传递性得证。若实现 $T\preceq X$ 的每个 $M_P$ 均可逆，则在各顶点分别施加逆映射 $M_P^{-1}$ 即得 $X=(\bigotimes_{P\in S}M_P^{-1})T$，从而 $X\preceq T$，两个张量互为限制。
+\lead{2.3}若 $T=(\bigotimes_{P\in S}M_P)X$ 且 $X=(\bigotimes_{P\in S}N_P)Y$，则由张量积映射的复合规则（对简单张量 $\bigotimes_{P\in S}v_P$，先后作用两个乘积映射得 $\bigotimes_{P\in S}M_P(N_P v_P)$，按线性性延拓即得）有 $T=\bigl(\bigotimes_{P\in S}(M_P N_P)\bigr)Y$，故 $T\preceq Y$，传递性得证。若实现 $T\preceq X$ 的每个 $M_P$ 均可逆，则在各顶点分别施加逆映射 $M_P^{-1}$ 即得 $X=(\bigotimes_{P\in S}M_P^{-1})T$，从而 $X\preceq T$，两个张量互为限制。
 
 \section*{第三章\quad 割秩与三角形下界}
 \lead{3.1}由跨割公式（命题~\ref{pr:cross}），依次隔离 $A,B,C$ 所得的割秩为：
@@ -51,7 +51,7 @@
 注：此处考察的是直和 $U\oplus V$；若两个张量原本就位于同一个向量空间中，直接相加还可能发生系数抵消，使割秩低于直和情形。
 
 \section*{第五章\quad 张量半环与谱点}
-\lead{5.1}当 $|S|=2$ 时，张量即矩阵。任一秩为 $r=\rank T$ 的非零矩阵 $T$ 均可经可逆行列变换化为分块形式 $T=P\operatorname{diag}(I_r,0)Q^{\mathsf T}$（其中 $P,Q$ 可逆）。在两端补入或删去全零行列均可通过乘积映射实现，故 $T\sim D_S(r)$。因此对任意谱点 $\varphi\in\specS$ 均有 $\varphi(T)=\varphi(D_S(r))=r=\rank T$，而零矩阵按定义满足 $\varphi(0)=0=\rank 0$。例~\ref{ex:cut-point} 已证明矩阵秩本身是谱点，故唯一性与存在性均成立。
+\lead{5.1}当 $|S|=2$ 时，张量即矩阵。任一秩为 $r=\rank T$ 的非零矩阵 $T$ 均可经可逆行列变换化为分块形式 $T=P\begin{psmallmatrix}I_r&0\\0&0\end{psmallmatrix}Q^{\mathsf T}$（其中 $P,Q$ 可逆，零块允许为空）。取 $M_A=P\begin{psmallmatrix}I_r\\0\end{psmallmatrix}$、$M_B=Q\begin{psmallmatrix}I_r\\0\end{psmallmatrix}$ 可得 $(M_A\otimes M_B)D_S(r)=T$，取 $M'_A=(I_r\ 0)P^{-1}$、$M'_B=(I_r\ 0)Q^{-1}$ 可得 $(M'_A\otimes M'_B)T=D_S(r)$，故 $T\sim D_S(r)$。因此对任意谱点 $\varphi\in\specS$ 均有 $\varphi(T)=\varphi(D_S(r))=r=\rank T$，而零矩阵按定义满足 $\varphi(0)=0=\rank 0$。例~\ref{ex:cut-point} 已证明矩阵秩本身是谱点，故唯一性与存在性均成立。
 
 \lead{5.2}两条线 $U=D_{AB}(2)$ 与 $V=D_{BC}(2)$ 在割 $A\mid BC$ 与 $C\mid AB$ 上的秩依次为 $(2,1)$ 与 $(1,2)$，故 $\psi(U)=\psi(V)=\frac{2+1}{2}=\frac32$。张量积 $U\otimes V$ 在这两个割上的秩均为 $2$（各自只有一条线横跨该割），所以
 \[
@@ -84,7 +84,7 @@
 集合 $\{1,3\}$ 不含三个互不相同的整数组成的等差数列，故没有额外的交叉保留项。输出张量恰好为 $D_{ABC}(6)$，沿三个非平凡割的割秩均为 $6$。
 
 \section*{第八章\quad 谱泛函与欧氏距离}
-\lead{8.1}若 $I$ 为单点集，两端均为 $0$。下设 $|I|\ge 2$。对任意不同的两点 $P,Q\in I$，在 $I\setminus\{P,Q\}$ 的每个顶点施加映入 $\C$ 的线性函数 $e_0\mapsto 1,\,e_1\mapsto 1$（其余点取恒等映射），作用在 $D_I(2)$ 上即得 $D_{PQ}(2)\preceq D_I(2)$；取谱值 $H$ 并对点对取最大值，得 $\max_{P,Q\in I}d_H(P,Q)\le\delta_H(I)$。
+\lead{8.1}若 $I$ 为单点集，三个量均为 $0$（空和约定为 $0$）。下设 $|I|\ge 2$。对 $P=Q$ 有 $d_H(P,P)=0\le\delta_H(I)$；对任意不同的两点 $P,Q\in I$，在 $I\setminus\{P,Q\}$ 的每个顶点施加映入 $\C$ 的线性函数 $e_0\mapsto 1,\,e_1\mapsto 1$（其余点取恒等映射），作用在 $D_I(2)$ 上即得 $D_{PQ}(2)\preceq D_I(2)$；取谱值 $H$ 并对点对取最大值，得 $\max_{P,Q\in I}d_H(P,Q)\le\delta_H(I)$。
 
 反过来，任取以 $I$ 为顶点集的一棵生成树 $T_{\text{tree}}$，在其每条边上配置一条二值线（共 $|I|-1$ 条边），并作张量积。在每个顶点 $P\in I$ 处，若与 $P$ 相连的所有树边上的下标恰好都等于同一个 $j\in\{0,1\}$，则将该张量积基向量映为 $e_j$，其余基向量均映为零。由于生成树连通，凡被保留下来的项在整棵树的所有边上必取同一个下标 $j\in\{0,1\}$，从而精确得到 $D_I(2)$。应用 $H$ 的限制单调性与张量积可加性，即得 $\delta_H(I)$ 不超过该生成树各边 $d_H$ 长度之和。
 

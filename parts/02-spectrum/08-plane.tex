@@ -10,7 +10,7 @@
 \[
   \delta_H(I)=H(D_I(2)),\qquad d_H(P,Q)=\delta_H(\{P,Q\}).
 \]
-特别地，因 $\varphi(D_S(2))=2$，有 $\delta_H(S)=a\log 2=a$。当 $I=\{P\}$ 为单点集时，$D_{\{P\}}(2)=(e_0+e_1)^{(P)}\otimes\mathbf{1}_{S\setminus\{P\}}$ 与 $\oneS$ 互为限制（在 $P$ 处取 $1\mapsto e_0+e_1$ 与 $e_0\mapsto 1,\,e_1\mapsto 0$），故 $\varphi(D_{\{P\}}(2))=\varphi(\oneS)=1$，从而 $\delta_H(\{P\})=0$。
+特别地，因 $\varphi(D_S(2))=2$，有 $\delta_H(S)=a\log 2=a$。当 $I=\{P\}$ 为单点集时，$D_{\{P\}}(2)=(e_0+e_1)^{(P)}\otimes\mathbf{1}_{S\setminus\{P\}}$（其中 $\mathbf{1}_{S\setminus\{P\}}$ 表示在 $S\setminus\{P\}$ 各点取一维空间基向量 $1$ 的张量积）与 $\oneS$ 互为限制（在 $P$ 处取 $1\mapsto e_0+e_1$ 与 $e_0\mapsto 1,\,e_1\mapsto 0$），故 $\varphi(D_{\{P\}}(2))=\varphi(\oneS)=1$，从而 $\delta_H(\{P\})=0$。
 
 \begin{prop}[对角张量的维数依赖关系]\label{pr:diagonal}
 对任意正整数 $q$ 与非空子集 $I\subseteq S$，均有
@@ -19,7 +19,7 @@
 \]
 \end{prop}
 \begin{proof}
-对任意正整数 $m$，令 $k=\lfloor m\log q\rfloor$，则 $2^k\le q^m<2^{k+1}$。一般地，当 $a\le b$ 时，在 $I$ 的每个顶点处把前 $a$ 个基向量映为自身、其余映为零（将其余点保持恒等映射），即得 $D_I(a)\preceq D_I(b)$。由此可得
+对任意正整数 $m$，令 $k=\lfloor m\log q\rfloor$，则 $2^k\le q^m<2^{k+1}$。一般地，当正整数 $u\le v$ 时，在 $I$ 的每个顶点处把前 $u$ 个基向量映为自身、其余映为零（将其余点保持恒等映射），即得 $D_I(u)\preceq D_I(v)$。由此可得
 \[
   D_I(2^k)\preceq D_I(q^m)\preceq D_I(2^{k+1}).
 \]
@@ -30,7 +30,7 @@
 三项同除以 $m$，利用 $k/m\to\log q$ 令 $m\to\infty$ 即得结论。
 \end{proof}
 
-由此可见，函数 $d_H:S\times S\to\R_{\ge 0}$ 满足非负性、对称性以及 $d_H(P,P)=0$。进一步验证三角不等式：对三个互不相同的顶点 $P,Q,R\in S$，张量积 $D_{PQ}(2)\otimes D_{QR}(2)=\sum_{i,j=0}^1 e_i^{(P)}\otimes(e_i\otimes e_j)^{(Q)}\otimes e_j^{(R)}$（其余点取一维空间 $\C$）在点 $Q$ 处有空间 $\C^2\otimes\C^2$。在 $Q$ 处施加映入一维空间 $\C$ 的线性函数 $e_i\otimes e_j\mapsto\delta_{ij}$，其余顶点取恒等映射，则仅保留 $i=j$ 的项并将 $Q$ 处化为基向量 $1$，从而得到
+由此可见，函数 $d_H:S\times S\to\R_{\ge 0}$ 满足非负性、对称性以及 $d_H(P,P)=0$。进一步验证三角不等式（若三点中有重合，由非负性与 $d_H(P,P)=0$ 平凡成立；下设三点互不相同）：对三个互不相同的顶点 $P,Q,R\in S$，张量积 $D_{PQ}(2)\otimes D_{QR}(2)=\sum_{i,j=0}^1 e_i^{(P)}\otimes(e_i\otimes e_j)^{(Q)}\otimes e_j^{(R)}$（其余点取一维空间 $\C$）在点 $Q$ 处有空间 $\C^2\otimes\C^2$。在 $Q$ 处施加映入一维空间 $\C$ 的线性函数 $e_i\otimes e_j\mapsto\delta_{ij}$，其余顶点取恒等映射，则仅保留 $i=j$ 的项并将 $Q$ 处化为基向量 $1$，从而得到
 \[
   D_{PR}(2)\preceq D_{PQ}(2)\otimes D_{QR}(2).
 \]
@@ -57,13 +57,13 @@
 \section{指标位置的变动与谱值估计}
 伪度量 $d_H$ 不仅度量两点间的线的成本，还直接控制将张量的某个槽位从一个顶点搬运到另一个顶点时谱值的改变量。
 
-设非零张量 $T\in\bigotimes_{i=1}^s\C^{q_i}$ 共有 $s$ 个张量槽位。任取一个位置指派 $x=(x_1,\ldots,x_s)\in S^s$，意即将 $T$ 的第 $i$ 个槽位 $\C^{q_i}$ 配置到顶点 $x_i\in S$（允许多个槽位指派给同一个顶点 $P$，此时该点处的向量空间为指派给 $P$ 的所有 $\C^{q_i}$ 的张量积；未被任何槽位指派的点取一维空间 $\C$）。由此得到一个定义在 $S$ 上的张量，记其谱值为 $H(T;x)$。
+设非零张量 $T\in\bigotimes_{i=1}^s\C^{q_i}$（$q_i\ge 1$）共有 $s$ 个张量槽位。任取一个位置指派 $x=(x_1,\ldots,x_s)\in S^s$，意即将 $T$ 的第 $i$ 个槽位 $\C^{q_i}$ 配置到顶点 $x_i\in S$（允许多个槽位指派给同一个顶点 $P$，此时该点处的向量空间为指派给 $P$ 的所有 $\C^{q_i}$ 的张量积；未被任何槽位指派的点取一维空间 $\C$）。由此得到一个定义在 $S$ 上的张量，记其谱值为 $H(T;x)$。
 
 现在考察仅将第 $i$ 个槽位从顶点 $P=x_i$ 移至顶点 $Q=y_i$、其余 $s-1$ 个槽位位置不变的新指派 $y$。把第 $i$ 个槽位按标准基展开，写作
 \[
   T=\sum_{j=0}^{q_i-1}e_j^{(P)}\otimes T_j,
 \]
-其中 $T_j$ 为其余 $s-1$ 个槽位构成的张量。在输入端附加一条连接 $P,Q$ 的 $q_i$ 值线 $D_{PQ}(q_i)=\sum_{k=0}^{q_i-1}e_k^{(P)}\otimes e_k^{(Q)}$，得到张量积
+其中 $T_j$ 为其余 $s-1$ 个槽位构成的张量。（若 $P=Q$ 则结论平凡；下设 $P\ne Q$。）在输入端附加一条连接 $P,Q$ 的 $q_i$ 值线 $D_{PQ}(q_i)=\sum_{k=0}^{q_i-1}e_k^{(P)}\otimes e_k^{(Q)}$，得到张量积
 \[
   \sum_{j,k=0}^{q_i-1}\bigl(e_j^{(P)}\otimes e_k^{(P)}\bigr)\otimes e_k^{(Q)}\otimes T_j.
 \]
@@ -99,7 +99,7 @@
 并且当 $|S|\ge 2$ 时，存在谱点 $\varphi_S\in\specS$ 使得 $H_S(T)=\Delta(S)\log\varphi_S(T)$ 对 $S$ 上一切非零张量 $T$ 成立。
 \end{thm}
 
-这一存在性定理是本篇引用的另一项核心结果（原论文引用了关于张量渐近谱几何构造的既有定理，其思路将在第四篇讨论）。值得对比的是，第四章的割秩积分泛函 $J$ 虽然在对角张量上也满足 $J(D_I(q))=\Delta(I)\log q$，但例~\ref{ex:direct-sum-fail} 已证明 $J$ 并非来自单个谱点的对数，因而不能满足求和估计；定理~\ref{thm:plane} 保证确实存在同时兼具欧氏半周长公式与谱点公理的泛函族。
+这一存在性定理是本篇引用的另一项核心结果（原论文引用了关于张量渐近谱几何构造的既有定理；第四篇将对更强的模比较情形给出从直线到平面的存在性证明，并在第十四章末尾扩充回复数域）。值得对比的是，第四章的割秩积分泛函 $J$ 虽然在对角张量上也满足 $J(D_I(q))=\Delta(I)\log q$，但例~\ref{ex:direct-sum-fail} 已证明 $J$ 并非来自单个谱点的对数，因而不能满足求和估计；定理~\ref{thm:plane} 保证确实存在同时兼具欧氏半周长公式与谱点公理的泛函族。
 
 在定理~\ref{thm:plane} 中取 $I=\{P,Q\}$ 与 $q=2$，即得诱导距离 $d_{H_S}(P,Q)=\Delta(\{P,Q\})=|PQ|$，因此式~\eqref{eq:transport} 中的伪度量此时恰好退化为平面欧氏距离。另取满足 $|I|\ge 2$ 的子集 $I\subseteq S$ 与非零张量 $T$，将 $H_S=\Delta(S)\log\varphi_S$ 与 $H_I=\Delta(I)\log\varphi_I$ 代入相容性等式，得
 \[
@@ -121,7 +121,7 @@
 \end{equation}
 \end{thm}
 \begin{proof}
-固定定理~\ref{thm:plane} 给出的相容谱泛函族 $\{H_S\}$。对每个 $j=1,\ldots,m$，依次利用相容性、$H_{S_j}$ 的限制单调性以及对角张量公式，得
+固定定理~\ref{thm:plane} 给出的相容谱泛函族 $\{H_S\}$。对每个 $j=1,\ldots,m$，依次利用相容性、$H_{S_j}$ 的限制单调性、张量积可加性以及定理~\ref{thm:plane} 的对角张量公式，得
 \[
   H_S(T_j)
     =H_{S_j}(T_j\otimes\mathbf{1}_{S_j\setminus S})

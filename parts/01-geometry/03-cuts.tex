@@ -2,14 +2,14 @@
 \section{展平矩阵与割秩的单调性}
 第二章通过把顶点 $C$ 与其余两点 $A,B$ 分置于矩阵的行、列两侧，排除了孤立顶点的可能。现在将这一做法推广到有限点集 $S$ 的任意二划分。
 
-将 $S$ 划分为两个非空不相交子集 $L$ 与 $R$（满足 $L\cup R=S$），称该划分为 $S$ 的一个\key{割}（cut），记作 $\cut=L\mid R$。对定义在 $S$ 上的张量 $T\in\bigotimes_{P\in S}V_P$，记 $V_L=\bigotimes_{P\in L}V_P$ 与 $V_R=\bigotimes_{P\in R}V_P$，从而 $T$ 可自然地视为 $V_L\otimes V_R$ 中的二阶张量。在选定的标准基下，将 $V_L$ 的基下标组合为行标、$V_R$ 的基下标组合为列标，所得系数矩阵称为 $T$ 沿割 $\cut$ 的\key{展平矩阵}（flattening），记作 $T^{[\cut]}$；其矩阵秩称为 $T$ 的\key{割秩}：
+设有限点集 $S$ 至少含两个点，将 $S$ 划分为两个非空不相交子集 $L$ 与 $R$（满足 $L\cup R=S$），称该划分为 $S$ 的一个\key{割}（cut），记作 $\cut=L\mid R$。对定义在 $S$ 上的张量 $T\in\bigotimes_{P\in S}V_P$，记 $V_L=\bigotimes_{P\in L}V_P$ 与 $V_R=\bigotimes_{P\in R}V_P$，从而 $T$ 可自然地视为 $V_L\otimes V_R$ 中的二阶张量。在选定的标准基下，将 $V_L$ 的基下标组合为行标、$V_R$ 的基下标组合为列标，所得系数矩阵称为 $T$ 沿割 $\cut$ 的\key{展平矩阵}（flattening），记作 $T^{[\cut]}$；其矩阵秩称为 $T$ 的\key{割秩}：
 \[
   r_{\cut}(T)=\rank T^{[\cut]}.
 \]
 改变行标或列标内部的排列顺序仅对 $T^{[\cut]}$ 施加行、列置换，交换 $L$ 与 $R$ 则将 $T^{[\cut]}$ 变为其转置矩阵；这些操作均不改变矩阵的秩，因此 $r_\cut(T)$ 仅依赖于无序划分 $\{L,R\}$。
 
 \begin{exmp}[沿割 $C\mid AB$ 的展平矩阵]\label{ex:flatten-abc}
-对割 $\cut=C\mid AB$，将 $A,B$ 处的组合列标按 $00,01,10,11$ 排序。比较例~\ref{ex:twowires} 中的目标 $D_{ABC}(2)$ 与输入 $W=D_{AC}(2)\otimes D_{BC}(2)$，可得
+对割 $\cut=C\mid AB$，将 $A,B$ 处的组合列标按 $00,01,10,11$ 排序，并沿用例~\ref{ex:twowires} 中 $C$ 处的基顺序 $00,01,10,11$。比较例~\ref{ex:twowires} 中的目标 $D_{ABC}(2)$ 与输入 $W=D_{AC}(2)\otimes D_{BC}(2)$，可得
 \[
   D_{ABC}(2)^{[C\mid AB]}
     =\begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix},
@@ -56,7 +56,7 @@
 （空积约定为 $1$，空和约定为 $0$。）
 \end{prop}
 \begin{proof}
-对乘积 $Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)$ 中的每一项 $D_{I_\nu}(d_\nu)$ 分别沿 $\cut$ 展平后再作矩阵 Kronecker 积 $\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)^{[\cut]}$（两矩阵 $A=(a_{ij})$ 与 $B$ 的 Kronecker 积 $A\otimes B$ 是指将每个元素 $a_{ij}$ 替换为分块 $a_{ij}B$ 所得的分块矩阵），与先按顶点分组再整体沿 $\cut$ 展平得到 $Y^{[\cut]}$，两者仅相差行、列的重新排序，因此秩相等。由线性代数中 Kronecker 积的秩公式 $\rank(A\otimes B)=\rank(A)\rank(B)$ 归纳可得
+对乘积 $Y=\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)$ 中的每一项 $D_{I_\nu}(d_\nu)$ 分别沿 $\cut$ 展平后再作矩阵 Kronecker 积 $\bigotimes_{\nu=1}^m D_{I_\nu}(d_\nu)^{[\cut]}$（两矩阵 $A=(a_{ij})$ 与 $B$ 的 Kronecker 积 $A\otimes B$ 是指将每个元素 $a_{ij}$ 替换为分块 $a_{ij}B$ 所得的分块矩阵），与先按顶点分组再整体沿 $\cut$ 展平得到 $Y^{[\cut]}$，两者仅相差行、列的重新排序，因此秩相等。下面说明 Kronecker 积的秩公式 $\rank(A\otimes B)=\rank(A)\rank(B)$：经可逆矩阵化为标准形 $A=PE_rQ$ 与 $B=P'E_sQ'$（其中 $E_r$ 左上角为 $I_r$、其余全为零），由于 $A\otimes B=(P\otimes P')(E_r\otimes E_s)(Q\otimes Q')$ 且 $P\otimes P'$ 与 $Q\otimes Q'$ 均可逆（逆矩阵分别为 $P^{-1}\otimes(P')^{-1}$ 与 $Q^{-1}\otimes(Q')^{-1}$），而 $E_r\otimes E_s$ 恰含 $rs$ 个非零元 $1$ 且分布于不同行列，故 $\rank(A\otimes B)=rs=\rank(A)\rank(B)$。据此归纳可得
 \[
   r_\cut(Y)=\prod_{\nu=1}^m r_\cut\bigl(D_{I_\nu}(d_\nu)\bigr)
            =\prod_{\nu:\, I_\nu\pitchfork\cut} d_\nu.
@@ -67,7 +67,7 @@
 \begin{exmp}[内部指标只引起块重复]\label{ex:four-point}
 考虑四个顶点 $A,B,C,D$ 上的三条线 $Y=D_{AB}(2)\otimes D_{AC}(3)\otimes D_{BD}(5)$，以及割 $\cut=AB\mid CD$，如下图所示。指标 $a$ 位于 $L$ 侧内部，而 $b,c$ 横跨割 $\cut$。
 \begin{center}
-\begin{tikzpicture}[scale=.90]
+\begin{tikzpicture}[scale=.84]
 \draw[cutline] (0,-.4)--(0,2.85);
 \node[above,slate] at (-2.3,2.5){$L$};\node[above,slate] at (2.3,2.5){$R$};
 \draw[wire] (-3.5,0)--node[left]{$a$}(-3.5,2.2)--node[pos=.34,above]{$b$}(3.5,2.2);
@@ -77,18 +77,14 @@
 \end{tikzpicture}
 \figtext{线 $a$ 留在 $L$ 侧内部；跨割的线 $b,c$ 分别有 $3,5$ 种取值，故割秩为 $3\times 5=15$。}
 \end{center}
-为了看清跨割公式的几何含义，可直接考察展平矩阵的分块结构：记 $a_A,a_B\in\{0,1\}$ 分别为线 $a$ 在 $A,B$ 处的下标，$b,b'\in\{0,1,2\}$ 为线 $b$ 在 $A,C$ 处的下标，$c,c'\in\{0,\ldots,4\}$ 为线 $c$ 在 $B,D$ 处的下标，则左侧行标为 $((a_A,b),(a_B,c))$，右侧列标为 $(b',c')$。凡满足 $a_A\ne a_B$ 的行全为零；删去这些全零行后，按 $a_A=a_B\in\{0,1\}$ 分块，再在每块内按 $(b,c)$ 排序，展平矩阵化为
-\[
-  \begin{pmatrix}I_{15}\\I_{15}\end{pmatrix}.
-\]
-内部指标 $a$ 的两个取值只是使同一个 $15$ 阶单位块纵向重复出现，并不增加矩阵的秩，因此 $r_\cut(Y)=15$。一般地，对任意共享指标之积，删去全零行列并重排后，展平矩阵总是由全 $1$ 矩阵与 $I_r$ 作 Kronecker 积构成，其中 $r=\prod_{\nu:\,I_\nu\pitchfork\cut}d_\nu$。
+为了看清跨割公式的几何含义，可直接考察展平矩阵的分块结构：记 $a_A,a_B\in\{0,1\}$ 分别为线 $a$ 在 $A,B$ 处的下标，$b,b'\in\{0,1,2\}$ 为线 $b$ 在 $A,C$ 处的下标，$c,c'\in\{0,\ldots,4\}$ 为线 $c$ 在 $B,D$ 处的下标，则左侧行标为 $((a_A,b),(a_B,c))$，右侧列标为 $(b',c')$。凡满足 $a_A\ne a_B$ 的行全为零；删去这些全零行后，按 $a_A=a_B\in\{0,1\}$ 分块，再在每块内按 $(b,c)$ 排序，展平矩阵化为分块列矩阵 $\begin{psmallmatrix}I_{15}\\I_{15}\end{psmallmatrix}$：内部指标 $a$ 的两个取值只是使同一个 $15$ 阶单位块纵向重复出现，并不增加矩阵的秩，因此 $r_\cut(Y)=15$。一般地，对任意共享指标之积，删去全零行列并重排后，展平矩阵总是由全 $1$ 矩阵与 $I_r$ 作 Kronecker 积构成，其中 $r=\prod_{\nu:\,I_\nu\pitchfork\cut}d_\nu$。
 \end{exmp}
 
 \section{单位等边三角形的成本下界}
 现在回到边长为 $1$ 的等边三角形 $ABC$。设输入张量 $X$ 是若干条线的张量积，将落在三条边 $AB,BC,CA$ 上所有线的容量（$\log d_\nu$）之和分别记为 $x,y,z$，于是总成本为 $w(X)=x+y+z$。目标张量 $D_{ABC}(2^n)$ 在三角形的任一非平凡割上均横跨两侧，故其对数割秩恒为 $\log r_\cut(D_{ABC}(2^n))=n$。
 
 \begin{center}
-\begin{tikzpicture}[scale=.80]
+\begin{tikzpicture}[scale=.75]
 \foreach \dx/\ang/\eq in {0/120/{x+z\ge n},5/-120/{x+y\ge n},10/0/{y+z\ge n}}{
   \begin{scope}[shift={(\dx,0)}]
   \draw[wire] (0,0)--node[below]{$x$}(3,0)--node[above right=-1pt]{$y$}(1.5,2.598)--node[above left=-1pt]{$z$}cycle;
@@ -107,7 +103,7 @@
   \boxed{\frac32 n\le c_n\le 2n}\,.
 \]
 
-\lead{注记}割秩不等式仅是必要条件：取 $x=y=z=n/2$（例如 $n$ 为偶数时每条边放置 $n/2$ 条单位比特线）即可使三式同时取等，但割秩本身无法判定该输入能否精确限制出 $D_{ABC}(2^n)$。事实上，$n=2$ 时精确限制并不成立，系数 $3/2$ 是在 $n\to\infty$ 的渐近意义下被逼近的（详见第七章）。
+\lead{注记}割秩不等式仅是必要条件：取 $x=y=z=n/2$（$n$ 为偶数时每条边置 $n/2$ 条单位比特线）即同时取等，但割秩本身无法判定精确限制是否成立。事实上，$n=2$ 时每条边各置一条二值线（总成本 $3$）并不能限制出 $D_{ABC}(4)$（即 $c_2>3$），系数 $3/2$ 仅在 $n\to\infty$ 时渐近达到（见第七章）。
 
 \problems
 \begin{tasks}

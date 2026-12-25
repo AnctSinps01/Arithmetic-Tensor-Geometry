@@ -24,7 +24,7 @@
 
 令 $f=g\circ M_A:\C^{q^2}\to\C$。由于 $g\ne 0$ 且 $M_A$ 可逆，必有 $f\ne 0$。将 $g\otimes I\otimes I$ 作用在 $D_{ABC}(q^2)=(M_A\otimes M_B\otimes M_C)\triwire$ 两端，得
 \[
-  e_0\otimes e_0=(I\otimes M_B\otimes M_C)\bigl((f\otimes I\otimes I)\triwire\bigr).
+  e_0\otimes e_0=(M_B\otimes M_C)\bigl((f\otimes I\otimes I)\triwire\bigr).
 \]
 记 $A_f$ 为用 $f$ 收缩 $\triwire$ 的 $A$ 处分量所得的 $q^2\times q^2$ 矩阵，则上式写作矩阵等式 $e_0 e_0^{\mathsf T}=M_B A_f M_C^{\mathsf T}$。因为 $M_B,M_C$ 均可逆，故必有 $\rank A_f=\rank(e_0 e_0^{\mathsf T})=1$。
 
@@ -64,7 +64,7 @@
  \draw[wire] (4.4,.23)--node[above]{$k-j=a$}(8.8,.23);
  \draw[rust,thick] (0,.65)--(0,1.25)--node[above]{$k-i=2a$}(8.8,1.25)--(8.8,.65);
 \end{tikzpicture}
-\figtext{三个顶点分别读取下标对 $(i,j)$、$(j,k)$ 与 $(k,i)$，每一对都唯一确定参数 $(s,a)$。}
+\figtext{三个顶点 $A,B,C$ 处的映射分别作用在下标对 $(i,j)$、$(j,k)$ 与 $(k,i)$ 上，每一对都唯一确定参数 $(s,a)$。}
 \end{center}
 
 \begin{prop}[对角张量的坐标提取]\label{pr:extract}
@@ -160,7 +160,7 @@
 \[
   D_{ABC}(4)\asres W_2,\qquad\text{但}\quad D_{ABC}(4)\npreceq W_2 .
 \]
-不仅如此，沿上述子序列 $k$ 还可以直接写出渐近限制中的次指数直和重数：记 $r_h=2k-n_h$，由 $n_h/k\to 2$ 知 $r_h=o(k)$；由例~\ref{ex:copies}，给 $W_2^{\otimes k}$ 取 $2^{r_h}$ 重直和等价于附加 $r_h$ 个三点共享比特，恰好补足 $2k$ 与 $n_h$ 之差，即
+不仅如此，沿上述子序列 $k$ 还可以直接写出渐近限制中的次指数直和重数：由 $2^{n_h}\le N|E|<(3N)^2\le 2^{2k}$ 知 $n_h<2k$，故正整数 $r_h=2k-n_h\ge 1$，且由 $n_h/k\to 2$ 知 $r_h=o(k)$；由例~\ref{ex:copies}，给 $W_2^{\otimes k}$ 取 $2^{r_h}$ 重直和等价于附加 $r_h$ 个三点共享比特，恰好补足 $2k$ 与 $n_h$ 之差，即
 \begin{align*}
   D_{ABC}(4)^{\otimes k}
     &\sim D_{ABC}(2^{2k})
