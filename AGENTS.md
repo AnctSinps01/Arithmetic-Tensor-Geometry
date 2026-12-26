@@ -19,6 +19,7 @@
 - `references/`：**只读底本目录**（含原论文 `paper.pdf` 与 `build/main.tex`），不要修改。
 - `output/`：已纳入 Git 跟踪的成品目录（`output/pdf/arithmetic-tensor-geometry.pdf`、`output/preview.png`）。
 - `tmp/`：编译中间文件与临时产物目录（已在 `.gitignore` 中）。
+- `STATE.md`：全书六篇当前重写/审校进度、高发风险清单与跨对话交接状态。
 
 ## 编译与验证
 
