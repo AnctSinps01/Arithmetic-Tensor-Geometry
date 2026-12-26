@@ -6,7 +6,8 @@
 
 - `main.tex`：全书总入口，按序引入封面、目录、六篇正文与书后内容。
 - `style.tex`：页面尺寸、配色、页眉页脚、数学符号、定理环境、习题与 TikZ 样式定义。
-- `front/cover.tex`：TikZ 封面。
+- `front/cover.tex`、`back/cover.tex`：封面与封底的 TikZ 排版。
+- `art/`：封面和六篇扉页的矢量底图、绘图脚本与预览图排版。
 - `parts/`：正文六篇目录：
   - `01-geometry/`：第一篇（已完成四章 `01-shared.tex`–`04-width.tex`）。
   - 第二篇位于 parts/02-spectrum/，含第五至八章，讨论谱点、渐近比较、三角形构造与平面谱泛函。

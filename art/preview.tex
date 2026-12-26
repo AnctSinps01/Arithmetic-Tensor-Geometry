@@ -1,0 +1,15 @@
+% 从合订本选取封面、目录、篇扉页、正文、解答和封底。
+\documentclass{article}
+\usepackage[paperwidth=572mm,paperheight=525mm,margin=0mm]{geometry}
+\usepackage{graphicx,xcolor,tikz}
+\pagestyle{empty}
+\pagecolor[HTML]{DCDDDE}
+\begin{document}
+\noindent\begin{tikzpicture}[overlay,remember picture,shift={(current page.north west)},x=1mm,y=1mm]
+  \foreach \p [count=\i from 0] in {1,5,111,23,154,168}{
+    \node[anchor=north west,inner sep=0pt,fill=white]
+      at ({11+mod(\i,3)*187},{-11-floor(\i/3)*257})
+      {\includegraphics[width=176mm,page=\p]{output/pdf/arithmetic-tensor-geometry.pdf}};
+  }
+\end{tikzpicture}\null
+\end{document}

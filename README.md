@@ -12,7 +12,20 @@
 .\build.ps1
 ```
 
-脚本至少编译两遍，检查交叉引用，并将成品写到 `output/pdf/arithmetic-tensor-geometry.pdf`。中间文件保存在 `tmp/pdfs/`。也可在编辑器中选择根目录的 `main.tex`，用 XeLaTeX 连续编译两遍，成品默认在根目录。
+脚本至少编译两遍，检查交叉引用，并将成品写到 `output/pdf/arithmetic-tensor-geometry.pdf`。中间文件保存在 `tmp/pdfs/`。首次编译或分页改变时，脚本会继续编译直到章名和页码稳定。
+
+## 装帧与导航
+
+「星野度量」采用深蓝、金色和白底正文。目录每篇一页，点击六个定位点可切换篇目。正文页眉的篇名链接到本篇扉页，扉页列出四章的标题与页码。每章习题和书后解答可双向跳转。
+
+- [正封](front/cover.tex)与[封底](back/cover.tex)分别取 [jacket.pdf](art/jacket.pdf) 的右半幅与左半幅，文字由 XeLaTeX 排版。六篇扉页依次取用 [parts.pdf](art/parts.pdf) 的六张底图。章名和页码直接引用正文章标题。
+- 仓库已附矢量底图。仅在改画插图时需要 Python 和 ReportLab（绘制时使用 4.4.10）。运行 `python art/generate.py` 重绘两份底图，再运行 `.\build.ps1`。
+- [预览排版](art/preview.tex)使用合订本的物理页序。分页变化时可调整选页列表，在项目根目录运行以下命令更新预览图（需要 Poppler）。
+
+```powershell
+1..2 | ForEach-Object { xelatex -halt-on-error -output-directory=tmp/pdfs art/preview.tex }
+pdftocairo -singlefile -scale-to 2000 -png tmp/pdfs/preview.pdf output/preview
+```
 
 ## 结构与进度
 

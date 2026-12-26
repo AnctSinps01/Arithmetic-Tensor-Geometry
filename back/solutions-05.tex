@@ -1,19 +1,19 @@
-\section*{第十七章\quad 数域嵌入与共轭矩阵的秩}
+\answersection{17}
 \lead{17.1}计算得 $m_x(1)=3\cdot 1+2\cdot\sqrt2$ 与 $m_x(\sqrt2)=4\cdot 1+3\cdot\sqrt2$，按列排布即得乘法矩阵 $[m_x]=\left(\begin{smallmatrix}3&4\\2&3\end{smallmatrix}\right)$。由此得域迹 $\Tr(x)=3+3=6$，域范数 $\Nm(x)=9-8=1$，故乘法逆元恰等于其共轭 $x^{-1}=x'=3-2\sqrt2$。
 
 \lead{17.2}由行列式的齐次性知 $\det(mT)=m^d\det T\in\Z[\sqrt2]$；因正整数 $m$ 在两个嵌入下不变，故 $1\le|\Nm(\det(mT))|=|\det(mT)|\,|\det(mT')|=m^{2d}|\det T|\,|\det T'|$。两端同除以 $m^{2d}$，再沿用命题~\ref{pr:det-field} 证明中的列长积上界 $|\det T|\le(3/2)^d$ 与 $|\det T'|\le\epsilon^{d-r}B^r$ 即得结论。
 
-\section*{第十八章\quad 素数处的绝对值与联合大小}
+\answersection{18}
 \lead{18.1}因 $3\times 11=33\equiv 1\pmod{32}$，模 $2^5$ 的唯一整数代表为 $a=11$。此时 $1/3-11=-32/3=-2^5/3$，故 $v_2(1/3-11)=5$，相应的 $2$ 进距离为 $|1/3-11|_2=2^{-5}$。
 
 \lead{18.2}因 $|x|_\infty=(2/3)^m<1$，故 $h_\infty(x)=0$；既约分母为 $D=3^m$，故 $\operatorname{size}(x)=\log D=m\log 3$。取 $p=2$ 时，$|x|_\infty=(2/3)^m=2^{-m\log(3/2)}$ 且 $|x|_2=2^{-m}$，即在命题~\ref{pr:scalar} 中可取 $a=m\log(3/2)$ 与 $b=m$，满足 $a+b=m\log(3/2)+m=m(\log 3-1)+m=m\log 3=\operatorname{size}(x)$，恰好取到等号。
 
-\section*{第十九章\quad 同时逼近与域迹的整数性}
+\answersection{19}
 \lead{19.1}令 $a=3+8k$（$k\in\Z$），代入第二个同余式得 $3+8k\equiv 3-k\equiv 4\pmod 9$，解得 $k\equiv 8\pmod 9$，全部整数解为 $a=67+72\Z$。最靠近 $100$ 的两个解为 $67$（距离 $33$）与 $139$（距离 $39$），故所求整数为 $67$。
 
 \lead{19.2}由 $x^2=3+2\sqrt2$ 得 $\Tr(x^2)=6$，而 $\Tr(x)=2$，故 $\Tr(x)^2=4\ne 6$。展开可见 $\Tr(x)^2=(x+x')^2=x^2+(x')^2+2xx'=\Tr(x^2)+2xx'$，多出了不同嵌入交叉相乘的项 $2xx'=-2$；式~\eqref{eq:trace-expand} 需要精确分离出单一嵌入的张量幂 $T^{\otimes t}$ 与共轭嵌入的张量幂 $(T')^{\otimes t}$，不能混入交叉项，因此必须在取张量幂之后再取域迹。
 
-\section*{第二十章\quad 多项式证书与分母控制}
+\answersection{20}
 \lead{20.1}设 $U_0=aU(1)+bU(-1)+cU(2)$，比较 $U_0,U_1,U_2$ 的系数得方程组 $a+b+c=1$、$a-b+2c=0$、$a+b+4c=0$。由第一、三式相减得 $3c=-1$，即 $c=-1/3$；代回解得 $a=1$、$b=1/3$，故 $U_0=U(1)+\frac13 U(-1)-\frac13 U(2)$。
 
 \lead{20.2}由 $t=J^B$ 与 $g=1/J$ 知 $tg/J^4=J^{B-5}$，其随 $J\to\infty$ 趋于无穷当且仅当 $B>5$，故最小正整数为 $B=6$。由取整误差不超过 $1$ 可知，当 $J\to\infty$ 时 $b/2^{J/20}\to 1$、$q/2^{J/10}\to 1$，因此 $b^2/q\to 1$（即 $q$ 与 $b^2$ 同阶），且 $b/q\to 0$。
